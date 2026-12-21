@@ -1,5 +1,4 @@
-# rikz stores the variable names in its first row, so the columns are re-read here
-rikz_df <- read.table(text = do.call(paste, c(rikz, sep = "\t")), header = TRUE)
+rikz_df <- rikz
 head(rikz_df)
 
 str(rikz_df)

@@ -135,7 +135,7 @@ usethis::use_data(arthritis, overwrite = T)
 ## RKIZ
 
 ```{r}
-rikz = read.table("RIKZGroups.txt")
+rikz = read.table("RIKZGroups.txt", header = TRUE)
 usethis::use_data(rikz, overwrite = T)
 ```
 

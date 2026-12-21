@@ -3,4 +3,4 @@
 ^data-raw$
 .github
 .gitignore
-^data/melanoma\.Rdata$
+^\.claude$

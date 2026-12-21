@@ -445,13 +445,13 @@ dataset_flower = function() {
 
 #' RIKZ
 #'
-#' Data from the dutch National Institute for Coastal and Marine Management (RIKZ: Rijksinstituut voor Kust en Zee) to investigate the relationship between environmentalfactors and how they might affect benthic fauna.
+#' Data from the dutch National Institute for Coastal and Marine Management (RIKZ: Rijksinstituut voor Kust en Zee) to investigate the relationship between environmental factors and how they might affect benthic fauna.
 #'
 #' Downloaded from https://www.uni-koblenz-landau.de/en/campus-landau/faculty7/environmental-sciences/landscape-ecology/Teaching/RIKZ_data/
 #'
-#' @format A 'data.frame' with the 17 variables below for 45 stations. Note: the stored object has 46 rows of character columns V1 to V17, with the variable names in the first row; the example shows how to convert it.
+#' @format A 'data.frame' with the 17 variables below for 45 stations.
 #' \describe{
-#'  \item{Sample}{Index of samping station.}
+#'  \item{Sample}{Index of sampling station.}
 #'  \item{Polychaeta}{Number of species that were found of this faunal group.}
 #'  \item{Crustacea}{Number of species that were found of this faunal group.}
 #'  \item{Mollusca}{Number of species that were found of this faunal group.}
@@ -1183,54 +1183,3 @@ dataset_flower = function() {
 #' 
 #' @author Florian Hartig
 "elk"
-
-
-
-#### Melanoma ####
-
-#' Melanoma
-#'
-#' Survival from malignant melanoma
-#'
-#' @format A 'data.frame': 205 obs. of 1 variable. The single character variable `dc.days.level.ici.ecel.ulc.thick.sex.age` contains, separated by semicolons, the values of the following 9 variables (see the example for how to split them):
-#' \describe{
-#'   \item{dc}{Death / censoring indicator; 1 = died from melanoma, 2 = still alive and 3 = died from causes unrelated to their melanoma.}
-#'   \item{days}{Survival time in days since the operation, possibly censored.}
-#'   \item{level}{Level of invasion, 0, 1 or 2.}
-#'   \item{ici}{Inflammatory cell infiltration (ICI), 0, 1, 2 or 3.}
-#'   \item{ecel}{Presence of epithelioid cells, 1 = no, 2 = yes.}
-#'   \item{ulc}{Indicator of ulceration; 1 = present, 0 = absent.}
-#'   \item{thick}{Tumour thickness in mm.}
-#'   \item{sex}{The patients sex; 1 = male, 0 = female.}
-#'   \item{age}{Age in years at the time of the operation.}
-#' }
-#' @author Florian Hartig
-#' @source \url{http://publicifsv.sund.ku.dk/~linearpredictors/?page=datasets&dataset=Melanoma}
-#' @examples
-#' melanoma_df = read.table(text = melanoma[[1]], sep = ";",
-#'                          col.names = strsplit(names(melanoma), ".", fixed = TRUE)[[1]])
-#' str(melanoma_df)
-"melanoma"
-
-
-#### Nitrofen ####
-
-#' Nitrofen
-#'
-#' Toxicity of nitrofen in aquatic systems
-#'
-#' @format A 'data.frame': 50 obs. of 1 variable. The single character variable `conc.brood1.brood2.brood3.total` contains, separated by semicolons, the values of the following 5 variables (see the example for how to split them):
-#' \describe{
-#'   \item{conc}{The nitrofen concentration in the solution (mug/litre).}
-#'   \item{brood1}{The number of live offspring in the first brood.}
-#'   \item{brood2}{The number of live offspring in the second brood.}
-#'   \item{brood3}{The number of live offspring in the third brood.}
-#'   \item{total}{The total number of live offspring in the first three broods.}
-#' }
-#' @author Florian Hartig
-#' @source \url{http://statwww.epfl.ch/davison/BMA/Data4BMA/}
-#' @examples
-#' nitrofen_df = read.table(text = nitrofen[[1]], sep = ";",
-#'                          col.names = strsplit(names(nitrofen), ".", fixed = TRUE)[[1]])
-#' str(nitrofen_df)
-"nitrofen"
