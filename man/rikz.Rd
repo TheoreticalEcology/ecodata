@@ -5,7 +5,7 @@
 \alias{rikz}
 \title{RIKZ}
 \format{
-A 'data.frame': 45 obs. of 17 variables:
+A 'data.frame' with the 17 variables below for 45 stations. Note: the stored object has 46 rows of character columns V1 to V17, with the variable names in the first row; the example shows how to convert it.
 \describe{
 \item{Sample}{Index of samping station.}
 \item{Polychaeta}{Number of species that were found of this faunal group.}
@@ -40,7 +40,8 @@ Data from the dutch National Institute for Coastal and Marine Management (RIKZ: 
 Downloaded from https://www.uni-koblenz-landau.de/en/campus-landau/faculty7/environmental-sciences/landscape-ecology/Teaching/RIKZ_data/
 }
 \examples{
-rikz_df <- rikz
+# rikz stores the variable names in its first row, so the columns are re-read here
+rikz_df <- read.table(text = do.call(paste, c(rikz, sep = "\t")), header = TRUE)
 head(rikz_df)
 
 str(rikz_df)

@@ -58,7 +58,7 @@ summary(fit)
 fit <- glm(beetles ~ 1, family = poisson, data = volcanoisland)
 summary(fit)
 
-fit <- glmmTMB(beetles2 ~ 1 , family = poisson, data = volcanoisland)
+fit <- glmmTMB::glmmTMB(beetles2 ~ 1 , family = poisson, data = volcanoisland)
 summary(fit)
 
 # survived are k/n binomial 
@@ -73,13 +73,13 @@ par(mfrow = c(2,2))
 plot(fit)
 
 library(effects)
-plot(allEffects(fit, partial.residuals = T))
+plot(allEffects(fit, partial.residuals = TRUE))
 
 # residual checks for glm
 fit = glm(beetles ~ altitude, data =  volcanoisland, family = "poisson")
 
 library(DHARMa)
-res = simulateResiduals(fit, plot = T)
+res = simulateResiduals(fit, plot = TRUE)
 testDispersion(res)
 testZeroInflation(res)
 

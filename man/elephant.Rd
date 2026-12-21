@@ -23,6 +23,7 @@ This dataset consists of two datasets, which are presented as a list
 The environmental data consists of 19 environmental variables, called bio1 through bio19, which are public and globally available bioclimatic variables (see \url{https://www.worldclim.org/data/bioclim.html} for a description of the variables). For example, bio1 is the mean annual temperature.
 }
 \examples{
+library(raster)
 str(elephant$occurenceData)
 plot(elephant$predictionData$bio1)
 }

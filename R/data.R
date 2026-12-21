@@ -199,9 +199,10 @@ dataset_flower = function() {
     utils::download.file("https://www.dropbox.com/s/slgml71w22of4n4/flower.rda?raw=1",
                          destfile = data_path)
   }
-  load(data_path)
+  env = new.env()
+  load(data_path, envir = env)
 
-  return(flower)
+  return(env$flower)
 }
 "flower"
 
@@ -347,7 +348,7 @@ dataset_flower = function() {
 #' Plant Pollinators
 #'
 #' plant pollination by different insects.
-#' This data set is a machine learning version of the original one. Containing variable NAs in the "interaction" variable {plantPollinations$interactions}. Generated with the example code.
+#' This data set is a machine learning version of the original one. Containing variable NAs in the "interaction" variable (`plantPollinator_df$interaction`). Generated with the example code.
 #'
 #' @format A 'data.frame': 20,480 obs. of 18 variables:
 #' \describe{
@@ -448,7 +449,7 @@ dataset_flower = function() {
 #'
 #' Downloaded from https://www.uni-koblenz-landau.de/en/campus-landau/faculty7/environmental-sciences/landscape-ecology/Teaching/RIKZ_data/
 #'
-#' @format A 'data.frame': 45 obs. of 17 variables:
+#' @format A 'data.frame' with the 17 variables below for 45 stations. Note: the stored object has 46 rows of character columns V1 to V17, with the variable names in the first row; the example shows how to convert it.
 #' \describe{
 #'  \item{Sample}{Index of samping station.}
 #'  \item{Polychaeta}{Number of species that were found of this faunal group.}
@@ -1050,7 +1051,7 @@ dataset_flower = function() {
 #' 
 #' @note
 #' 
-#' * start with lme4 (model checks are easier because of conditional simulations and the plotting option for residuals \~ random effects to identify random slopes (`plot(model, fitted(.)~sTemp_Water | coll_date))`)
+#' * start with lme4 (model checks are easier because of conditional simulations and the plotting option for residuals ~ random effects to identify random slopes (`plot(model, fitted(.)~sTemp_Water | coll_date))`)
 #' * check for underdispersion
 #' * check for temporal or spatial trends/autocorrelation 
 #' * scale your variables
@@ -1062,6 +1063,35 @@ dataset_flower = function() {
 #' 
 #' @author Maximilian Pichler
 "snails"
+
+
+#### Rats ####
+
+#' Hormone Therapy with Rats
+#'
+#' @details This is data from a study on the effect of testosterone on rat growth. 50 rats (subject) were randomly assigned to either control, or low / high doses of Decapeptyl, which inhibits testosterone production. The assignment to groups is provided both as a single variable (group) and as dummy coding (control, low, high).
+#'
+#' The experiment started when rats were 45 days old, and size measurements of the head were taken with an x-ray at days 50 60 70 80 90 100 110, so that each rat was observed 7 times.
+#'
+#' The dataset is originally from Molenberghs and Verbeke (2000), downloaded from Fahrmeir et al., 2013.
+#'
+#' @references Fahrmeir, L., Kneib, T., Lang, S., and Marx, B. (2013). Regression: Models, methods and applications. Springer Berlin Heidelberg doi:10.1007/978-3-642-34333-9.
+#'
+#' Molenberghs, G., and Verbeke, G. (2000). Linear mixed models for longitudinal data. Springer, New York, NY doi:10.1007/978-1-4419-0300-6.
+#' @format A 'data.frame': 350 obs. of 12 variables (50 rats, 7 time points):
+#' \describe{
+#'  \item{subject}{Rat ID (integer).}
+#'  \item{group}{Treatment: 1 = low dose, 2 = high dose, 3 = control (integer).}
+#'  \item{response}{Head size measured by x-ray (numeric); 98 values are missing.}
+#'  \item{time}{Age of the rat in days (integer).}
+#'  \item{transf_time}{Transformed age, log(1 + (time - 45) / 10) (numeric).}
+#'  \item{eff}{Not described in the source (numeric); missing where response is missing.}
+#'  \item{low, high, control}{Dummy coding of group (integer).}
+#'  \item{lowtime, hightime, controltime}{transf_time multiplied by the respective dummy variable (numeric).}
+#' }
+#' @source \url{https://www.uni-goettingen.de/de/551625.html}
+#' @author Florian Hartig
+"rats"
 
 
 #### GPA ####
@@ -1156,3 +1186,51 @@ dataset_flower = function() {
 
 
 
+#### Melanoma ####
+
+#' Melanoma
+#'
+#' Survival from malignant melanoma
+#'
+#' @format A 'data.frame': 205 obs. of 1 variable. The single character variable `dc.days.level.ici.ecel.ulc.thick.sex.age` contains, separated by semicolons, the values of the following 9 variables (see the example for how to split them):
+#' \describe{
+#'   \item{dc}{Death / censoring indicator; 1 = died from melanoma, 2 = still alive and 3 = died from causes unrelated to their melanoma.}
+#'   \item{days}{Survival time in days since the operation, possibly censored.}
+#'   \item{level}{Level of invasion, 0, 1 or 2.}
+#'   \item{ici}{Inflammatory cell infiltration (ICI), 0, 1, 2 or 3.}
+#'   \item{ecel}{Presence of epithelioid cells, 1 = no, 2 = yes.}
+#'   \item{ulc}{Indicator of ulceration; 1 = present, 0 = absent.}
+#'   \item{thick}{Tumour thickness in mm.}
+#'   \item{sex}{The patients sex; 1 = male, 0 = female.}
+#'   \item{age}{Age in years at the time of the operation.}
+#' }
+#' @author Florian Hartig
+#' @source \url{http://publicifsv.sund.ku.dk/~linearpredictors/?page=datasets&dataset=Melanoma}
+#' @examples
+#' melanoma_df = read.table(text = melanoma[[1]], sep = ";",
+#'                          col.names = strsplit(names(melanoma), ".", fixed = TRUE)[[1]])
+#' str(melanoma_df)
+"melanoma"
+
+
+#### Nitrofen ####
+
+#' Nitrofen
+#'
+#' Toxicity of nitrofen in aquatic systems
+#'
+#' @format A 'data.frame': 50 obs. of 1 variable. The single character variable `conc.brood1.brood2.brood3.total` contains, separated by semicolons, the values of the following 5 variables (see the example for how to split them):
+#' \describe{
+#'   \item{conc}{The nitrofen concentration in the solution (mug/litre).}
+#'   \item{brood1}{The number of live offspring in the first brood.}
+#'   \item{brood2}{The number of live offspring in the second brood.}
+#'   \item{brood3}{The number of live offspring in the third brood.}
+#'   \item{total}{The total number of live offspring in the first three broods.}
+#' }
+#' @author Florian Hartig
+#' @source \url{http://statwww.epfl.ch/davison/BMA/Data4BMA/}
+#' @examples
+#' nitrofen_df = read.table(text = nitrofen[[1]], sep = ";",
+#'                          col.names = strsplit(names(nitrofen), ".", fixed = TRUE)[[1]])
+#' str(nitrofen_df)
+"nitrofen"
