@@ -58,11 +58,11 @@
 
 #' barbetData
 #'
-#' This data set comes from \url{http://www.phytools.org/Cordoba2017} and is about fictional birds and their attributes.
+#' Traits and song characteristics of 33 taxa of Asian barbets (genera \emph{Calorhamphus}, \emph{Megalaima} and \emph{Psilopogon}, row names), used in the phylogenetic comparative methods workshop at \url{http://www.phytools.org/Cordoba2017/}.
 #'
-#' @details This is the data set belonging to the phylogenetic tree "barbetTree".
+#' @details This is the data set belonging to the phylogenetic tree "barbetTree". According to the workshop (\url{http://www.phytools.org/Cordoba2017/ex/4/PGLS.html}), the data come from a study on factors associated with the evolution of song characteristics in Asian barbets. The data appear to be those analysed in Gonzalez-Voyer, A., den Tex, R.-J., Castello, A. & Leonard, J. A. (2013) Evolution of acoustic and visual signals in Asian barbets. Journal of Evolutionary Biology 26: 647-659, \doi{10.1111/jeb.12084}; this is not stated in the workshop material. Variables without a description could not be verified from the available sources.
 #'
-#' @format A 'data.frame': 33 obs. of 8 variables:
+#' @format A 'data.frame': 33 obs. of 7 variables:
 #' \describe{
 #'  \item{wing}{ (numeric).}
 #'  \item{Lnalt}{Altitude at which a species is found (numeric).}
@@ -82,9 +82,9 @@
 
 #' barbetTree
 #'
-#' This data set comes from \url{http://www.phytools.org/Cordoba2017} and is about fictional birds and their attributes.
+#' Phylogenetic tree of Asian barbets (genera \emph{Calorhamphus}, \emph{Megalaima} and \emph{Psilopogon}), used in the phylogenetic comparative methods workshop at \url{http://www.phytools.org/Cordoba2017/}.
 #'
-#' @details This is a phylogenetic tree, resp. dendrogram belonging to the "barbetData" data set.
+#' @details This is a phylogenetic tree, resp. dendrogram belonging to the "barbetData" data set; see there for the probable original study.
 #' Hint: There are some species in the tree for which we have no observations.
 #'
 #' @format A 'list': List of 5.
