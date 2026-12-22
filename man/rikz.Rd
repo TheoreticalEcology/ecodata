@@ -5,9 +5,9 @@
 \alias{rikz}
 \title{RIKZ}
 \format{
-A 'data.frame': 45 obs. of 17 variables:
+A 'data.frame' with the 17 variables below for 45 stations.
 \describe{
-\item{Sample}{Index of samping station.}
+\item{Sample}{Index of sampling station.}
 \item{Polychaeta}{Number of species that were found of this faunal group.}
 \item{Crustacea}{Number of species that were found of this faunal group.}
 \item{Mollusca}{Number of species that were found of this faunal group.}
@@ -34,7 +34,7 @@ A 'data.frame': 45 obs. of 17 variables:
 rikz
 }
 \description{
-Data from the dutch National Institute for Coastal and Marine Management (RIKZ: Rijksinstituut voor Kust en Zee) to investigate the relationship between environmentalfactors and how they might affect benthic fauna.
+Data from the dutch National Institute for Coastal and Marine Management (RIKZ: Rijksinstituut voor Kust en Zee) to investigate the relationship between environmental factors and how they might affect benthic fauna.
 }
 \details{
 Downloaded from https://www.uni-koblenz-landau.de/en/campus-landau/faculty7/environmental-sciences/landscape-ecology/Teaching/RIKZ_data/

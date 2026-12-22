@@ -58,11 +58,11 @@
 
 #' barbetData
 #'
-#' This data set comes from \url{http://www.phytools.org/Cordoba2017} and is about fictional birds and their attributes.
+#' Traits and song characteristics of 33 taxa of Asian barbets (genera \emph{Calorhamphus}, \emph{Megalaima} and \emph{Psilopogon}, row names), used in the phylogenetic comparative methods workshop at \url{http://www.phytools.org/Cordoba2017/}.
 #'
-#' @details This is the data set belonging to the phylogenetic tree "barbetTree".
+#' @details This is the data set belonging to the phylogenetic tree "barbetTree". According to the workshop (\url{http://www.phytools.org/Cordoba2017/ex/4/PGLS.html}), the data come from a study on factors associated with the evolution of song characteristics in Asian barbets. The data appear to be those analysed in Gonzalez-Voyer, A., den Tex, R.-J., Castello, A. & Leonard, J. A. (2013) Evolution of acoustic and visual signals in Asian barbets. Journal of Evolutionary Biology 26: 647-659, \doi{10.1111/jeb.12084}; this is not stated in the workshop material. Variables without a description could not be verified from the available sources.
 #'
-#' @format A 'data.frame': 33 obs. of 8 variables:
+#' @format A 'data.frame': 33 obs. of 7 variables:
 #' \describe{
 #'  \item{wing}{ (numeric).}
 #'  \item{Lnalt}{Altitude at which a species is found (numeric).}
@@ -82,9 +82,9 @@
 
 #' barbetTree
 #'
-#' This data set comes from \url{http://www.phytools.org/Cordoba2017} and is about fictional birds and their attributes.
+#' Phylogenetic tree of Asian barbets (genera \emph{Calorhamphus}, \emph{Megalaima} and \emph{Psilopogon}), used in the phylogenetic comparative methods workshop at \url{http://www.phytools.org/Cordoba2017/}.
 #'
-#' @details This is a phylogenetic tree, resp. dendrogram belonging to the "barbetData" data set.
+#' @details This is a phylogenetic tree, resp. dendrogram belonging to the "barbetData" data set; see there for the probable original study.
 #' Hint: There are some species in the tree for which we have no observations.
 #'
 #' @format A 'list': List of 5.
@@ -199,9 +199,10 @@ dataset_flower = function() {
     utils::download.file("https://www.dropbox.com/s/slgml71w22of4n4/flower.rda?raw=1",
                          destfile = data_path)
   }
-  load(data_path)
+  env = new.env()
+  load(data_path, envir = env)
 
-  return(flower)
+  return(env$flower)
 }
 "flower"
 
@@ -347,7 +348,7 @@ dataset_flower = function() {
 #' Plant Pollinators
 #'
 #' plant pollination by different insects.
-#' This data set is a machine learning version of the original one. Containing variable NAs in the "interaction" variable {plantPollinations$interactions}. Generated with the example code.
+#' This data set is a machine learning version of the original one. Containing variable NAs in the "interaction" variable (`plantPollinator_df$interaction`). Generated with the example code.
 #'
 #' @format A 'data.frame': 20,480 obs. of 18 variables:
 #' \describe{
@@ -444,13 +445,13 @@ dataset_flower = function() {
 
 #' RIKZ
 #'
-#' Data from the dutch National Institute for Coastal and Marine Management (RIKZ: Rijksinstituut voor Kust en Zee) to investigate the relationship between environmentalfactors and how they might affect benthic fauna.
+#' Data from the dutch National Institute for Coastal and Marine Management (RIKZ: Rijksinstituut voor Kust en Zee) to investigate the relationship between environmental factors and how they might affect benthic fauna.
 #'
 #' Downloaded from https://www.uni-koblenz-landau.de/en/campus-landau/faculty7/environmental-sciences/landscape-ecology/Teaching/RIKZ_data/
 #'
-#' @format A 'data.frame': 45 obs. of 17 variables:
+#' @format A 'data.frame' with the 17 variables below for 45 stations.
 #' \describe{
-#'  \item{Sample}{Index of samping station.}
+#'  \item{Sample}{Index of sampling station.}
 #'  \item{Polychaeta}{Number of species that were found of this faunal group.}
 #'  \item{Crustacea}{Number of species that were found of this faunal group.}
 #'  \item{Mollusca}{Number of species that were found of this faunal group.}
@@ -1050,7 +1051,7 @@ dataset_flower = function() {
 #' 
 #' @note
 #' 
-#' * start with lme4 (model checks are easier because of conditional simulations and the plotting option for residuals \~ random effects to identify random slopes (`plot(model, fitted(.)~sTemp_Water | coll_date))`)
+#' * start with lme4 (model checks are easier because of conditional simulations and the plotting option for residuals ~ random effects to identify random slopes (`plot(model, fitted(.)~sTemp_Water | coll_date))`)
 #' * check for underdispersion
 #' * check for temporal or spatial trends/autocorrelation 
 #' * scale your variables
@@ -1062,6 +1063,35 @@ dataset_flower = function() {
 #' 
 #' @author Maximilian Pichler
 "snails"
+
+
+#### Rats ####
+
+#' Hormone Therapy with Rats
+#'
+#' @details This is data from a study on the effect of testosterone on rat growth. 50 rats (subject) were randomly assigned to either control, or low / high doses of Decapeptyl, which inhibits testosterone production. The assignment to groups is provided both as a single variable (group) and as dummy coding (control, low, high).
+#'
+#' The experiment started when rats were 45 days old, and size measurements of the head were taken with an x-ray at days 50 60 70 80 90 100 110, so that each rat was observed 7 times.
+#'
+#' The dataset is originally from Molenberghs and Verbeke (2000), downloaded from Fahrmeir et al., 2013.
+#'
+#' @references Fahrmeir, L., Kneib, T., Lang, S., and Marx, B. (2013). Regression: Models, methods and applications. Springer Berlin Heidelberg doi:10.1007/978-3-642-34333-9.
+#'
+#' Molenberghs, G., and Verbeke, G. (2000). Linear mixed models for longitudinal data. Springer, New York, NY doi:10.1007/978-1-4419-0300-6.
+#' @format A 'data.frame': 350 obs. of 12 variables (50 rats, 7 time points):
+#' \describe{
+#'  \item{subject}{Rat ID (integer).}
+#'  \item{group}{Treatment: 1 = low dose, 2 = high dose, 3 = control (integer).}
+#'  \item{response}{Head size measured by x-ray (numeric); 98 values are missing.}
+#'  \item{time}{Age of the rat in days (integer).}
+#'  \item{transf_time}{Transformed age, log(1 + (time - 45) / 10) (numeric).}
+#'  \item{eff}{Not described in the source (numeric); missing where response is missing.}
+#'  \item{low, high, control}{Dummy coding of group (integer).}
+#'  \item{lowtime, hightime, controltime}{transf_time multiplied by the respective dummy variable (numeric).}
+#' }
+#' @source \url{https://www.uni-goettingen.de/de/551625.html}
+#' @author Florian Hartig
+"rats"
 
 
 #### GPA ####
@@ -1155,4 +1185,29 @@ dataset_flower = function() {
 "elk"
 
 
+#### Melanoma ####
 
+#' Melanoma
+#'
+#' Survival from malignant melanoma
+#'
+#' In the period 1962-1977, 205 patients with malignant melanoma had a radical operation at Odense University Hospital, Denmark. All patients were followed until the end of 1977.
+#'
+#' The same 205 patients are in \code{boot::melanoma}, which does not contain the variables level, ici and ecel.
+#'
+#' @format A 'data.frame' with 205 rows and 9 variables:
+#' \describe{
+#'   \item{DC}{Death / censoring indicator; 1 = died from melanoma, 2 = still alive and 3 = died from causes unrelated to their melanoma.}
+#'   \item{time}{Survival time in days since the operation, possibly censored.}
+#'   \item{level}{Level of invasion, 0, 1 or 2.}
+#'   \item{ici}{Inflammatory cell infiltration (ICI), 0, 1, 2 or 3.}
+#'   \item{ecel}{Presence of epithelioid cells, 1 = no, 2 = yes.}
+#'   \item{ulcer}{Indicator of ulceration; 1 = present, 0 = absent.}
+#'   \item{thickness}{Tumour thickness in mm.}
+#'   \item{sex}{The patient's sex; 1 = male, 0 = female.}
+#'   \item{age}{Age in years at the time of the operation.}
+#' }
+#' @author Florian Hartig
+#' @source Data sets of Andersen, P. K. and Skovgaard, L. T. (2010) Regression with Linear Predictors. Springer, \doi{10.1007/978-1-4419-7170-8}; originally downloaded from \url{http://publicifsv.sund.ku.dk/~linearpredictors/?page=datasets&dataset=Melanoma}.
+#' @example inst/examples/melanoma.R
+"melanoma"

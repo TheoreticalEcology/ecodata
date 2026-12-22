@@ -79,7 +79,7 @@ Rabone et al., 2019 found differences for the species. Start with one species (t
 }
 \note{
 \itemize{
-\item start with lme4 (model checks are easier because of conditional simulations and the plotting option for residuals \~ random effects to identify random slopes (\verb{plot(model, fitted(.)~sTemp_Water | coll_date))})
+\item start with lme4 (model checks are easier because of conditional simulations and the plotting option for residuals ~ random effects to identify random slopes (\verb{plot(model, fitted(.)~sTemp_Water | coll_date))})
 \item check for underdispersion
 \item check for temporal or spatial trends/autocorrelation
 \item scale your variables

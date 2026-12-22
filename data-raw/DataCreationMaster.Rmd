@@ -131,11 +131,19 @@ arthritis = read.csv("Arthritis.csv")
 usethis::use_data(arthritis, overwrite = T)
 ```
 
+## Melanoma
+
+```{r}
+melanoma = read.csv("Melanoma.csv", sep = ";")
+names(melanoma) = c("DC", "time", "level", "ici", "ecel", "ulcer", "thickness", "sex", "age")
+usethis::use_data(melanoma, overwrite = T)
+```
+
 
 ## RKIZ
 
 ```{r}
-rikz = read.table("RIKZGroups.txt")
+rikz = read.table("RIKZGroups.txt", header = TRUE)
 usethis::use_data(rikz, overwrite = T)
 ```
 
@@ -143,7 +151,7 @@ usethis::use_data(rikz, overwrite = T)
 ## Streams
 
 ```{r}
-streams = read.table("streams.txt")
+streams = read.table("streams.txt", header = TRUE)
 usethis::use_data(streams, overwrite = T)
 ```
 

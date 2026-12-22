@@ -35,7 +35,7 @@ plantPollinator_df
 }
 \description{
 plant pollination by different insects.
-This data set is a machine learning version of the original one. Containing variable NAs in the "interaction" variable {plantPollinations$interactions}. Generated with the example code.
+This data set is a machine learning version of the original one. Containing variable NAs in the "interaction" variable (\code{plantPollinator_df$interaction}). Generated with the example code.
 }
 \examples{
 library(EcoData)
