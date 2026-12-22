@@ -131,6 +131,14 @@ arthritis = read.csv("Arthritis.csv")
 usethis::use_data(arthritis, overwrite = T)
 ```
 
+## Melanoma
+
+```{r}
+melanoma = read.csv("Melanoma.csv", sep = ";")
+names(melanoma) = c("DC", "time", "level", "ici", "ecel", "ulcer", "thickness", "sex", "age")
+usethis::use_data(melanoma, overwrite = T)
+```
+
 
 ## RKIZ
 

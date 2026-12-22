@@ -1183,3 +1183,31 @@ dataset_flower = function() {
 #' 
 #' @author Florian Hartig
 "elk"
+
+
+#### Melanoma ####
+
+#' Melanoma
+#'
+#' Survival from malignant melanoma
+#'
+#' In the period 1962-1977, 205 patients with malignant melanoma had a radical operation at Odense University Hospital, Denmark. All patients were followed until the end of 1977.
+#'
+#' The same 205 patients are in \code{boot::melanoma}, which does not contain the variables level, ici and ecel.
+#'
+#' @format A 'data.frame' with 205 rows and 9 variables:
+#' \describe{
+#'   \item{DC}{Death / censoring indicator; 1 = died from melanoma, 2 = still alive and 3 = died from causes unrelated to their melanoma.}
+#'   \item{time}{Survival time in days since the operation, possibly censored.}
+#'   \item{level}{Level of invasion, 0, 1 or 2.}
+#'   \item{ici}{Inflammatory cell infiltration (ICI), 0, 1, 2 or 3.}
+#'   \item{ecel}{Presence of epithelioid cells, 1 = no, 2 = yes.}
+#'   \item{ulcer}{Indicator of ulceration; 1 = present, 0 = absent.}
+#'   \item{thickness}{Tumour thickness in mm.}
+#'   \item{sex}{The patient's sex; 1 = male, 0 = female.}
+#'   \item{age}{Age in years at the time of the operation.}
+#' }
+#' @author Florian Hartig
+#' @source Data sets of Andersen, P. K. and Skovgaard, L. T. (2010) Regression with Linear Predictors. Springer, \doi{10.1007/978-1-4419-7170-8}; originally downloaded from \url{http://publicifsv.sund.ku.dk/~linearpredictors/?page=datasets&dataset=Melanoma}.
+#' @example inst/examples/melanoma.R
+"melanoma"
