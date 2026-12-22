@@ -7,9 +7,10 @@ str(nasa_df)
 ## 2. Impute missing values (not our response variable!)
 library(missRanger)
 library(dplyr)
-#wine_imputed = titanic %>% select(-name, -ticket, -cabin, -boat, -home.dest)
+# IDs and dates are not useful as predictors
 nasa_imputed = missRanger::missRanger(data = nasa_df
-                              %>% select(-Hazardous), maxiter = 1, num.trees=5L)
+                              %>% select(-Hazardous, -Neo.Reference.ID, -Name,
+                                         -Close.Approach.Date, -Orbit.Determination.Date), maxiter = 1, num.trees=5L)
 
 ## ..................................
 

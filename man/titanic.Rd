@@ -5,32 +5,37 @@
 \alias{titanic}
 \title{Titanic Data}
 \format{
-A 'data.frame': 1310 obs. of 14 variables:
+A data frame with 1309 observations of 14 variables:
 \describe{
-\item{pclass}{Passenger class (int).}
-\item{survived}{Did the passenger survive (int, 1 = survived)}.
-\item{name}{Pasenger name (character).}
-\item{sex}{Passenger sex (character).}
-\item{age}{Passenger age (numeric).}
-\item{sibsp}{Number of siblings / spouses aboard the Titanic (int).}
-\item{parch}{Number of parents / children aboard the Titanic (int).}
+\item{pclass}{Passenger class, 1 = first, 2 = second, 3 = third (integer).}
+\item{survived}{Did the passenger survive (integer, 1 = survived, 0 = died).}
+\item{name}{Passenger name (character).}
+\item{sex}{Passenger sex, female or male (character).}
+\item{age}{Passenger age in years, with fractions for infants (numeric; 263 NAs).}
+\item{sibsp}{Number of siblings / spouses aboard the Titanic (integer).}
+\item{parch}{Number of parents / children aboard the Titanic (integer).}
 \item{ticket}{Ticket number (character).}
-\item{fare}{Passenger fare (numeric).}
-\item{cabin}{Cabin number (character).}
-\item{embarked}{Port of Embarkation (character).}
-\item{boat}{Passenger rescue boat number (character).}
-\item{body}{Passenger body size (int).}
-\item{home.dest}{Passenger home destination (character).}
+\item{fare}{Passenger fare in British pounds (numeric; 1 NA).}
+\item{cabin}{Cabin number (character; 1014 empty).}
+\item{embarked}{Port of embarkation, C = Cherbourg, Q = Queenstown, S = Southampton (character; 2 empty).}
+\item{boat}{Lifeboat in which the passenger was rescued (character; 823 empty).}
+\item{body}{Identification number of the body, for recovered victims (integer; 1188 NAs).}
+\item{home.dest}{Home / destination of the passenger (character; 564 empty).}
 }
 }
 \source{
-\url{http://biostat.mc.vanderbilt.edu/wiki/Main/DataSets}
+Data set titanic3 of the Department of Biostatistics, Vanderbilt University, now at \url{https://hbiostat.org/data/}
 }
 \usage{
 titanic
 }
 \description{
-Survival of passengers on the MS titanic
+Survival of the passengers of the Titanic, which sank in 1912.
+}
+\details{
+The data set titanic3 was compiled by Thomas Cason, mainly from the Encyclopedia Titanica, and reflects the state of knowledge of August 1999.
+
+In numeric columns, missing values are NA. In the character columns cabin, embarked, boat and home.dest, they are empty strings ("").
 }
 \examples{
 titanic_df <- titanic
@@ -49,7 +54,7 @@ plot( titanic_df$sex , titanic_df$survived,
       ylab = "survived 1=yes/ 0=no", xlab= "sex")
 
 plot( titanic_df$pclass, titanic_df$survived,
-      ylab = "passenger class", xlab= "sex")
+      ylab = "survived 1=yes/ 0=no", xlab= "passenger class")
 
 
 
@@ -71,15 +76,6 @@ DHARMa::testQuantiles(res)
 DHARMa::testDispersion(res)
 
 DHARMa::testZeroInflation(res)
-
-# adding random effect -------------------------------------------------
-fit2 <-  glmmTMB(survived ~ pclass + sex + age + sibsp + (1|name),
-                 family = binomial , data = titanic_df)
-summary(fit)
-
-
-res2 <- simulateResiduals(fit2)
-plot(res2)
 }
 \author{
 Florian Hartig

@@ -2,7 +2,7 @@ library(EcoData)
 
 oldpar <- par(mfrow = c(1,2))
 contour(x = 1:ncol(volcano), y = 1:nrow(volcano), t(volcano), asp = 1)
-points(volcanoisland$x, volcanoisland$y, cex = volcanoisland$wind)
+points(volcanoisland$x, volcanoisland$y, cex = volcanoisland$windMean / mean(volcanoisland$windMean))
 persp(volcano)
 par(oldpar)
 
@@ -38,8 +38,9 @@ summary(fit)
 # Residual checks for lm
 
 fit = lm(windObs ~ sAltitude, data =  volcanoisland)
-par(mfrow = c(2,2))
+oldpar <- par(mfrow = c(2,2))
 plot(fit)
+par(oldpar)
 
 library(effects)
 plot(allEffects(fit, partial.residuals = TRUE))

@@ -5,16 +5,18 @@
 \alias{plantPhylo}
 \title{Plant Phylogeny}
 \format{
-An object of class \code{phylo} of length 6.
+An object of class "phylo" (see package ape) with 5122 tips and 3345 internal nodes. The tree contains polytomies. All tips have the same distance of 425.5 to the root, presumably in million years. 4696 tip labels are species names with underscores, some of them hybrids or aggregates; the other 426 are names of families or other higher taxa.
 }
 \usage{
 plantPhylo
 }
 \description{
-Phylogeny of 5122 plant species
+Dated phylogeny of 5122 plant taxa
 }
 \details{
-Can be used e.g. together with \code{seedBank}.
+Can be used e.g. together with \code{\link{seedBank}}, whose species are all contained in the tree.
+
+The source of the file is not documented. Rosbakh, Pichler and Poschlod (2022), who analyzed the seed bank data, used the phylogeny of the European flora by Durka and Michalski (2012).
 }
 \examples{
 library(ape)
@@ -36,6 +38,11 @@ phyl.upd2 = multi2di(phyl.upd)
 
 # phylogenetic distance matrix
 dist_phylo = ape::cophenetic.phylo(phyl.upd2)
+}
+\references{
+Durka, W. and Michalski, S. G. (2012) Daphne: a dated phylogeny of a large European flora for phylogenetically informed ecological analyses. Ecology 93(10), 2297. \doi{10.1890/12-0743.1}
+
+Rosbakh, S., Pichler, M., & Poschlod, P. (2022). Machine-learning algorithms predict soil seed bank persistence from easily available traits. Applied Vegetation Science, 25(2), e12660. \doi{10.1111/avsc.12660}
 }
 \author{
 Maximilian Pichler

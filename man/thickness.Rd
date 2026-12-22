@@ -5,57 +5,48 @@
 \alias{thickness}
 \title{Thickness}
 \format{
-An object of class \code{data.frame} with 75 rows and 6 columns.
+A data frame with 75 observations of 6 variables:
+\describe{
+\item{ID}{Number of the location (integer).}
+\item{east, north}{Distance from the southwest corner of the area in eastern and northern direction, in units of 1000 feet (numeric).}
+\item{thick}{Thickness of the coal seam in feet (numeric).}
+\item{soil}{Soil quality (numeric; no unit documented).}
+\item{dummy}{Grouping variable with the constant value 1, needed for the specification of spatial correlation structures in some packages (integer).}
+}
 }
 \source{
-\url{https://stats.idre.ucla.edu/r/faq/how-do-i-model-a-spatially-autocorrelated-outcome/}
+\url{https://stats.oarc.ucla.edu/r/faq/how-do-i-model-a-spatially-autocorrelated-outcome/}
 }
 \usage{
 thickness
 }
 \description{
-thickness of coal
+Simulated measurements of the thickness of coal seams at 75 locations, an example for spatially autocorrelated data.
 }
 \details{
-Measured thickness of coal seams at different coordinates from
-\describe{
-\item{ID}{ID.}
-\item{east}{East coordinates.}
-\item{north}{North coordinates.}
-\item{thick}{Thickness of coal seams.}
-\item{soil}{Measuring the soil quality.}
-\item{dummy}{Dummy grouping variable.}
-}
+The locations and the thickness are the data set Sashelp.Thick of SAS/STAT, which simulates measurements in an approximately square area. The variables soil and dummy were added in the tutorial from which the data were downloaded.
 }
 \examples{
-thickness_df <- thickness
-head(thickness_df)
+str(thickness)
 
-str(thickness_df)
+plot(north ~ east, cex = thick / 40, data = thickness)
 
-
-# ------------------------------------------------------------------------------
-library(glmmTMB)
-
-fit <- glmmTMB(thick ~ soil + (1|dummy), data = thickness_df)
+fit <- lm(thick ~ soil, data = thickness)
 summary(fit)
 
+# test for spatial autocorrelation
 library(DHARMa)
 res <- simulateResiduals(fit)
-plot(res)
+testSpatialAutocorrelation(res, x = thickness$east, y = thickness$north)
 
-
-# adding spatial correlation    ------------------------------------------------
-fit2 <- glmmTMB(thick ~ soil + (1|dummy) , dispformula = ~ east + north, data = thickness_df)
+# adding spatial correlation
+library(nlme)
+fit2 <- gls(thick ~ soil, correlation = corGaus(form = ~ east + north, nugget = TRUE),
+            data = thickness)
 summary(fit2)
-
-res <- simulateResiduals(fit2)
-plot(res)
-
-DHARMa::testQuantiles(res)
-DHARMa::testDispersion(res)
-
-DHARMa::testZeroInflation(res)
+}
+\references{
+SAS/STAT User's Guide, Coal Seam Thickness Data, \url{https://support.sas.com/documentation/cdl/en/statug/66859/HTML/default/statug_sashelp_sect014.htm}
 }
 \author{
 Andreas Ettner, Florian Hartig

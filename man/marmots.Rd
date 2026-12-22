@@ -5,13 +5,56 @@
 \alias{marmots}
 \title{Marmots}
 \format{
-A 'data.frame': 896 obs. of 55 variables.
+A data frame with 896 observations of 55 variables:
+\describe{
+\item{ANIMAL}{ID of the animal (integer).}
+\item{YEAR}{Year, 1963 to 2004 (integer).}
+\item{AGE}{Age of the animal, 1 to 14 (integer), presumably in years; 8 NAs.}
+\item{REPLAST}{Not documented (integer, 0 or 1; 290 NAs).}
+\item{YOUNG}{Number of young, 0 to 7 (integer).}
+\item{MYEARL, FYEARL}{Not documented; the names suggest the number of male and female yearlings (integer).}
+\item{MATRILINE}{Not documented (integer, 0 to 7; 21 NAs).}
+\item{OTHFEM}{Not documented; the name suggests the number of other females (integer; 61 NAs).}
+\item{MALEPRES, NEWMALE}{Not documented; the names suggest whether a male or a new male was present (logical).}
+\item{YOUNGAD, OFFSPYOUNG, OLDAD, OFFSPOLD, SAMEAD, OFFSSAME}{Not documented (integer).}
+\item{X2YR}{Not documented; the column is called 2YR in the raw data (integer; 40 NAs).}
+\item{GPUP}{Not documented (integer, 0 to 58; 43 NAs).}
+\item{MYOUNGAM, FYOUNGAM, MYEARLAM, FYEARLAM, FADAM}{Not documented (numeric, between 0 and 1; NA in most rows).}
+\item{MYEARLAG, FYEARLAG, FADAG}{Not documented (numeric, between 0 and 1; NA in most rows).}
+\item{MYEARLAMNK, FYEARLAMNK, FADAMNK, MYEARLAGNK, FYEARLAGNK, FADAGNK}{Not documented (numeric, between 0 and 1; NA in most rows).}
+\item{COLONY}{ID of the colony (integer).}
+\item{ELEV}{Elevation of the colony, 2867 to 3047 (integer), presumably in m.}
+\item{RESIDENT}{Not documented (integer, 0 or 1).}
+\item{FSNOWF, LSNOWF, FSNOWC, LSNOWC}{Not documented; names and values suggest the day of the year of the first and last snowfall and snow cover (integer).}
+\item{LWINT1, LWINT2}{Not documented; names and values suggest the length of the winter in days, in two definitions (integer).}
+\item{GROWSEAS1, GROWSEAS2}{Not documented; names and values suggest the length of the growing season in days, in two definitions (integer).}
+\item{SEPMAYPRECIP, JUNEPRECIP, JULYPRECIP, AUGPRECIP, JUNJULPRECIP, JULAUGPRECIP, JUNAUGPRECIP}{Precipitation in the months in the name (numeric; the unit is not documented).}
+\item{TEMPSEPTNOV, TEMPJUNAUG}{Temperature from September to November and June to August (numeric); the values suggest degrees Fahrenheit.}
+\item{MATDOM, ADFEMDOM}{Not documented (integer; NA in most rows).}
+}
 }
 \usage{
 marmots
 }
 \description{
-Unfortunately no description available.
+Life history of 291 marmots in 9 colonies between 1963 and 2004, with climate data. One row per animal and year.
+}
+\details{
+The source of the data and the meaning of most variables are not documented. The descriptions below only state what follows from the column names and values.
+
+The climate variables have one value per year, and ELEV has one value per colony. The precipitation columns with two or three months in their name are the sums of the monthly values, except in 1981, where JUNEPRECIP is 0 but the sum for June to August (JUNAUGPRECIP) is larger than the sum of the three months. The value 0 for June 1981 is thus probably a missing value, and JUNJULPRECIP is too small in this year.
+}
+\examples{
+str(marmots)
+
+# number of observations per animal
+hist(table(marmots$ANIMAL))
+
+# number of young, with random intercepts for repeated observations
+library(glmmTMB)
+fit <- glmmTMB(YOUNG ~ AGE + (1 | ANIMAL) + (1 | YEAR) + (1 | COLONY),
+               ziformula = ~ 1, family = poisson, data = marmots)
+summary(fit)
 }
 \author{
 Florian Hartig

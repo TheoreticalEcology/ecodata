@@ -1,15 +1,12 @@
-solomonIsland_df <- solomonislands
-head(solomonIsland_df)
+head(solomonislands)
 
+# species-area relationship
+plot(Species ~ log10(Area), data = solomonislands)
+plot(Species ~ Distance, data = solomonislands)
 
-# factorize variables -------------------------------------------------
-solomonIsland_df$Island = as.factor(solomonIsland_df$Island)
-
-
-# plotting variables -------------------------------------------------
-plot(solomonIsland_df$Species, 1:nrow(solomonIsland_df))
-plot(solomonIsland_df$Island, solomonIsland_df$Species)
-
-fit <- glm(Species ~ Area + Distance, data=solomonIsland_df, family = poisson)
+fit <- MASS::glm.nb(Species ~ log10(Area) + Distance, data = solomonislands)
 summary(fit)
-image(xtabs(residuals(fit)~Area + Distance, data=solomonIsland_df))
+
+library(DHARMa)
+res <- simulateResiduals(fit)
+plot(res)

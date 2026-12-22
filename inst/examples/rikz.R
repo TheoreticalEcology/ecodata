@@ -12,7 +12,7 @@ plot(rikz_df$humus,rikz_df$Polychaeta)
 
 
 library(glmmTMB)
-# binomial model -------------------------------------------------
+# negative binomial model -------------------------------------------------
 fit <-  glmmTMB(Crustacea ~  salinity +
                 temperature + NAP + humus ,
                 family = nbinom1,

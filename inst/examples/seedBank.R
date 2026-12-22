@@ -24,8 +24,9 @@ data = data[rows, ]
 
 
 
-# LM example:
-m1 = lm(log(SBDensity+1)~sAltitude, data = data)
+# LMM example:
+library(lme4)
+m1 = lmer(log(SBDensity+1)~sAltitude + (1|Site) + (1|Species), data = data)
 summary(m1)
 
 # Include phylogeny:
@@ -40,9 +41,12 @@ phyl.upd = drop.tip(plantPhylo, obj$tree_not_data)
 phyl.upd2 = multi2di(phyl.upd)
 
 
-# Fit phylogentic correlation structure
+# Fit phylogenetic correlation structure. This requires one row per species,
+# here the means over the sites:
 library(nlme)
-m2 = gls(log(SBDensity+1)~sAltitude, 
+data$logSBDensity = log(data$SBDensity + 1)
+speciesMeans = aggregate(cbind(logSBDensity, SeedMass) ~ Species, data = data, FUN = mean)
+m2 = gls(logSBDensity~log(SeedMass), 
          correlation = corBrownian(phy = phyl.upd2, form =~ Species), 
-         data = data)
+         data = speciesMeans)
 summary(m2)

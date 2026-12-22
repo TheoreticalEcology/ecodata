@@ -2,7 +2,7 @@ birdfeeding_df <- birdfeeding
 head(birdfeeding_df)
 
 str(birdfeeding_df)
-plot(birdfeeding_df$feeding, birdfeeding_df$attractiveness)
+plot(feeding ~ attractiveness, data = birdfeeding_df)
 
 
 

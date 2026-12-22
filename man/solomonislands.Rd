@@ -5,36 +5,39 @@
 \alias{solomonislands}
 \title{Solomon Islands - Island Biogeography}
 \format{
-A 'data.frame': 40 obs. of 3 variables:
+A data frame with 52 observations of 4 variables:
 \describe{
 \item{Island}{Island name (character).}
-\item{Species}{Species richness on the respective island (numeric).}
-\item{Area}{Island area (numeric).}
-\item{Distance}{Distance to mainland (numeric).}
+\item{Species}{Species richness of the island (integer).}
+\item{Area}{Island area, 0.0027 to 3317 (numeric; the unit is not documented). Strongly skewed, consider a log transformation.}
+\item{Distance}{Measure of the isolation of the island, 0 to 384 (numeric; unit and definition are not documented).}
 }
 }
 \usage{
 solomonislands
 }
 \description{
-A classical data set of island biogeography - Number of species found on the Solomon islands, as a function of distance to mainland and island area
+A classical data set of island biogeography: number of species on 52 islands, mostly of the Solomon Islands, as a function of the area and isolation of the island.
+}
+\details{
+The source of the data is not documented, nor are the units and the definition of Distance. Distance is 0 for 37 of the 52 islands, among them the largest ones, so it is not simply the distance to the mainland. A classical study of this system is Diamond and Mayr (1976).
 }
 \examples{
-solomonIsland_df <- solomonislands
-head(solomonIsland_df)
+head(solomonislands)
 
+# species-area relationship
+plot(Species ~ log10(Area), data = solomonislands)
+plot(Species ~ Distance, data = solomonislands)
 
-# factorize variables -------------------------------------------------
-solomonIsland_df$Island = as.factor(solomonIsland_df$Island)
-
-
-# plotting variables -------------------------------------------------
-plot(solomonIsland_df$Species, 1:nrow(solomonIsland_df))
-plot(solomonIsland_df$Island, solomonIsland_df$Species)
-
-fit <- glm(Species ~ Area + Distance, data=solomonIsland_df, family = poisson)
+fit <- MASS::glm.nb(Species ~ log10(Area) + Distance, data = solomonislands)
 summary(fit)
-image(xtabs(residuals(fit)~Area + Distance, data=solomonIsland_df))
+
+library(DHARMa)
+res <- simulateResiduals(fit)
+plot(res)
+}
+\references{
+Diamond, J. M. and Mayr, E. (1976) Species-area relation for birds of the Solomon Archipelago. Proceedings of the National Academy of Sciences 73(1), 262-266. \doi{10.1073/pnas.73.1.262}
 }
 \author{
 Florian Hartig

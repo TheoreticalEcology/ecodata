@@ -5,14 +5,14 @@
 \alias{barbetData}
 \title{barbetData}
 \format{
-A 'data.frame': 33 obs. of 7 variables:
+A data frame with 33 observations of 7 variables:
 \describe{
-\item{wing}{ (numeric).}
-\item{Lnalt}{Altitude at which a species is found (numeric).}
-\item{patch}{ (numeric).}
-\item{colour}{ (numeric).}
-\item{Frequency}{ (numeric).}
-\item{Length}{ (numeric).}
+\item{wing}{Not described in the source (numeric).}
+\item{Lnalt}{Altitude at which a species is found, apparently the natural logarithm of the altitude in m (numeric).}
+\item{patch}{Not described in the source (numeric).}
+\item{colour}{Not described in the source (numeric).}
+\item{Frequency}{Not described in the source (numeric).}
+\item{Length}{Not described in the source (numeric).}
 \item{Lnote}{Length of the note in the bird's respective song (numeric).}
 }
 }

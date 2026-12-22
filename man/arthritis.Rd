@@ -5,52 +5,45 @@
 \alias{arthritis}
 \title{Arthritis}
 \format{
-A 'data.frame': 84 obs. of 5 variables:
+A data frame with 84 observations of 5 variables:
 \describe{
-\item{ID}{Patient ID.}
-\item{Treatment}{Factor indicating treatment (Placebo, Treated).}
-\item{Sex}{Factor indicating sex (Female, Male).}
-\item{Age}{Age of patient.}
-\item{Improved}{Ordered factor indicating treatment outcome (None, Some, Marked).}
+\item{ID}{Patient ID (integer).}
+\item{Treatment}{Treatment (factor: Placebo, Treated).}
+\item{Sex}{Sex of the patient (factor: Female, Male).}
+\item{Age}{Age of the patient in years (integer).}
+\item{Improved}{Treatment outcome (ordered factor: None < Some < Marked).}
 }
 }
 \source{
-\url{https://www.picostat.com/dataset/r-dataset-package-vcd-arthritis}
+Data set Arthritis of package vcd, which took it from Friendly, M. (2000) Visualizing Categorical Data. SAS Institute, Cary, NC.
 }
 \usage{
 arthritis
 }
 \description{
-Arthritis treatment data
+Data from a double-blind clinical trial of a new treatment for rheumatoid arthritis (Koch and Edwards, 1988). One row per patient.
 }
 \examples{
-arthritis_df <- arthritis
+str(arthritis)
 
-arthritis_df$Treatment = as.factor(arthritis_df$Treatment)
-arthritis_df$Sex = as.factor(arthritis_df$Sex)
-arthritis_df$Improved = as.factor(arthritis_df$Improved)
+# outcome per treatment
+mosaicplot(Improved ~ Treatment, data = arthritis)
 
-
-str(arthritis_df)
-plot(arthritis_df$Improved , c(1:84))
-plot(arthritis_df$Treatment , c(1:84))
-
-
-library(glmmTMB)
-# binomial model -------------------------------------------------
-fit <-  glmmTMB(Treatment ~ Improved + Age + Sex, family = binomial, data = arthritis_df)
+# binomial model: any improvement vs. none ------------------------
+fit <- glm(Improved != "None" ~ Treatment + Sex + Age,
+           family = binomial, data = arthritis)
 summary(fit)
-
-
 
 library(DHARMa)
 res <- simulateResiduals(fit)
 plot(res)
 
-
-DHARMa::testDispersion(res)
-
-DHARMa::testOutliers(res)
+# proportional odds model for the ordered outcome -----------------
+fit2 <- MASS::polr(Improved ~ Treatment + Sex + Age, data = arthritis, Hess = TRUE)
+summary(fit2)
+}
+\references{
+Koch, G. and Edwards, S. (1988) Clinical efficiency trials with categorical data. In: Peace, K. E. (ed.) Biopharmaceutical Statistics for Drug Development, 403-451. Marcel Dekker, New York.
 }
 \author{
 Florian Hartig

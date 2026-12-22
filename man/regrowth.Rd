@@ -5,49 +5,42 @@
 \alias{regrowth}
 \title{Regrowth}
 \format{
-A 'data.frame': 40 obs. of 3 variables:
+A data frame with 40 observations of 3 variables:
 \describe{
-\item{Root}{Root biomass (numeric).}
-\item{Fruit}{Fruit biomass (numeric).}
-\item{Grazing}{Grazed or not (factor).}
+\item{Root}{Diameter of the top of the rootstock before the experiment in mm, a measure of initial plant size (numeric).}
+\item{Fruit}{Dry weight of the fruits at the end of the experiment in mg (numeric).}
+\item{Grazing}{Treatment: Grazed or Ungrazed (character).}
 }
 }
 \usage{
 regrowth
 }
 \description{
-Plant regrowth observations
+Fruit production of 40 plants of scarlet gilia (Ipomopsis aggregata), of which 20 were grazed by rabbits early in the season and could then regrow. The size of the root before the experiment is a covariate.
+}
+\details{
+Variables and design correspond to the data set ipomopsis of package asbio, which is taken from Crawley (2007). Species, meaning and units given here follow the documentation of that data set.
 }
 \examples{
-regrowth_df <- regrowth
-head(regrowth_df)
+str(regrowth)
 
-str(regrowth_df)
+boxplot(Fruit ~ Grazing, data = regrowth)
+plot(Fruit ~ Root, col = ifelse(Grazing == "Grazed", "red", "black"), data = regrowth)
 
-# factorize variables -------------------------------------------------
-regrowth_df$Grazing = as.factor(regrowth_df$Grazing )
+# Grazed plants had more fruits, but also larger roots before the experiment.
+# The effect of grazing changes its sign when adjusting for root size.
+fit1 <- lm(Fruit ~ Grazing, data = regrowth)
+summary(fit1)
 
-
-plot(regrowth_df$Grazing, regrowth_df$Root)
-plot(regrowth_df$Grazing, regrowth_df$Fruit)
-
-
-library(glmmTMB)
-# binomial model -------------------------------------------------
-fit <-  glmmTMB(Grazing ~  Root ,family = binomial , data = regrowth_df)
-summary(fit)
-
+fit2 <- lm(Fruit ~ Root + Grazing, data = regrowth)
+summary(fit2)
 
 library(DHARMa)
-res <- simulateResiduals(fit)
+res <- simulateResiduals(fit2)
 plot(res)
-
-
-DHARMa::testQuantiles(res)
-
-
-
-
+}
+\references{
+Crawley, M. J. (2007) The R Book. Wiley.
 }
 \author{
 Florian Hartig

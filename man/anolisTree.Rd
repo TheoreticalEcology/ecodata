@@ -3,24 +3,36 @@
 \docType{data}
 \name{anolisTree}
 \alias{anolisTree}
-\title{anolisTree}
+\title{Phylogeny of Anolis lizards}
 \format{
-An object of class \code{phylo} of length 4.
+An object of class "phylo" (see package ape) with 100 tips and 99 internal nodes. The tip labels are the species epithets in \code{anolisData$species}, in a different order.
 }
 \usage{
 anolisTree
 }
 \description{
-anolisTree data from Dormann et al., Methods to account for spatial autocorrelation in the analysis of species distributional data: A review Ecography, 2007, 30, 609-628
+Phylogenetic tree of the 100 species of Anolis lizards in \code{\link{anolisData}}.
 }
 \details{
-From Wikipedia:
+The source of the tree is not documented. The tree is fully resolved and ultrametric. Its branch lengths are scaled so that the distance from the root to each tip is 1.
+}
+\examples{
+library(ape)
 
-Rhinogradentia is a fictitious order of mammal invented by German zoologist Gerolf Steiner. Members of the order, known as rhinogrades or anolisTrees, are characterized by a nose-like feature called a nasorium, which evolved to fulfill a wide variety of functions in different species. Steiner also created a fictional persona, naturalist Harald Stuempke, who is credited as author of the 1957 book Bau und Leben der Rhinogradentia (translated into English in 1967 as The anolisTrees: Form and Life of the Rhinogrades). According to Steiner, it is the only remaining record of the animals, which were wiped out, along with all the world's Rhinogradentia researchers, when the small Pacific archipelago they inhabited sank into the ocean due to nearby atomic bomb testing.
+# bring the data in the order of the tree
+data <- anolisData[match(anolisTree$tip.label, anolisData$species), ]
+rownames(data) <- data$species
 
-Successfully mimicking a genuine scientific work, Rhinogradentia has appeared in several publications without any note of its fictitious nature, sometimes in connection with April Fools' Day.
+plot(anolisTree, type = "fan", cex = 0.5)
 
-From the paper: We have a data frame with several anolisTree response variables (you can think of those as different studies), of different types (continous, count, binary data). Explanatory variables are x, y, rain, djungle!
+# Do ecomorphs differ in size? With and without phylogenetic correlation
+fit <- lm(SVL ~ ecomorph, data = data)
+anova(fit)
+
+library(nlme)
+fit2 <- gls(SVL ~ ecomorph, data = data,
+            correlation = corBrownian(phy = anolisTree, form = ~ species))
+anova(fit2)
 }
 \author{
 Florian Hartig

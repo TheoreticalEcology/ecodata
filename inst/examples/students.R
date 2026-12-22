@@ -11,13 +11,13 @@ students_df$age = as.factor(students_df$age)
 
 # plotting variables -------------------------------------------------
 plot(students_df$G1.x, students_df$G1.y)
-abline(a = 1, b = 1, col = "red")
+abline(a = 0, b = 1, col = "red")
 
 plot(students_df$G2.x, students_df$G2.y)
-abline(a = 1, b = 1, col = "red")
+abline(a = 0, b = 1, col = "red")
 
 plot(students_df$G3.x, students_df$G3.y)
-abline(a = 1, b = 1, col = "red")
+abline(a = 0, b = 1, col = "red")
 
 
 library(glmmTMB)

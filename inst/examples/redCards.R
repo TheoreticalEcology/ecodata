@@ -1,32 +1,23 @@
+str(redCards)
+
+# preparing data: mean rating of the skin tone, sums per player ---
 redCards_df <- redCards
-head(redCards_df)
+redCards_df$skinTone <- (redCards_df$rater1 + redCards_df$rater2) / 2
+players <- aggregate(cbind(redCards, games) ~ playerShort + skinTone + leagueCountry,
+                     data = redCards_df, FUN = sum)
+head(players)
 
-str(redCards_df)
-
-# preparing data -------------------------------------------------
-
-redCards_df$mrater <- apply(FUN=mean, X=redCards_df[,which(grepl(
-                  x=colnames(redCards_df),pattern = "rater"))], MARGIN = 1)
-
-redCards_df <- redCards_df[which(!is.na(redCards_df$mrater)),]
-redCards_df$refNum = as.factor(redCards_df$refNum)
-
-## ..................................
 library(glmmTMB)
-fit <- glmmTMB(redCards ~ scale(mrater) + (1|playerShort)  + (1|refNum),
-               data = redCards_df, family= nbinom2,
-               dispformula = ~ 1,
-               ziformula = ~ 1)
-
+fit <- glmmTMB(redCards ~ scale(skinTone) + leagueCountry + offset(log(games)),
+               data = players, family = nbinom2)
 summary(fit)
 
-
-## ..................................
 library(DHARMa)
 res <- simulateResiduals(fit)
-res
+plot(res)
 
-
-testQuantiles(res)
-testOutliers(res)
-testZeroInflation(res)
+# Model for the player-referee dyads. This model accounts for the referees,
+# but takes much longer to fit:
+# glmmTMB(redCards ~ scale(skinTone) + offset(log(games)) +
+#           (1 | playerShort) + (1 | refNum),
+#         data = redCards_df, family = poisson)

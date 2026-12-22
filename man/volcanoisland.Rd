@@ -5,18 +5,35 @@
 \alias{volcanoisland}
 \title{Volcano Island}
 \format{
-A 'data.frame': 1000 obs. of 21 variables.
+A data frame with 1000 observations (100 plots in 10 years) of 16 variables:
+\describe{
+\item{dataID}{Number of the observation (integer).}
+\item{plot}{Plot ID (factor, 100 levels).}
+\item{year}{Year of the observation, 1 to 10 (integer).}
+\item{x, y}{Position of the plot, as column and row of the elevation matrix \code{\link[datasets]{volcano}}, i.e. in units of 10 m (integer).}
+\item{altitude}{Altitude of the plot in m (numeric).}
+\item{habitatQuality}{Habitat quality of the plot, standardized scale (numeric).}
+\item{earth}{Property of the soil of the plot, spatially autocorrelated (numeric, no unit).}
+\item{sAltitude}{Altitude, scaled to mean 0 and standard deviation 1 (numeric).}
+\item{windMean}{Mean wind speed at the plot (numeric, no unit).}
+\item{windObs}{Wind speed during the observation (numeric, no unit).}
+\item{lizards}{Are there lizards at the plot (integer, 1 = yes, 0 = no)? Constant over time.}
+\item{lizardsObs}{Were lizards observed in this year (integer, 1 = yes, 0 = no)?}
+\item{beetles}{Number of beetles of the first type (integer).}
+\item{beetles2}{Number of beetles of the second type (integer).}
+\item{survivedOf20}{Number of beetles out of 20 that survived (integer).}
+}
 }
 \usage{
 volcanoisland
 }
 \description{
-Ecological observations on a Lonely Volcano island
+Simulated ecological observations on a lonely volcano island
 }
 \details{
 We are looking at the Maunga Whau (Mt Eden), one of about 50 volcanos in the Auckland volcanic field.
 
-A crazy ecologist has created 100 permanent beetle observation plots across the volcano (random), and monitored them for 10 years, so you have one observation each year. Below a visualization of the terrain
+A crazy ecologist has created 100 permanent beetle observation plots across the volcano (random), and monitored them for 10 years, so you have one observation each year.
 
 We have also a bunch of other things going on. For example,
 \itemize{
@@ -26,14 +43,20 @@ We have also a bunch of other things going on. For example,
 \item Moreover, the ecologist also did a beetle survival study each year at each site. Don't ask me how he did it, but you have get for each year and each site how many of 20 beetles survived.
 }
 
-The main question of the study was to understand how beetle abudance depends on altitude. Here is an overview of counts per site and year.
+The main question of the study was to understand how beetle abundance depends on altitude.
 }
+\section{How the data were simulated}{
+
+
+Only the terrain is real, all other variables are simulated. To not spoil the questions above, the simulation is not explained here, but in the script data-raw/DataCreationMaster.Rmd in the source repository. The script does not exactly reproduce the variable beetles2.
+}
+
 \examples{
 library(EcoData)
 
 oldpar <- par(mfrow = c(1,2))
 contour(x = 1:ncol(volcano), y = 1:nrow(volcano), t(volcano), asp = 1)
-points(volcanoisland$x, volcanoisland$y, cex = volcanoisland$wind)
+points(volcanoisland$x, volcanoisland$y, cex = volcanoisland$windMean / mean(volcanoisland$windMean))
 persp(volcano)
 par(oldpar)
 
@@ -69,8 +92,9 @@ summary(fit)
 # Residual checks for lm
 
 fit = lm(windObs ~ sAltitude, data =  volcanoisland)
-par(mfrow = c(2,2))
+oldpar <- par(mfrow = c(2,2))
 plot(fit)
+par(oldpar)
 
 library(effects)
 plot(allEffects(fit, partial.residuals = TRUE))

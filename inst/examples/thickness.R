@@ -1,28 +1,17 @@
-thickness_df <- thickness
-head(thickness_df)
+str(thickness)
 
-str(thickness_df)
+plot(north ~ east, cex = thick / 40, data = thickness)
 
-
-# ------------------------------------------------------------------------------
-library(glmmTMB)
-
-fit <- glmmTMB(thick ~ soil + (1|dummy), data = thickness_df)
+fit <- lm(thick ~ soil, data = thickness)
 summary(fit)
 
+# test for spatial autocorrelation
 library(DHARMa)
 res <- simulateResiduals(fit)
-plot(res)
+testSpatialAutocorrelation(res, x = thickness$east, y = thickness$north)
 
-
-# adding spatial correlation    ------------------------------------------------
-fit2 <- glmmTMB(thick ~ soil + (1|dummy) , dispformula = ~ east + north, data = thickness_df)
+# adding spatial correlation
+library(nlme)
+fit2 <- gls(thick ~ soil, correlation = corGaus(form = ~ east + north, nugget = TRUE),
+            data = thickness)
 summary(fit2)
-
-res <- simulateResiduals(fit2)
-plot(res)
-
-DHARMa::testQuantiles(res)
-DHARMa::testDispersion(res)
-
-DHARMa::testZeroInflation(res)

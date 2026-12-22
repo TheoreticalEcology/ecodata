@@ -5,39 +5,37 @@
 \alias{rikz}
 \title{RIKZ}
 \format{
-A 'data.frame' with the 17 variables below for 45 stations.
+A data frame with 45 observations of 17 variables:
 \describe{
 \item{Sample}{Index of sampling station.}
-\item{Polychaeta}{Number of species that were found of this faunal group.}
-\item{Crustacea}{Number of species that were found of this faunal group.}
-\item{Mollusca}{Number of species that were found of this faunal group.}
-\item{Insecta}{Number of species that were found of this faunal group.}
-\item{week}{In which of 4 weeks was this plot probed.}
+\item{Polychaeta, Crustacea, Mollusca, Insecta}{Abundance of the faunal group at the station. The original survey counted the individuals of 75 species. Values up to 891 show that the columns are not species numbers.}
+\item{week}{Week of sampling, 1 to 4.}
 \item{angle1}{Angle of the station.}
-\item{angle2}{Slope of the beach at the plot.}
-\item{exposure}{Index composed of wave action etc.}
-\item{salinity}{Salinity at the plot.}
-\item{temperature}{Temperature measured.}
-\item{NAP}{Altitude of the plot compared to the mean sea level.}
-\item{penetrability}{Penetrability.}
+\item{angle2}{Slope of the beach.}
+\item{exposure}{Index of exposure, composed of surf zone, slope, grain size and depth of the anaerobic layer (8, 10 or 11).}
+\item{salinity}{Salinity.}
+\item{temperature}{Average temperature.}
+\item{NAP}{Height of the station relative to the mean sea level (Normaal Amsterdams Peil) in m.}
+\item{penetrability}{Penetrability of the sediment.}
 \item{grainsize}{Average diameter of sand grains.}
 \item{humus}{Fraction of organic material.}
-\item{chalk}{Amount of chalk measured.}
-\item{sorting1}{Variable from observational design.}
-
+\item{chalk}{Carbonate content of the sediment.}
+\item{sorting1}{Sorting of the grains, i.e. the variability of the grain size.}
 }
 }
 \source{
-\url{http://evol.bio.lmu.de/_statgen/Multivariate/11SS/RIKZGroups.txt}
+File RIKZGroups.txt from a statistics course at LMU Munich; the original link is no longer available.
 }
 \usage{
 rikz
 }
 \description{
-Data from the dutch National Institute for Coastal and Marine Management (RIKZ: Rijksinstituut voor Kust en Zee) to investigate the relationship between environmental factors and how they might affect benthic fauna.
+Data on the benthic macrofauna of nine sandy beaches at the Dutch coast, collected by the National Institute for Coastal and Marine Management (RIKZ: Rijksinstituut voor Kust en Zee) in summer 2002 to investigate the relationship between environmental factors and benthic fauna.
 }
 \details{
-Downloaded from https://www.uni-koblenz-landau.de/en/campus-landau/faculty7/environmental-sciences/landscape-ecology/Teaching/RIKZ_data/
+Five stations were sampled on each beach. The beach is not included as a variable, but the rows are ordered by beach, so that it can be added with \code{rikz$Beach = rep(1:9, each = 5)}. Observations from the same beach are not independent. The variables week, angle2, exposure, salinity and temperature have one value per beach.
+
+The units of most variables are not documented in the available sources.
 }
 \examples{
 rikz_df <- rikz
@@ -54,7 +52,7 @@ plot(rikz_df$humus,rikz_df$Polychaeta)
 
 
 library(glmmTMB)
-# binomial model -------------------------------------------------
+# negative binomial model -------------------------------------------------
 fit <-  glmmTMB(Crustacea ~  salinity +
                 temperature + NAP + humus ,
                 family = nbinom1,
@@ -71,6 +69,11 @@ plot(res)
 DHARMa::testQuantiles(res)
 DHARMa::testDispersion(res)
 
+}
+\references{
+Zuur, A. F., Ieno, E. N. and Smith, G. M. (2007) Analysing Ecological Data. Springer, New York. \doi{10.1007/978-0-387-45972-1}
+
+Janssen, G. and Mulder, S. (2005) Zonation of macrofauna across sandy beaches and surf zones along the Dutch coast. Oceanologia 47(2), 265-282.
 }
 \author{
 Florian Hartig

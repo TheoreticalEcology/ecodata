@@ -5,22 +5,29 @@
 \alias{snouter}
 \title{Snouter}
 \format{
-An object of class \code{data.frame} with 1108 rows and 34 columns.
+A data frame with 1108 observations of 34 variables:
+\describe{
+\item{X, Y}{Coordinates of the grid cell (integer).}
+\item{rain}{Artificial environmental variable, can be thought of as annual rainfall; a function of altitude with a rain shadow in the east (numeric).}
+\item{djungle}{Artificial environmental variable, dominated by noise (integer).}
+\item{snouter1.1, snouter1.2, snouter1.3, snouter1.4, snouter1.5, snouter1.6, snouter1.7, snouter1.8, snouter1.9, snouter1.10}{Continuous responses, normal distribution.}
+\item{snouter2.1, snouter2.2, snouter2.3, snouter2.4, snouter2.5, snouter2.6, snouter2.7, snouter2.8, snouter2.9, snouter2.10}{Binary responses, 0 or 1.}
+\item{snouter3.1, snouter3.2, snouter3.3, snouter3.4, snouter3.5, snouter3.6, snouter3.7, snouter3.8, snouter3.9, snouter3.10}{Count responses, approximately Poisson distributed.}
+}
+}
+\source{
+Electronic appendix E5171 of Dormann et al. (2007)
 }
 \usage{
 snouter
 }
 \description{
-Snouter data from Dormann et al., Methods to account for spatial autocorrelation in the analysis of species distributional data: A review Ecography, 2007, 30, 609-628
+Simulated distribution data of a virtual species on a virtual island, used by Dormann et al. (2007) to compare methods that account for spatial autocorrelation.
 }
 \details{
-From Wikipedia:
+The island consists of 1108 grid cells and is based on the elevation model of the Maunga Whau volcano in Auckland (see \code{\link[datasets]{volcano}}). The responses were simulated as a function of rain only, plus spatially autocorrelated errors. djungle has no effect. For each of the three response types there are ten data sets, which only differ in the random errors. The true effect of rain is -0.015 for the continuous data, -0.002 (logit scale) for the binary data and -0.001 (log scale) for the count data. For the binary data, the value is taken from the correction of the article, which originally stated -0.003.
 
-Rhinogradentia is a fictitious order of mammal invented by German zoologist Gerolf Steiner. Members of the order, known as rhinogrades or snouters, are characterized by a nose-like feature called a nasorium, which evolved to fulfill a wide variety of functions in different species. Steiner also created a fictional persona, naturalist Harald Stuempke, who is credited as author of the 1957 book Bau und Leben der Rhinogradentia (translated into English in 1967 as The Snouters: Form and Life of the Rhinogrades). According to Steiner, it is the only remaining record of the animals, which were wiped out, along with all the world's Rhinogradentia researchers, when the small Pacific archipelago they inhabited sank into the ocean due to nearby atomic bomb testing.
-
-Successfully mimicking a genuine scientific work, Rhinogradentia has appeared in several publications without any note of its fictitious nature, sometimes in connection with April Fools' Day.
-
-From the paper: We have a data frame with several snouter response variables (you can thing of those as different studies), of different types (continous, count, binary data). Explanatory variables are "X", "Y", "rain", "djungle"!
+The name refers to the snouters (Rhinogradentia), a fictitious order of mammals invented by the zoologist Gerolf Steiner.
 }
 \examples{
 # plotting the data
@@ -32,6 +39,9 @@ image(xtabs(snouter1.1~X+Y, data=snouter))
 ols1 <- lm(snouter1.1 ~ rain + djungle, data=snouter)
 summary(ols1)
 image(xtabs(residuals(ols1)~X+Y, data=snouter))
+}
+\references{
+Dormann, C. F. et al. (2007) Methods to account for spatial autocorrelation in the analysis of species distributional data: a review. Ecography 30, 609-628. \doi{10.1111/j.2007.0906-7590.05171.x}
 }
 \author{
 Florian Hartig

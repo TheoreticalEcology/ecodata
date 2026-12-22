@@ -5,20 +5,29 @@
 \alias{streams}
 \title{Streams}
 \format{
-A 'data.frame': 16 obs. of 2 variables:
+A data frame with 16 observations of 2 variables:
 \describe{
-\item{down}{After the water treatment filter.}
-\item{up}{Before the water treatment filter.}
+\item{down}{Value after the water treatment filter (integer).}
+\item{up}{Value before the water treatment filter (integer).}
 }
 }
 \source{
-\url{https://raw.githubusercontent.com/biometry/APES/master/Data/Simone/streams.txt}
+Statistics course APES, \url{https://raw.githubusercontent.com/biometry/APES/master/Data/Simone/streams.txt}
 }
 \usage{
 streams
 }
 \description{
-Data on water measurements of 16 rivers taken before and after a water treatment filter.
+Water quality at 16 locations along a river, measured before and after a water treatment filter.
+}
+\details{
+The data are paired, each row belongs to one location. The source does not state which water quality variable was measured, nor its unit.
+}
+\examples{
+boxplot(streams)
+
+# paired test, because both measurements were made at the same location
+t.test(streams$down, streams$up, paired = TRUE)
 }
 \author{
 Florian Hartig
