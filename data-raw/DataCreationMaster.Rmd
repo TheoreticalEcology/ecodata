@@ -151,7 +151,7 @@ usethis::use_data(rikz, overwrite = T)
 ## Streams
 
 ```{r}
-streams = read.table("streams.txt")
+streams = read.table("streams.txt", header = TRUE)
 usethis::use_data(streams, overwrite = T)
 ```
 
