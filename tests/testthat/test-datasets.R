@@ -8,3 +8,22 @@ test_that("every dataset loads and has a help page", {
     expect_true(length(utils::help(d, package = "EcoData")) > 0, info = d)
   }
 })
+
+test_that("seedBank has one row per site and species", {
+  expect_equal(nrow(seedBank), 1312)
+  expect_false(any(duplicated(seedBank[, c("Site", "Species")])))
+})
+
+test_that("nitrogenPlant has complete collection dates", {
+  expect_s3_class(nitrogenPlant$Collectiondate, "Date")
+  expect_false(anyNA(nitrogenPlant$Collectiondate))
+  # only three specimens have a date that does not fit the year in the source
+  expect_equal(sum(format(nitrogenPlant$Collectiondate, "%Y") != nitrogenPlant$Year), 3)
+})
+
+test_that("the categorical variables of arthritis are factors", {
+  expect_equal(levels(arthritis$Treatment), c("Placebo", "Treated"))
+  expect_equal(levels(arthritis$Sex), c("Female", "Male"))
+  expect_s3_class(arthritis$Improved, "ordered")
+  expect_equal(levels(arthritis$Improved), c("None", "Some", "Marked"))
+})
