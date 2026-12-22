@@ -32,7 +32,7 @@ Elemental composition (e.g. nitrogen, phosphorus, carbon) of the leaves of four 
 \details{
 The data were collected by the Terrestrial Ecology Research Group of the Memorial University of Newfoundland. The four sites are forest stands of different age. Geissinger et al. (2022) used the data to compare linear models of transformed proportions with beta regression.
 
-107 of the plots were sampled for the same species in both years. These samples have the same SampleID and are not independent.
+107 combinations of plot and species were sampled in both years. These samples have the same SampleID and are not independent.
 }
 \examples{
 str(elemental)

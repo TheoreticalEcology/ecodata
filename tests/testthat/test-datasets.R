@@ -5,7 +5,8 @@ test_that("every dataset loads and has a help page", {
     env = new.env()
     utils::data(list = d, package = "EcoData", envir = env)
     expect_true(exists(d, envir = env, inherits = FALSE), info = d)
-    expect_true(length(utils::help(d, package = "EcoData")) > 0, info = d)
+    # not utils::help(), which finds no help pages in devtools::test()
+    expect_true(length(help(d, package = "EcoData")) > 0, info = d)
   }
 })
 

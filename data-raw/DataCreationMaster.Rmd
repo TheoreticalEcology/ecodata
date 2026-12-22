@@ -263,10 +263,6 @@ colnames(seedBank)[33:35] = c("Temp", "Humidity", "Nitrogen")
 
 seedBank = as.data.frame(seedBank)
 
-colnames(seedBank)[33:35] = c(
-  "Temp", "Humidity", "Nitrogen"
-)
-
 usethis::use_data(seedBank, overwrite = T)
 ```
 

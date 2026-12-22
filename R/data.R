@@ -241,7 +241,7 @@ dataset_flower = function() {
 #'  \item{MATRILINE}{Not documented (integer, 0 to 7; 21 NAs).}
 #'  \item{OTHFEM}{Not documented; the name suggests the number of other females (integer; 61 NAs).}
 #'  \item{MALEPRES, NEWMALE}{Not documented; the names suggest whether a male or a new male was present (logical).}
-#'  \item{YOUNGAD, OFFSPYOUNG, OLDAD, OFFSPOLD, SAMEAD, OFFSSAME}{Not documented (integer).}
+#'  \item{YOUNGAD, OFFSPYOUNG, OLDAD, OFFSPOLD, SAMEAD, OFFSSAME}{Not documented (integer; 1 NA in YOUNGAD, OFFSPYOUNG and OLDAD, 2 NAs in OFFSPOLD and OFFSSAME).}
 #'  \item{X2YR}{Not documented; the column is called 2YR in the raw data (integer; 40 NAs).}
 #'  \item{GPUP}{Not documented (integer, 0 to 58; 43 NAs).}
 #'  \item{MYOUNGAM, FYOUNGAM, MYEARLAM, FYEARLAM, FADAM}{Not documented (numeric, between 0 and 1; NA in most rows).}
@@ -1271,7 +1271,7 @@ dataset_flower = function() {
 #'
 #' @details The data were collected by the Terrestrial Ecology Research Group of the Memorial University of Newfoundland. The four sites are forest stands of different age. Geissinger et al. (2022) used the data to compare linear models of transformed proportions with beta regression.
 #'
-#' 107 of the plots were sampled for the same species in both years. These samples have the same SampleID and are not independent.
+#' 107 combinations of plot and species were sampled in both years. These samples have the same SampleID and are not independent.
 #'
 #' @format A data frame with 524 observations of 27 variables. The units are those of the metadata of the data set, except for BiomassSum.
 #' \describe{

@@ -59,8 +59,8 @@ melanoma_df$thickness = scale(melanoma_df$thickness)
 
 library(glmmTMB)
 # binomial model -------------------------------------------------
-fit <-  glmmTMB(ecel ~  level + ici + DC + ulcer + thickness
-                + (1|sex), family = binomial , data = melanoma_df)
+fit <-  glmmTMB(ecel ~  level + ici + ulcer + thickness + sex,
+                family = binomial, data = melanoma_df)
 summary(fit)
 
 

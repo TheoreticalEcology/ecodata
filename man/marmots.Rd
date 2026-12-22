@@ -16,7 +16,7 @@ A data frame with 896 observations of 55 variables:
 \item{MATRILINE}{Not documented (integer, 0 to 7; 21 NAs).}
 \item{OTHFEM}{Not documented; the name suggests the number of other females (integer; 61 NAs).}
 \item{MALEPRES, NEWMALE}{Not documented; the names suggest whether a male or a new male was present (logical).}
-\item{YOUNGAD, OFFSPYOUNG, OLDAD, OFFSPOLD, SAMEAD, OFFSSAME}{Not documented (integer).}
+\item{YOUNGAD, OFFSPYOUNG, OLDAD, OFFSPOLD, SAMEAD, OFFSSAME}{Not documented (integer; 1 NA in YOUNGAD, OFFSPYOUNG and OLDAD, 2 NAs in OFFSPOLD and OFFSSAME).}
 \item{X2YR}{Not documented; the column is called 2YR in the raw data (integer; 40 NAs).}
 \item{GPUP}{Not documented (integer, 0 to 58; 43 NAs).}
 \item{MYOUNGAM, FYOUNGAM, MYEARLAM, FYEARLAM, FADAM}{Not documented (numeric, between 0 and 1; NA in most rows).}
