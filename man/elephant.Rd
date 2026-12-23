@@ -5,27 +5,33 @@
 \alias{elephant}
 \title{Elephant}
 \format{
-An object of class \code{list} of length 2.
+A list with two elements:
+\describe{
+\item{occurenceData}{A data.frame with 2991 rows and 20 variables: Presence (integer, 1 = presence (991 rows), 0 = background point (2000 rows)) and the environmental predictors bio1 to bio19.}
+\item{predictionData}{A RasterBrick (package raster) with the environmental predictors bio1 to bio19 for spatial predictions: 271 x 253 cells with a resolution of 1/6 degree, covering 2 degrees W to 40 degrees E and 34 degrees S to 11 degrees N.}
+}
+}
+\source{
+Angelov, B. (2020) interpretable_sdm. Zenodo. \doi{10.5281/zenodo.4048271}
 }
 \usage{
 elephant
 }
 \description{
-Species distribution and prediction data for the African elephant (Loxodonta), originally from (\href{https://zenodo.org/record/4048271}{Angelov, 2020}). The dataset was used in \href{https://onlinelibrary.wiley.com/doi/full/10.1111/ecog.05360}{Ryo et al., 2020} to demonstrate the idea of explainable AI .
+Species distribution and prediction data for the African elephant (Loxodonta africana), originally from Angelov (2020). The dataset was used in Ryo et al. (2021) to demonstrate the idea of explainable AI.
 }
 \details{
-This dataset consists of two datasets, which are presented as a list
-\enumerate{
-\item elephant$occurenceData contains presence / absence data as well as bioclim variables (environmental predictors) for the African elephant
-\item elephant$predictionData data with environmental predictors for spatial predictions
-}
+The presences are records from the Global Biodiversity Information Facility (GBIF). The absences are not observed: they are randomly selected background points from the source script. 601 of the presences are repeats of other rows, i.e. their environmental values are identical. Take this into account when you split the data for validation.
 
-The environmental data consists of 19 environmental variables, called bio1 through bio19, which are public and globally available bioclimatic variables (see \url{https://www.worldclim.org/data/bioclim.html} for a description of the variables). For example, bio1 is the mean annual temperature.
+The environmental data consist of 19 bioclimatic variables, called bio1 through bio19 (see \url{https://www.worldclim.org/data/bioclim.html} for a description of the variables). For example, bio1 is the annual mean temperature. All variables were scaled to mean 0 and standard deviation 1 over the area of predictionData, so the values are not in the original units.
 }
 \examples{
 library(raster)
 str(elephant$occurenceData)
 plot(elephant$predictionData$bio1)
+}
+\references{
+Ryo, M., Angelov, B., Mammola, S., Kass, J. M., Benito, B. M. and Hartig, F. (2021) Explainable artificial intelligence enhances the ecological interpretability of black-box species distribution models. Ecography 44, 199-205. \doi{10.1111/ecog.05360}
 }
 \author{
 Maximilian Pichler, Florian Hartig

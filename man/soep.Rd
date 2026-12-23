@@ -3,61 +3,54 @@
 \docType{data}
 \name{soep}
 \alias{soep}
-\title{Data from the german socio-economic panel}
+\title{Data from the German Socio-Economic Panel}
 \format{
-An object of class \code{data.frame} with 23522 rows and 15 columns.
+A data frame with 23,522 observations of 15 variables (all numeric):
+\describe{
+\item{id}{Person ID.}
+\item{syear}{Survey year, 2015 to 2019.}
+\item{sex}{Sex, 0 = male, 1 = female.}
+\item{alter}{Age in years.}
+\item{anz_pers}{Number of persons in household (77 NAs).}
+\item{anz_kind}{Number of children in household (77 NAs).}
+\item{bildung}{Number of years of education (1,611 NAs).}
+\item{erwerb}{Employment status: 1 = full-time, 2 = part-time, 3 = training or apprenticeship, 4 = irregular or marginal employment, 5 = not employed, 6 = sheltered workshop for disabled people (2 NAs).}
+\item{branche}{Industry of the current occupation, code from 1 to 99 (9,936 NAs). The labels are in data-raw/practice_en/meta/variable_categories.csv in the source repository.}
+\item{gesund_org}{Subjective health, from 1 = very well to 5 = badly (102 NAs).}
+\item{lebensz_org}{Life satisfaction, from 0 = completely dissatisfied to 10 = completely satisfied (611 NAs).}
+\item{einkommenj1}{Gross income from main job per year.}
+\item{einkommenj2}{Gross income from secondary employment per year.}
+\item{einkommenm1}{Gross income from main job per month.}
+\item{einkommenm2}{Gross income from secondary employment per month.}
+}
+The currency of the income variables is not stated in the source (presumably Euro).
 }
 \source{
-https://environmentalcomputing.net/statistics/linear-models/linear-regression/
+SOEP Practice Dataset, Data from 2015-2019. 2022. DIW Berlin. \doi{10.5684/soep.practice.v36}, \url{https://www.diw.de/en/diw_01.c.836543.en/soep_practice_dataset.html}. Licensed under CC BY-SA 4.0. For this package, the value labels were removed.
 }
 \usage{
 soep
 }
 \description{
-Data from the german socio-economic panel
+SOEP practice dataset: income, education, employment, health and life satisfaction of 6,355 persons living in private households in Germany, interviewed yearly between 2015 and 2019. One row per person and year; not all persons took part in all years.
 }
 \details{
-The following information is copied from the origina data provider at https://www.diw.de/en/diw_01.c.836543.en/soep_practice_dataset.html:
+The practice dataset is provided by the DIW Berlin for teaching. It is based on original SOEP data, but in significantly altered and fully anonymous form. Among others, random noise was added to the income variables, so results do not describe the German population.
 
-This dataset  is based on the original SOEP data, but provides the data in significantly altered and fully anonymous form. This means that the practice dataset can be used without the need for any contracts or user agreements. The practice dataset consists of original variables, covers five time points, and is available in the “long” format. The dataset is provided in German and English.
+The data are suited to calculate panel-specific statistics (intra- and inter-individual correlations, transition rates) and to teach (panel) regression. The variable names are German.
 
-Dataset Information
-
-Title: SOEP practice dataset
-
-DOI info : 10.5684/soep.practice.v36
-Collection period: 2015-2019
-Publication Date: 31.01.2022
-
-Population: Persons living in private households in Germany.
-
-Number of individuals: 6.355
-
-\itemize{
-\item id		Person ID
-\item syear		Survey Year
-\item sex		Sex
-\item alter		Age of Individual
-\item anz_pers		Number of Persons in Household
-\item anz_kind		Number of Children in Household
-\item bildung		Number of Years of Education
-\item erwerb		Employment Status
-\item branche		Industry Current Occupation
-\item einkommenj1		Gross Income from Main Job/Year
-\item einkommenj2		Gross Income from Secondary Employment/Year
-\item einkommenm1		Gross Income from Main Job/Month
-\item einkommenm2		Gross Income from Secondary Employment/Month
-\item gesund_org		subj. Health
-\item lebensz_org		Life Satisfaction
+Negative codes for missing values in the original data were set to NA. The income variables have no NAs, because missing values were set to 0. The value 0 thus does not always mean that the person had no income.
 }
+\examples{
+str(soep)
 
-Selection: To anonymize the variables, an algorithm was used that largely maintains the longitudinal consistency in the original data.
+# mean life satisfaction per year
+aggregate(lebensz_org ~ syear, data = soep, FUN = mean)
 
-Usability: The practice dataset is suited to calculating panel-specific univariate statistics (intra- and inter-individual correlation patterns, transition rates) in classes on descriptive methods. In the context of multivariate analysis, the dataset is useful for teaching (panel) regression techniques
-
-Citation of data: SOEP Practice Dataset, Data from  2015-2019. 2022. DOI: 10.5684/soep.practice.v36
-
-This data is licenced under CC BY-SA 4.0
+# life satisfaction and health, with a random intercept per person
+library(lme4)
+fit <- lmer(lebensz_org ~ gesund_org + scale(alter) + sex + (1 | id), data = soep)
+summary(fit)
 }
 \author{
 Florian Hartig

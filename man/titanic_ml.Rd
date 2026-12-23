@@ -5,33 +5,54 @@
 \alias{titanic_ml}
 \title{Titanic Data for Machine Learning}
 \format{
-A 'data.frame': 1309 obs. of 14 variables:
+A data frame with 1309 observations of 13 variables:
 \describe{
-\item{pclass}{Passenger class (int).}
-\item{survived}{Did the passenger survive (int, 1 = survived).}
-\item{name}{Pasenger name (character).}
-\item{sex}{Passenger sex (character).}
-\item{age}{Passenger age (numeric).}
-\item{sibsp}{Number of siblings / spouses aboard the Titanic (int).}
-\item{parch}{Number of parents / children aboard the Titanic (int).}
-\item{ticket}{Ticket number (character).}
-\item{fare}{Passenger fare (numeric).}
-\item{cabin}{Cabin number (character).}
-\item{embarked}{Port of Embarkation (character).}
-\item{body}{Passenger body size (int).}
-\item{home.dest}{Passenger home destination (character).}
+\item{pclass}{Passenger class, 1 = first, 2 = second, 3 = third (integer).}
+\item{survived}{Did the passenger survive (integer, 1 = survived, 0 = died; NA for the test data).}
+\item{name}{Passenger name (character).}
+\item{sex}{Passenger sex, female or male (factor).}
+\item{age}{Passenger age in years, with fractions for infants (numeric; 263 NAs).}
+\item{sibsp}{Number of siblings / spouses aboard the Titanic (integer).}
+\item{parch}{Number of parents / children aboard the Titanic (integer).}
+\item{ticket}{Ticket number (factor).}
+\item{fare}{Passenger fare in British pounds (numeric; 1 NA).}
+\item{cabin}{Cabin number (factor; 1014 with the empty level "").}
+\item{embarked}{Port of embarkation, C = Cherbourg, Q = Queenstown, S = Southampton (factor; 2 with the empty level "").}
+\item{body}{Body identification number (integer; 1188 NAs).}
+\item{home.dest}{Home / destination of the passenger (factor; 564 with the empty level "").}
 }
-Survival status is unknown for 50\% of the passengers and must be predicted.
 }
 \source{
-\url{http://biostat.mc.vanderbilt.edu/wiki/Main/DataSets} \url{https://www.kaggle.com/c/titanic}
-#' @example inst/examples/titanic_ml.R
+\url{https://hbiostat.org/data/}. The prediction task follows \url{https://www.kaggle.com/c/titanic}
 }
 \usage{
 titanic_ml
 }
 \description{
-Survival of passengers on the MS titanic
+Passengers of the Titanic, prepared for a prediction task: survival is only given for 654 of the 1309 passengers, and is missing (NA) for the other 655.
+}
+\details{
+The missing values in survived are not a data error: they are withheld on purpose as the test set of the prediction task. The column boat of the original data is not included.
+}
+\examples{
+str(titanic_ml)
+
+# preparing data: replace missing ages and fares by the median -----
+data <- titanic_ml[, c("survived", "pclass", "sex", "age", "sibsp", "parch", "fare")]
+data$age[is.na(data$age)] <- median(data$age, na.rm = TRUE)
+data$fare[is.na(data$fare)] <- median(data$fare, na.rm = TRUE)
+
+# test data are the passengers for which survival is not known -----
+train <- data[!is.na(data$survived), ]
+test <- data[is.na(data$survived), ]
+
+library(ranger)
+rf <- ranger(as.factor(survived) ~ ., data = train, probability = TRUE)
+rf
+
+# predicted probability of survival
+preds <- predict(rf, data = test)$predictions[, "1"]
+head(preds)
 }
 \author{
 Florian Hartig, Maximilian Pichler

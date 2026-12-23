@@ -5,7 +5,7 @@
 \alias{melanoma}
 \title{Melanoma}
 \format{
-A 'data.frame' with 205 rows and 9 variables:
+A data frame with 205 observations of 9 variables:
 \describe{
 \item{DC}{Death / censoring indicator; 1 = died from melanoma, 2 = still alive and 3 = died from causes unrelated to their melanoma.}
 \item{time}{Survival time in days since the operation, possibly censored.}

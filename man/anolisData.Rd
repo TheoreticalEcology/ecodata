@@ -3,24 +3,49 @@
 \docType{data}
 \name{anolisData}
 \alias{anolisData}
-\title{anolisData}
+\title{Anolis lizards}
 \format{
-An object of class \code{data.frame} with 100 rows and 11 columns.
+A data frame with 100 observations of 11 variables:
+\describe{
+\item{species}{Species epithet, genus Anolis (ordered factor in alphabetical order; the order has no meaning).}
+\item{SVL}{Snout-vent length, i.e. body length without the tail (numeric, 3.46 to 5.11; apparently the natural logarithm of the length in mm).}
+\item{PCI_limbs}{Score on a first principal component, related to the limbs (numeric).}
+\item{PCII_head}{Score on a second principal component, related to the head (numeric).}
+\item{PCIII_padwidth_vs_tail}{Score on a third principal component, contrasting toe pad width and tail (numeric).}
+\item{PCIV_lamella_num}{Score on a fourth principal component, related to the number of toe pad lamellae (numeric).}
+\item{awesomeness, hostility, attitude}{Not documented (numeric).}
+\item{ecomorph}{Code of the ecomorph, i.e. the habitat specialist type of the species: CG, GB, T, TC, TG, TW or U (character). The codes are not documented; they fit the common abbreviations for crown-giant, grass-bush, trunk, trunk-crown, trunk-ground, twig and unique.}
+\item{island}{Island on which the species occurs: Cuba, Hispaniola, Jamaica or Puerto Rico (character).}
+}
 }
 \usage{
 anolisData
 }
 \description{
-anolisData data from Dormann et al., Methods to account for spatial autocorrelation in the analysis of species distributional data: A review Ecography, 2007, 30, 609-628
+Morphological data for 100 species of Anolis lizards from the Greater Antilles. The phylogeny of the species is in \code{\link{anolisTree}}.
 }
 \details{
-From Wikipedia:
+The source of the data is not documented. The variables awesomeness, hostility and attitude are not documented either; do not interpret them as measured traits. According to the help of the data set anolis in package treedata.table, which has variables with the same names, awesomeness and hostility are based on random numbers. The descriptions below are based on the column names and values.
 
-Rhinogradentia is a fictitious order of mammal invented by German zoologist Gerolf Steiner. Members of the order, known as rhinogrades or anolisDatas, are characterized by a nose-like feature called a nasorium, which evolved to fulfill a wide variety of functions in different species. Steiner also created a fictional persona, naturalist Harald Stuempke, who is credited as author of the 1957 book Bau und Leben der Rhinogradentia (translated into English in 1967 as The anolisDatas: Form and Life of the Rhinogrades). According to Steiner, it is the only remaining record of the animals, which were wiped out, along with all the world's Rhinogradentia researchers, when the small Pacific archipelago they inhabited sank into the ocean due to nearby atomic bomb testing.
+The rows are not in the same order as the tips of the tree, so match them by name, e.g. \code{anolisData[match(anolisTree$tip.label, anolisData$species), ]}.
+}
+\examples{
+library(ape)
 
-Successfully mimicking a genuine scientific work, Rhinogradentia has appeared in several publications without any note of its fictitious nature, sometimes in connection with April Fools' Day.
+# bring the data in the order of the tree
+data <- anolisData[match(anolisTree$tip.label, anolisData$species), ]
+rownames(data) <- data$species
 
-From the paper: We have a data frame with several anolisData response variables (you can think of those as different studies), of different types (continous, count, binary data). Explanatory variables are x, y, rain, djungle!
+plot(anolisTree, type = "fan", cex = 0.5)
+
+# Do ecomorphs differ in size? With and without phylogenetic correlation
+fit <- lm(SVL ~ ecomorph, data = data)
+anova(fit)
+
+library(nlme)
+fit2 <- gls(SVL ~ ecomorph, data = data,
+            correlation = corBrownian(phy = anolisTree, form = ~ species))
+anova(fit2)
 }
 \author{
 Florian Hartig

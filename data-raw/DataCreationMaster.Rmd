@@ -118,7 +118,7 @@ usethis::use_data(students, overwrite = T)
 
 ```{r}
 bees = read.table("Bees.txt", header = T)
-bees$Rawdata = NULL # removed because seems to be identical to Spobee
+bees$Rawdata = NULL # removed because Spobee = Rawdata / 0.3 (up to rounding, except in row 17)
 usethis::use_data(bees, overwrite = T)
 ```
 
@@ -128,6 +128,9 @@ usethis::use_data(bees, overwrite = T)
 
 ```{r}
 arthritis = read.csv("Arthritis.csv")
+arthritis$Treatment = factor(arthritis$Treatment, levels = c("Placebo", "Treated"))
+arthritis$Sex = factor(arthritis$Sex, levels = c("Female", "Male"))
+arthritis$Improved = factor(arthritis$Improved, levels = c("None", "Some", "Marked"), ordered = TRUE)
 usethis::use_data(arthritis, overwrite = T)
 ```
 
@@ -247,11 +250,14 @@ SB = readxl::read_xlsx("Rosbakh et al. 2022_JEcol_traits.xlsx", sheet = 4)
 additional_variables = readRDS("Seed_env_variables.RDS")
 
 
-seedBank = SB %>% 
+# SB and additional_variables contain repeated rows. Without distinct(), the join
+# multiplies observations (2213 instead of 1312 rows)
+seedBank = distinct(SB) %>% 
   left_join(variables, by = "Species") %>% 
   filter(Source == "Measured") %>% 
   select(-Source) %>% 
-  left_join(y = additional_variables, by = c("Site"="Plot", "Species")) %>% 
+  left_join(y = distinct(additional_variables), by = c("Site"="Plot", "Species"),
+            relationship = "many-to-one") %>% 
   mutate(SBDensity = as.numeric(SBDensity))
 colnames(seedBank)[33:35] = c("Temp", "Humidity", "Nitrogen")
 
@@ -280,6 +286,11 @@ library(dplyr)
 data = readxl::read_xlsx("Rosbakh_2021_C_N.xlsx", sheet = 1)
 colnames(data) = colnames(data) %>%  stringr::str_remove(" ") %>% stringr::str_remove("/")  
 colnames(data)[15] = "CO2conc" 
+# dates before 1900 are text (dd.mm.yyyy), later ones Excel serial numbers
+isSerial = grepl("^[0-9]+$", data$Collectiondate)
+collectionDate = as.Date(data$Collectiondate, format = "%d.%m.%Y")
+collectionDate[isSerial] = as.Date(as.numeric(data$Collectiondate[isSerial]), origin = "1899-12-30")
+data$Collectiondate = collectionDate
 nitrogenPlant = data
 usethis::use_data(nitrogenPlant, overwrite = T)
 ```
@@ -378,6 +389,10 @@ data$zeroinflation = rbinom(size,1,0.7 * (1 - data$lizards))
 data$beetles = with(data, rpois(1000, exp(3 + 0.2*sAltitude - 2*sAltitude^2 + 0.3 * habitatQuality + overdispersion + plotRandom[plot]
  + yearRandom[year]) ))
 
+# The published beetles2 differs from this code: it is always 0 in plots without
+# lizards and > 0 in 221 of the 510 observations in plots with lizards.
+# plotRandom[plot] indexes the values per observation, so that blocks of ten
+# consecutive plots share one random effect.
 data$beetles2 = with(data, rpois(1000, exp(3 + 0.2*sAltitude - 2*sAltitude^2 + 0.3 * habitatQuality + overdispersion + plotRandom[plot]
  + yearRandom[year]) * zeroinflation ))
 

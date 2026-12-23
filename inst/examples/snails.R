@@ -4,6 +4,10 @@ hist(snails$Bulinus_tot)
 # Infection rates:
 hist(snails$Bulinus_pos_tot / snails$Bulinus_tot)
 
+# Restore the original units of a scaled variable, here pH:
+pH = as.vector(snails$pH) * attr(snails$pH, "scaled:scale")
+hist(pH)
+
 # Scale and remove NA:
 data = snails 
 data$sTemp_Water = scale(data$Temp_Water)

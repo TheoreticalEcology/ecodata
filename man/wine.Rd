@@ -5,31 +5,57 @@
 \alias{wine}
 \title{Wine}
 \format{
-An object of class \code{data.frame} with 1599 rows and 12 columns.
+A data frame with 1599 observations of 12 variables:
+\describe{
+\item{fixed.acidity}{Fixed acidity in g tartaric acid per dm3 (numeric).}
+\item{volatile.acidity}{Volatile acidity in g acetic acid per dm3 (numeric).}
+\item{citric.acid}{Citric acid in g per dm3 (numeric).}
+\item{residual.sugar}{Residual sugar in g per dm3 (numeric).}
+\item{chlorides}{Chlorides in g sodium chloride per dm3 (numeric).}
+\item{free.sulfur.dioxide}{Free sulfur dioxide in mg per dm3 (numeric).}
+\item{total.sulfur.dioxide}{Total sulfur dioxide in mg per dm3 (numeric).}
+\item{density}{Density in g per cm3 (numeric).}
+\item{pH}{pH of the wine (numeric).}
+\item{sulphates}{Sulphates in g potassium sulphate per dm3 (numeric).}
+\item{alcohol}{Alcohol in percent by volume (numeric).}
+\item{quality}{Response variable. Median of at least three blind ratings on a scale from 0 (very bad) to 10 (excellent); values in the data are 3 to 8, NA for the test data (integer).}
+}
+}
+\source{
+Cortez, P., Cerdeira, A., Almeida, F., Matos, T. and Reis, J. (2009) Wine Quality. UCI Machine Learning Repository. \doi{10.24432/C56S3T} (CC BY 4.0)
 }
 \usage{
 wine
 }
 \description{
-Wine data from \url{https://archive.ics.uci.edu/ml/datasets/wine+quality}.
+Physicochemical properties and sensory quality of 1599 red wines of the type vinho verde from the Minho region in Portugal, collected between 2004 and 2007.
 }
 \details{
-The data set is a collection of wines of different qualities. The wines are described by physiochemical variables.
-
-\describe{
-\item{fixed.acidity}{Fixed acidity (numeric).}
-\item{volatile.acidity}{Volatile acidity (numeric).}
-\item{citric.acid}{Citric acid (numeric).}
-\item{residual.sugar}{Residual sugar (numeric).}
-\item{chlorides}{Amount of chlorides measured (numeric).}
-\item{free.sulfur.dioxide}{Amount of free sulfur dioxide measured (numeric).}
-\item{total.sulfur.dioxide}{Amount of total sulfur dioxide measured (numeric).}
-\item{density}{Density.}
-\item{pH}{pH of the wine.}
-\item{sulphates}{Sulphates in the wine.}
-\item{alcohol}{Amount of alcohol measured.}
-\item{quality}{Response variable, ranges between 1 and 8.}
+The data were prepared for machine learning. Compared to the original data, about 2 to 5 percent of the values of each predictor except alcohol are missing (NA), and the response quality is only given for 694 wines. For the other 905 wines, it is withheld on purpose as the test set of the prediction task.
 }
+\examples{
+str(wine)
+
+# plotting variables -------------------------------------------------
+plot(quality ~ alcohol, data = wine)
+plot(quality ~ chlorides, data = wine)
+
+# wines without quality are the test data
+train <- wine[!is.na(wine$quality), ]
+test <- wine[is.na(wine$quality), ]
+
+# linear model -------------------------------------------------------
+fit <- lm(quality ~ alcohol + pH + sulphates + density, data = train)
+summary(fit)
+
+library(DHARMa)
+res <- simulateResiduals(fit)
+plot(res)
+
+head(predict(fit, newdata = test))
+}
+\references{
+Cortez, P., Cerdeira, A., Almeida, F., Matos, T. and Reis, J. (2009) Modeling wine preferences by data mining from physicochemical properties. Decision Support Systems 47(4), 547-553. \doi{10.1016/j.dss.2009.05.016}
 }
 \author{
 Maximilian Pichler

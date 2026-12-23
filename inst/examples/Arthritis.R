@@ -1,27 +1,17 @@
-arthritis_df <- arthritis
+str(arthritis)
 
-arthritis_df$Treatment = as.factor(arthritis_df$Treatment)
-arthritis_df$Sex = as.factor(arthritis_df$Sex)
-arthritis_df$Improved = as.factor(arthritis_df$Improved)
+# outcome per treatment
+mosaicplot(Improved ~ Treatment, data = arthritis)
 
-
-str(arthritis_df)
-plot(arthritis_df$Improved , c(1:84))
-plot(arthritis_df$Treatment , c(1:84))
-
-
-library(glmmTMB)
-# binomial model -------------------------------------------------
-fit <-  glmmTMB(Treatment ~ Improved + Age + Sex, family = binomial, data = arthritis_df)
+# binomial model: any improvement vs. none ------------------------
+fit <- glm(Improved != "None" ~ Treatment + Sex + Age,
+           family = binomial, data = arthritis)
 summary(fit)
-
-
 
 library(DHARMa)
 res <- simulateResiduals(fit)
 plot(res)
 
-
-DHARMa::testDispersion(res)
-
-DHARMa::testOutliers(res)
+# proportional odds model for the ordered outcome -----------------
+fit2 <- MASS::polr(Improved ~ Treatment + Sex + Age, data = arthritis, Hess = TRUE)
+summary(fit2)

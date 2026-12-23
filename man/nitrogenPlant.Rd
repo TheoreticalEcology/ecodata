@@ -5,48 +5,60 @@
 \alias{nitrogenPlant}
 \title{nitrogen Plant data}
 \format{
-An object of class \code{tbl_df} (inherits from \code{tbl}, \code{data.frame}) with 359 rows and 23 columns.
+A data frame (tibble) with 359 observations of 23 variables. Units were not stated in the source file and follow from the usual definitions and the relations between the columns.
+\describe{
+\item{Species}{Species name (character).}
+\item{Year}{Year of collection (numeric).}
+\item{Altitude}{Altitude of the collection site in m a.s.l. (numeric).}
+\item{Discr}{Carbon isotope discrimination in per mil (numeric).}
+\item{WUEi}{Intrinsic water use efficiency in micromol CO2 per mol H2O, calculated as CO2conc * (1 - cica) / 1.6 (numeric).}
+\item{WUEt}{Instantaneous water use efficiency (numeric; the unit is not documented).}
+\item{FoliarN}{Foliar nitrogen content in percent (numeric).}
+\item{FoliarC}{Foliar carbon content in percent (numeric).}
+\item{FoliarCN}{Foliar carbon to nitrogen ratio, approximately FoliarC / FoliarN (numeric).}
+\item{Foliad15N}{Foliar nitrogen stable isotope composition, delta 15N in per mil (numeric).}
+\item{Foliard13C}{Foliar carbon stable isotope composition, delta 13C in per mil (numeric).}
+\item{Foliard13C_corrALT2000}{Foliard13C corrected to an altitude of 2000 m (numeric).}
+\item{13Cair}{delta 13C of the atmospheric CO2 in the year of collection in per mil (numeric). As the name starts with a number, use backticks or quotes to access this column.}
+\item{cica}{Ratio of intercellular to ambient CO2 concentration (numeric).}
+\item{CO2conc}{Atmospheric CO2 concentration in the year of collection in ppm (numeric).}
+\item{VPD_Hpbg}{Vapour pressure deficit at Hohenpeissenberg (977 m a.s.l.) in the year of collection (numeric; the unit is not documented).}
+\item{VPD_Alt}{Vapour pressure deficit at the altitude of the collection site (numeric; the unit is not documented).}
+\item{SiteID}{Site ID, 1 to 72 (numeric).}
+\item{Collectiondate}{Date of collection (Date).}
+\item{Latitude, Longitude}{Coordinates of the collection site in decimal degrees (numeric).}
+\item{SampleID}{Sample ID (character); MCA39 occurs twice.}
+\item{Collectionsite}{Name of the collection site (character).}
+}
 }
 \usage{
 nitrogenPlant
 }
 \description{
-Reconstruction of historical nitrogen depositions in alpine plants
+Nitrogen content and stable isotopes in the leaves of 359 herbarium specimens of nine plant species, collected in the Bavarian Alps between 1807 and 2018. The data were used to reconstruct how nitrogen deposition and rising CO2 concentrations affected alpine plants.
 }
 \details{
-Questions: Nitrogen ~ CO2+...?
+Question: How did foliar nitrogen change over time, and is the change explained by the CO2 concentration?
 
-Variables:
+For three specimens, Collectiondate and Year do not agree (SampleID MUC129, MUC105 and LSA2). CO2conc, 13Cair and VPD_Hpbg refer to Year. 85 of the dates are the 15th of a month, which may stand for specimens of which only the month is known. Three specimens of Horminum pyrenaicum have a date outside of the season (8 May 1907, 8 November 1920, 8 May 1927), possibly because day and month were exchanged. All these dates are given as in the source file.
 
-\itemize{
-\item Species species
-\item Year Year
-\item Altitude Altitude
-\item Discr carbon isotope discrimination
-\item WUEi intrinsic water use efficiency
-\item WUEt instantaneous water use efficiency
-\item FoliarN foliar N contents
-\item FoliarCN foliar CN contents
-\item Foliad15N foliar N stable isotope composition
-\item Foliard13C foliar 13 C stable isotope composition
-\item Foliard13C_corrALT2000 foliar 13 C stable isotope composition corrected at Altitude = 20000
-\item 13Cair delta 13 C for atmospheric CO
-\item cica ratio of intercellular to ambient CO2 concentrations
-\item CO2conc CO2 concentration
-\item VDP_Hpbg vapor pressure deficit at Hohenpeissenberg at 977 m a.s.l.
-\item VDP_Alt vapor pressure deficit at altitude
-\item SiteID Site ID
-\item Collectiondate Collection date
-\item Latitude Latitude
-\item Longitude Longitude
-\item SampleID Sample ID
-\item Collectionsite Collection site
+A question mark in Collectionsite stands for a special character that was lost in the source file.
 }
+\examples{
+str(nitrogenPlant)
 
-Dataset is from Rosbakh, 2021.
+plot(FoliarN ~ Year, data = nitrogenPlant)
+
+# column names that start with a number need backticks
+summary(nitrogenPlant$`13Cair`)
+
+library(lme4)
+fit <- lmer(FoliarN ~ scale(Year) + scale(Altitude) + (1 | Species) + (1 | SiteID),
+            data = nitrogenPlant)
+summary(fit)
 }
 \references{
-Rosbakh, S., Auerswald, K., & Poschlod, P. (2021). Rising CO2 concentrations reduce nitrogen availability in alpine grasslands. Ecological Indicators, 129, 107990.
+Rosbakh, S., Auerswald, K., & Poschlod, P. (2021). Rising CO2 concentrations reduce nitrogen availability in alpine grasslands. Ecological Indicators, 129, 107990. \doi{10.1016/j.ecolind.2021.107990}
 }
 \author{
 Maximilian Pichler

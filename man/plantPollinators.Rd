@@ -5,42 +5,75 @@
 \alias{plantPollinators}
 \title{Plant Pollinators}
 \format{
-A 'data.frame': 20,480 obs. of 18 variables:
+A data frame with 20,480 observations of 18 variables:
 \describe{
-\item{crop}{Plant name.}
-\item{insect}{Insect name.}
+\item{crop}{Plant name (factor, 80 levels).}
+\item{insect}{Insect name (factor, 256 levels).}
 \item{type}{Type of plant (arboreous or herbaceous).}
-\item{season}{Flowering season.}
-\item{diameter}{Flower diameter in mm.}
-\item{corolla}{Corolla shape (open, campanulate, or tubular).}
+\item{season}{Flowering season: spring, summer, autumn, winter or year. Combinations are ranges, e.g. sprisum = spring to summer.}
+\item{diameter}{Flower diameter in mm (46 percent NA).}
+\item{corolla}{Corolla shape (OPEN, CAMPANULATE or TUBULAR).}
 \item{colour}{Flower colour.}
-\item{nectar}{Nectar (yes or no).}
-\item{b.symstem}{Bloom system (type of pollination: insects, insects / wind, or insects / birds).}
+\item{nectar}{Whether the flower contains nectar (yes or no).}
+\item{b.system}{Bloom system, i.e. type of pollination (insects, insects/bats, insects/birds or wind/insects).}
 \item{s.pollination}{Self pollination (yes or no).}
-\item{inflorescence}{Inflorescence (yes, solitary, solitary/pairs, solitary / clusters).}
+\item{inflorescence}{Inflorescence (yes, solitary, solitary/pairs or solitary/clusters).}
 \item{composite}{Composite flowers (yes or no).}
-\item{guild}{Five pollinator traits: Guild (bumblebees, butterflies etc.).}
-\item{tongue}{Tongue length in mm.}
-\item{body}{Body size in mm.}
-\item{sociality}{Soziality (yes or no).}
-\item{feeding}{Feeding behaviour (oligolectic, polylectic, or parasitic).}
-\item{interaction}{Interaction between insect and plant (yes or no).}
+\item{guild}{Pollinator guild, 14 groups such as BUMBLEBEES, BUTTERFLIES or SYRPHIDS.}
+\item{tongue}{Tongue length of the insect in mm (83 percent NA).}
+\item{body}{Body length of the insect in mm (30 percent NA).}
+\item{sociality}{Whether the insect is social (yes or no).}
+\item{feeding}{Feeding behaviour of the insect (oligolectic, polylectic or parasitic).}
+\item{interaction}{Whether an interaction between insect and plant was reported (factor: 1 = yes, about 4 percent of the values; 0 = no).}
 }
+Further NAs: season and nectar (5 percent), corolla and colour (1 percent), sociality (5 percent) and feeding (11 percent).
 }
 \source{
-\url{https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/2041-210X.13329}
+Boreux, V. and Klein, A.-M. (2019) Global pollinator database. figshare. \doi{10.6084/m9.figshare.9980471.v1} (CC BY 4.0)
 }
 \usage{
 plantPollinators
 }
 \description{
-A data set of plant - pollinator interactions and their traits for important crop plants
+Interactions between 80 crop plants and 256 pollinating insects reported in the literature worldwide, with traits of the plants and insects.
 }
 \details{
-The data set was compiled by M., Boreux and analyzed in Pichler et al., 2020.
+The data set was compiled by Virginie Boreux and Alexandra-Maria Klein and analyzed in Pichler et al. (2020). It contains one row for each combination of crop and insect. Combinations without a reported interaction are coded as 0, which does not prove that the interaction does not occur.
+}
+\examples{
+library(EcoData)
+plant_poll = plantPollinators
+
+table(plant_poll$interaction)
+
+str(plant_poll)
+summary(plant_poll)
+
+unique(plant_poll$crop)[1:10]
+unique(plant_poll$insect)[1:20]
+
+nrow(  plant_poll[( plant_poll$crop \%in\% unique(plant_poll$crop)[1:15] )
+      | ( plant_poll$insect \%in\% unique(plant_poll$insect)[1:30] ), ]  )
+
+
+library(glmmTMB)
+# binomial model -------------------------------------------------
+fit <-  glmmTMB(interaction ~ (1|crop) + (1|insect) + season + nectar + guild + tongue
+                + body + sociality, family = binomial ,data = plant_poll)
+summary(fit)
+
+library(DHARMa)
+res <- simulateResiduals(fit)
+plot(res)
+
+
+DHARMa::testQuantiles(res)
+DHARMa::testDispersion(res)
+
+DHARMa::testZeroInflation(res)
 }
 \references{
-Pichler, M., Boreux, V., Klein, A. M., Schleuning, M., & Hartig, F. (2020). Machine learning algorithms to infer trait‐matching and predict species interactions in ecological networks. Methods in Ecology and Evolution, 11(2), 281-293.
+Pichler, M., Boreux, V., Klein, A. M., Schleuning, M., & Hartig, F. (2020). Machine learning algorithms to infer trait-matching and predict species interactions in ecological networks. Methods in Ecology and Evolution, 11(2), 281-293. \doi{10.1111/2041-210X.13329}
 }
 \author{
 Andreas Ettner, Florian Hartig

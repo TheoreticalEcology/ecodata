@@ -1,29 +1,16 @@
-regrowth_df <- regrowth
-head(regrowth_df)
+str(regrowth)
 
-str(regrowth_df)
+boxplot(Fruit ~ Grazing, data = regrowth)
+plot(Fruit ~ Root, col = ifelse(Grazing == "Grazed", "red", "black"), data = regrowth)
 
-# factorize variables -------------------------------------------------
-regrowth_df$Grazing = as.factor(regrowth_df$Grazing )
+# Grazed plants had more fruits, but also larger roots before the experiment.
+# The effect of grazing changes its sign when adjusting for root size.
+fit1 <- lm(Fruit ~ Grazing, data = regrowth)
+summary(fit1)
 
-
-plot(regrowth_df$Grazing, regrowth_df$Root)
-plot(regrowth_df$Grazing, regrowth_df$Fruit)
-
-
-library(glmmTMB)
-# binomial model -------------------------------------------------
-fit <-  glmmTMB(Grazing ~  Root ,family = binomial , data = regrowth_df)
-summary(fit)
-
+fit2 <- lm(Fruit ~ Root + Grazing, data = regrowth)
+summary(fit2)
 
 library(DHARMa)
-res <- simulateResiduals(fit)
+res <- simulateResiduals(fit2)
 plot(res)
-
-
-DHARMa::testQuantiles(res)
-
-
-
-

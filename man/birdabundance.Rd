@@ -5,39 +5,39 @@
 \alias{birdabundance}
 \title{Bird Abundance}
 \format{
-A 'data.frame': 56 obs. of 8 variables:
+A data frame with 56 observations of 8 variables:
 \describe{
-\item{SITE}{Site ID.}
-\item{ABUND}{Bird abundance.}
-\item{AREA}{Area.}
-\item{DIST}{Distance to the next forest fragment.}
-\item{LDIST}{Distance to the next large forest fragment}
-\item{YR.ISOL}{Years since the site was isolated / fragmented.}
-\item{GRAZE}{Grazing intensity in the surrounding.}
-\item{ALT}{Altitude.}
+\item{Site}{ID of the forest patch (integer).}
+\item{ABUND}{Density of forest birds in the patch, as number of birds per count (numeric).}
+\item{AREA}{Area of the patch in ha (numeric, 0.1 to 1771). Strongly skewed, consider a log transformation.}
+\item{DIST}{Distance to the nearest patch in m (integer).}
+\item{LDIST}{Distance to the nearest larger patch in m (integer).}
+\item{YR.ISOL}{Year in which the patch was isolated by clearance (integer, 1890 to 1976).}
+\item{GRAZE}{Index of livestock grazing intensity from 1 (light) to 5 (intensive) (integer).}
+\item{ALT}{Mean altitude of the patch in m (integer).}
 }
 }
 \source{
-\url{http://biometry.github.io/APES/}
+Downloaded from the statistics course APES, \url{http://biometry.github.io/APES/}
 }
 \usage{
 birdabundance
 }
 \description{
-Abundance of birds in forest fragments in Australia
+Density of forest birds in 56 forest patches in south-eastern Victoria, Australia (Loyn, 1987). The aim of the study was to relate bird density to the size, isolation and use of the patches.
 }
 \examples{
 birdabundance_df <- birdabundance
 head(birdabundance_df)
 
 str(birdabundance_df)
-plot(birdabundance_df$ABUND, c(1:56))
-plot(birdabundance_df$ABUND, birdabundance_df$GRAZE)
+plot(ABUND ~ log10(AREA), data = birdabundance_df)
+plot(ABUND ~ GRAZE, data = birdabundance_df)
 
 
 library(glmmTMB)
 # gaussian model -------------------------------------------------
-fit <-  glmmTMB(ABUND ~ AREA + DIST ,family = gaussian, data = birdabundance_df)
+fit <-  glmmTMB(ABUND ~ log10(AREA) + log10(DIST) + GRAZE ,family = gaussian, data = birdabundance_df)
 summary(fit)
 
 
@@ -49,6 +49,9 @@ plot(res)
 
 DHARMa::testQuantiles(res)
 DHARMa::testOutliers(res)
+}
+\references{
+Loyn, R. H. (1987) Effects of patch area and habitat on bird abundances, species numbers and tree health in fragmented Victorian forests. In: Saunders, D. A., Arnold, G. W., Burbidge, A. A. and Hopkins, A. J. M. (eds) Nature Conservation: The Role of Remnants of Native Vegetation, 65-77. Surrey Beatty and Sons, Chipping Norton, NSW.
 }
 \author{
 Florian Hartig

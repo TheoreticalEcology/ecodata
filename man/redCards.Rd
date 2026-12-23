@@ -5,17 +5,17 @@
 \alias{redCards}
 \title{Red Cards}
 \format{
-A 'data.frame': 146,028 obs. of 28 variables:
+A data frame with 146,028 observations of 28 variables:
 \describe{
-\item{playershort}{Short player ID.}
+\item{playerShort}{Short player ID.}
 \item{player}{Player name.}
 \item{club}{Player club.}
 \item{leagueCountry}{Country of player club (England, Germany, France, and Spain).}
-\item{birthday}{Player birthday.}
-\item{height}{Player height (in cm).}
-\item{weight}{Player weight (in kg).}
-\item{position}{Detailed player position.}
-\item{games}{Number of games in the player-referee dyad.}
+\item{birthday}{Player birthday (character, dd.mm.yyyy).}
+\item{height}{Player height (in cm; 263 NAs).}
+\item{weight}{Player weight (in kg; 2,243 NAs).}
+\item{position}{Detailed player position (17,726 NAs).}
+\item{games}{Number of games in the player-referee dyad, the sum of victories, ties and defeats.}
 \item{victories}{Victories in the player-referee dyad.}
 \item{ties}{Ties in the player-referee dyad.}
 \item{defeats}{Losses in the player-referee dyad.}
@@ -23,12 +23,11 @@ A 'data.frame': 146,028 obs. of 28 variables:
 \item{yellowCards}{Number of yellow cards player received from referee.}
 \item{yellowReds}{Number of yellow-red cards player received from referee.}
 \item{redCards}{Number of red cards player received from referee.}
-\item{photoID}{ID of player photo (if available).}
-\item{rater1}{Skin rating of photo by rater 1 (5-point scale ranging from very light skin, to very dark skin).}
-\item{rater2}{Skin rating of photo by rater 2 (5-point scale ranging from very light skin, to very dark skin).}
+\item{photoID}{ID of player photo (if available, otherwise NA).}
+\item{rater1, rater2}{Skin tone of the player, rated from the photo by two independent raters on a 5-point scale from 0 (very light skin) over 0.5 (neither dark nor light) to 1 (very dark skin). NA for 21,407 dyads of players without photo.}
 \item{refNum}{Unique referee ID number (referee name removed for anonymizing purposes).}
 \item{refCountry}{Unique referee country ID number (country name removed for anonymizing purposes).}
-\item{Alpha_3}{Unique referee country ID number (country name removed for anonymizing purposes).}
+\item{Alpha_3}{Country code of the referee country. This column is not described in the codebook of the data. Most values are three-letter codes, but there are also the values ENGL, SCOT, WALES and Mali, and one NA.}
 \item{meanIAT}{Mean implicit bias score (using the race IAT) for referee country, higher values correspond to faster white | good, black | bad associations.}
 \item{nIAT}{Sample size for race IAT in that particular country.}
 \item{seIAT}{Standard error for mean estimate of race IAT.}
@@ -36,54 +35,49 @@ A 'data.frame': 146,028 obs. of 28 variables:
 \item{nExp}{Sample size for explicit bias in that particular country.}
 \item{seExp}{Standard error for mean estimate of explicit bias measure.}
 }
+The six bias columns are NA for 163 dyads.
 }
 \source{
-\url{https://journals.sagepub.com/doi/10.1177/2515245917747646}
+Data and codebook: \url{https://osf.io/47tnc/}
 }
 \usage{
 redCards
 }
 \description{
-This is a data set from the English premier league. The data was compiled to test if soccer referees are more likely to give red cards to dark-skin-toned players than to light-skin-toned players.
+Number of red cards that soccer players received from referees, for 146,028 pairs (dyads) of player and referee. The 2,053 players played in the first male divisions of England, France, Germany and Spain in the season 2012-2013. The 3,147 referees are those that the players encountered in their professional career. The data were compiled to test if soccer referees are more likely to give red cards to dark-skin-toned players than to light-skin-toned players.
 }
 \details{
 Soccer red cards data set
 
-The data was analyzed in a many-analysed project. The estimated effect sizes ranged from 0.89 to 2.93 (Mdn = 1.31) in odds-ratio units. Twenty teams (69\%) found a statistically significant positive effect, and 9 teams (31\%) did not observe a significant relationship. The variation is explained by the statistical approach and the choice of predictor variables.
+The data were analyzed by 29 teams in a project on how analysis choices affect results (Silberzahn et al., 2018). The estimated effect sizes ranged from 0.89 to 2.93 (Mdn = 1.31) in odds-ratio units. Twenty teams (69\%) found a statistically significant positive effect, and 9 teams (31\%) did not observe a significant relationship. The analyses used 21 different combinations of covariates. Neither prior beliefs nor expertise of the analysts readily explained the variation.
 }
 \examples{
+str(redCards)
+
+# preparing data: mean rating of the skin tone, sums per player ---
 redCards_df <- redCards
-head(redCards_df)
+redCards_df$skinTone <- (redCards_df$rater1 + redCards_df$rater2) / 2
+players <- aggregate(cbind(redCards, games) ~ playerShort + skinTone + leagueCountry,
+                     data = redCards_df, FUN = sum)
+head(players)
 
-str(redCards_df)
-
-# preparing data -------------------------------------------------
-
-redCards_df$mrater <- apply(FUN=mean, X=redCards_df[,which(grepl(
-                  x=colnames(redCards_df),pattern = "rater"))], MARGIN = 1)
-
-redCards_df <- redCards_df[which(!is.na(redCards_df$mrater)),]
-redCards_df$refNum = as.factor(redCards_df$refNum)
-
-## ..................................
 library(glmmTMB)
-fit <- glmmTMB(redCards ~ scale(mrater) + (1|playerShort)  + (1|refNum),
-               data = redCards_df, family= nbinom2,
-               dispformula = ~ 1,
-               ziformula = ~ 1)
-
+fit <- glmmTMB(redCards ~ scale(skinTone) + leagueCountry + offset(log(games)),
+               data = players, family = nbinom2)
 summary(fit)
 
-
-## ..................................
 library(DHARMa)
 res <- simulateResiduals(fit)
-res
+plot(res)
 
-
-testQuantiles(res)
-testOutliers(res)
-testZeroInflation(res)
+# Model for the player-referee dyads. This model accounts for the referees,
+# but takes much longer to fit:
+# glmmTMB(redCards ~ scale(skinTone) + offset(log(games)) +
+#           (1 | playerShort) + (1 | refNum),
+#         data = redCards_df, family = poisson)
+}
+\references{
+Silberzahn, R. et al. (2018) Many analysts, one data set: Making transparent how variations in analytic choices affect results. Advances in Methods and Practices in Psychological Science 1(3), 337-356. \doi{10.1177/2515245917747646}
 }
 \author{
 Andreas Ettner, Florian Hartig

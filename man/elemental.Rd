@@ -5,19 +5,37 @@
 \alias{elemental}
 \title{Elemental}
 \format{
-An object of class \code{data.frame} with 524 rows and 27 columns.
+A data frame with 524 observations of 27 variables. The units are those of the metadata of the data set, except for BiomassSum.
+\describe{
+\item{X}{Row number (integer).}
+\item{SampleID}{Site, trap and species, e.g. BL_F5_ABBA. Not unique, see details (character).}
+\item{PlotName}{Site name and trap (character).}
+\item{Site}{Site: BL = Bloomfield, DP = Dunphys Pond, TN = Terra Nova North, UNI = Unicorn (character).}
+\item{TrapName}{Trap line and number of the plot in the sampling grid of the site (character).}
+\item{Species}{Species: ABBA = Abies balsamea (balsam fir), ACRU = Acer rubrum (red maple), BEPA = Betula papyrifera (white birch), VAAN = Vaccinium angustifolium (lowbush blueberry) (character).}
+\item{BiomassSum}{Estimated leaf biomass of the species in the plot in g per plot of 401.15 square metres (numeric). The metadata state g per square metre, but this does not fit Qty_C, Qty_N and Qty_P.}
+\item{Year}{Year of sampling, 2016 or 2017 (integer).}
+\item{N, P, K, Mg, Ca, C}{Content of nitrogen, phosphorus, potassium, magnesium, calcium and carbon in the sample in percent (numeric).}
+\item{N_dec, P_dec, C_dec}{N, P and C as proportions, i.e. divided by 100 (numeric).}
+\item{Qty_C, Qty_N, Qty_P}{Biomass of the element in g per square metre, i.e. BiomassSum multiplied by the proportion of the element and divided by the plot area of 401.15 square metres (numeric).}
+\item{Molar_C, Molar_N, Molar_P}{Qty_C, Qty_N and Qty_P divided by the molar mass of the element (numeric).}
+\item{CNRatio, CPRatio, NPRatio}{Molar ratios of the elements (numeric).}
+\item{N_arc}{Arcsine square root transformation of N_dec (numeric).}
+}
 }
 \usage{
 elemental
 }
 \description{
-Dataset on N composition
+Elemental composition (e.g. nitrogen, phosphorus, carbon) of the leaves of four boreal plant species, sampled in 2016 and 2017 in forests in and around Terra Nova National Park, Newfoundland, Canada.
 }
 \details{
-Detailed explanation at https://esajournals.onlinelibrary.wiley.com/doi/full/10.1002/ecs2.3940
+The data were collected by the Terrestrial Ecology Research Group of the Memorial University of Newfoundland. The four sites are forest stands of different age. Geissinger et al. (2022) used the data to compare linear models of transformed proportions with beta regression.
+
+107 of the plots were sampled for the same species in both years. These samples have the same SampleID and are not independent.
 }
 \examples{
-elemental
+str(elemental)
 
 # traditional lm, arc sine transformed response of proportions, see critique in https://esajournals.onlinelibrary.wiley.com/doi/10.1890/10-0340.1
 m1 <- lm(N_arc ~ Year + Site + Species, data = elemental)
@@ -28,6 +46,11 @@ library(glmmTMB)
 m2 <- glmmTMB(N_dec ~ Year + Site + Species, family = beta_family, data = elemental )
 summary(m2)
 
+}
+\references{
+Geissinger, E. A., Khoo, C. L. L., Richmond, I. C., Faulkner, S. J. M. and Schneider, D. C. (2022) A case for beta regression in the natural sciences. Ecosphere 13(2), e3940. \doi{10.1002/ecs2.3940}
+
+Richmond, I. C. et al. (2021) Temporal variation and its drivers in the elemental traits of four boreal plant species. Journal of Plant Ecology 14(3), 398-413. \doi{10.1093/jpe/rtaa103}
 }
 \author{
 Florian Hartig

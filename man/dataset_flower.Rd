@@ -3,10 +3,14 @@
 \name{dataset_flower}
 \alias{dataset_flower}
 \title{Flower Image Recognition Data}
+\source{
+Kaggle dataset alxmamaev/flowers-recognition, \url{https://www.kaggle.com/datasets/alxmamaev/flowers-recognition}
+}
 \usage{
 dataset_flower()
 }
 \value{
+A list with three elements:
 \itemize{
 \item train - Images for training
 \item labels - Labels for train split, 0 - 4
@@ -14,10 +18,12 @@ dataset_flower()
 }
 }
 \description{
-Downsampled (80x80 pixels) images of 5 flower species from \url{https://www.kaggle.com/alxmamaev/flowers-recognition}.
+Images of 5 flower species for a classification task, downsampled to 80 x 80 pixels.
 }
 \details{
-The function will return a list with three elements:
+The data are not part of the package. The first call downloads a file of about 277 MB and saves it in the folder .EcoData in the home directory; later calls use this file.
+
+The labels of the test images are not included, because the test images are withheld on purpose as the test set of the prediction task.
 }
 \author{
 Maximilian Pichler

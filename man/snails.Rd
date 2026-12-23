@@ -5,76 +5,70 @@
 \alias{snails}
 \title{Snails data}
 \format{
-An object of class \code{data.frame} with 2928 rows and 43 columns.
+A data frame with 2928 observations of 43 variables. In the water variables (Temp_Air to PPM), 17 to 28 percent of the values are NA.
+\describe{
+\item{locality}{Nearby village, 20 in total (character).}
+\item{site_irn}{Site code (factor, 91 levels).}
+\item{visit_no}{Number of the monthly survey, from 1 (July 2011) to 48 (January 2016) (factor).}
+\item{Bulinus_tot}{Number of collected snails of the genus Bulinus, all species (integer).}
+\item{Bulinus_pos_tot}{Number of these snails that were positive for infection (integer).}
+\item{coll_date}{Collection date (Date).}
+\item{month}{Month of collection (factor).}
+\item{BP_tot, BP_pos_tot}{Number of collected Biomphalaria pfeifferi, total and positive for infection (integer).}
+\item{BF_tot, BF_pos_tot}{Number of collected Bulinus forskalii, total and positive for infection (integer).}
+\item{BT_tot, BT_pos_tot}{Number of collected Bulinus truncatus, total and positive for infection (integer).}
+\item{BT_prev, BF_prev}{Prevalence of infection in B. truncatus and B. forskalii, positive / total * 100 (numeric); NA if no snails were collected.}
+\item{bp_pres, bt_pres, bf_pres}{Presence (1) or absence (0) of B. pfeifferi, B. truncatus and B. forskalii (factor, integer and factor).}
+\item{site_type}{Type of site: can.2 = secondary irrigation canal, canal.3 = tertiary irrigation canal, rice.p = rice paddy, pond, river, rivulet or spillway (character).}
+\item{L_tot}{Number of collected Lymnaea natalensis (integer; 1 NA).}
+\item{Temp_Air}{Air temperature in degrees Celsius (numeric).}
+\item{Temp_Water}{Water temperature in degrees Celsius (scaled).}
+\item{water_speed_ms}{Water speed in m per second (scaled).}
+\item{water_depth}{Water depth in m (scaled; the original data are in cm).}
+\item{pH}{pH of the water (scaled). The restored values range from 2.9 to 14, so there are probably measurement errors.}
+\item{Cond}{Conductivity of the water, according to the source in ppm (scaled).}
+\item{PPM}{Described in the source as "ppm water param data value" (scaled).}
+\item{Latitude.verb, Longitude.verb}{Coordinates as recorded in the field in decimal degrees (numeric; 2579 NAs).}
+\item{Stagnante}{No flow of the water, Y = yes, n = no (character; missing values are NA or an empty string).}
+\item{wmo_min_temp, wmo_max_temp, wmo_av_temp}{Minimum, maximum and average air temperature of the day at the weather station Niamey in degrees Celsius (numeric).}
+\item{wmo_prec}{Precipitation of the day at the weather station (scaled). According to the source in cm, but the restored values up to 67 suggest mm.}
+\item{seas_wmo}{Season, wet = May to September, dry = October to April (character).}
+\item{duration}{Duration of the sampling in minutes (numeric; 395 NAs).}
+\item{Heure}{Time of the survey (factor; 2772 NAs).}
+\item{water_level.v}{Water level as recorded: low, med, high, in flood or puddles (character; missing values are NA or an empty string).}
+\item{water_level3}{Water level edited to the 3 levels low, med and high (character; missing values are an empty string).}
+\item{tz}{Time zone, always Africa/Niger (character).}
+\item{year}{Year of collection (numeric).}
+\item{Latitude, Longitude}{Coordinates of the site in decimal degrees (numeric; 4 NAs).}
+}
+}
+\source{
+\url{https://github.com/howlerMoonkey/Niger_snail_survey_data_analysis}
 }
 \usage{
 snails
 }
 \description{
-Temporal and spatial distribution of (infected) 4 freshwater snail species from 92 sites
+Temporal and spatial distribution of (infected) freshwater snails from monthly surveys at 91 sites in the Niger River Valley, Niger, between 2011 and 2016
 }
 \details{
-The dataset comes from a study from Rabone et al., 2019 and includes information about the distribution of four snail species (healthy and infected) in the Niger River Valley. Freshwater snails are known to be intermediate hosts of schistosomiasis (a parasit).
+The dataset comes from a study from Rabone et al., 2019 and includes information about the distribution of four snail species (healthy and infected) in the Niger River Valley. Freshwater snails are known to be intermediate hosts of schistosomiasis (a parasitic disease).
 
-The objective of Rabone et al., 2019 was to model the total abundance of the snail species as well as the proporation of the infected individuals. The hypothesis is that the total abundance and the infection depends on environmental and on seasonal factors. Data were collected at 92 (20 localities) sites over a 6-year period (2011-2016).
+The objective of Rabone et al., 2019 was to model the total abundance of the snail species as well as the proportion of the infected individuals. The hypothesis is that the total abundance and the infection depends on environmental and on seasonal factors. The data set contains 2928 of the 3931 records of the original data.
+
+29 rows of visit 35 have the date 2016-01-29, whereas the other rows of this visit are from 28 October to 1 November 2014. This is probably an error in the original data, which also affects month, year and seas_wmo.
+
+\strong{Scaled variables:} Temp_Water, water_speed_ms, water_depth, pH, Cond, PPM and wmo_prec are not stored in their original units. They were divided by a constant (their root mean square) with \code{scale(x, center = FALSE)} and are matrices with one column. The original values can be restored with the constant, which is stored as an attribute, e.g. \code{as.vector(snails$pH) * attr(snails$pH, "scaled:scale")}. The units below refer to the restored values. All other variables are not scaled.
 
 \strong{Task:}
 Rabone et al., 2019 found differences for the species. Start with one species (total abundance + infection rate) and if you have time, go for other species.
 
 \strong{Tip:}\tabular{ll}{
    Effects \tab Variables \cr
-   Response \tab Bulinus_tot, BP_tot, BF_tot, BT_tot total \cr
+   Response \tab Bulinus_tot, BP_tot, BF_tot, BT_tot \cr
    Fixed effects \tab Temp_Water, pH, water_speed_ms, water_depth, Cond, wmo_prec, locality, site_type, year \cr
-   Random effects \tab Locality, site_irn, coll_date \cr
+   Random effects \tab locality, site_irn, coll_date \cr
    offset \tab duration \cr
-}
-
-
-\strong{Variables:}
-
-\itemize{
-\item locality    nearby village. 20 in total
-\item site_irn    site code unique in dataset
-\item visit_no    number allocated to each monthly survey- e.g. 1 for first field mission in late july 2011- to 48 for last one in jan 2016
-\item coll_date    collection date
-\item month    month
-\item Bulinus_tot    total of all Bulinus spp. collected
-\item Bulinus_pos_tot    total of all Bulinus spp. positive for infection collected
-\item BP_tot    Biomphalaria pfeifferi total count/collected
-\item BP_pos_tot    Biomphalaria pfeifferi positive for infection total no collected
-\item BF_tot    total of Bulinus forskalii collected
-\item BF_pos_tot    total of Bulinus forskalii positive for infection collected
-\item BF_prev    B. forskalii total positive/total collected *100 to give prevalence
-\item BT_tot    total of Bulinus truncatus collected
-\item BT_pos_tot    total of Bulinus truncatus positive for infection collected
-\item BT_prev    B. truncatus total positive/total collected *100 to give prevalence
-\item bp_pres    Biomphalaria pfeifferi present- n/y
-\item bt_pres    Bulinus truncatus present- y/n
-\item site_type    can.2= secondary irrigation canal, canal.3= tertiary irrigation canal, rice.p = rice paddy
-\item L_tot    total of Lymnaea natalensis collected
-\item Temp_Air    air temperature
-\item Temp_Water    water temperature
-\item water_speed_ms    water speed in m per sec
-\item water_depth    water depth in cm
-\item pH    pH reading from flow metre
-\item Cond    conductivity in ppm
-\item PPM    ppm water param data value
-\item Latitude.verb    latitude verbatim
-\item Longitude.verb    longitude verbatim
-\item Stagnante    no flow y/n
-\item wmo_min_temp    weather station day minimum air temp
-\item wmo_max_temp    weather station day max air temp
-\item wmo_av_temp    weather station day average air temp
-\item wmo_prec    weather station precipication in cm
-\item seas_wmo    season value adjusted to make may as part of wet season as often rain in this month (i.e. season acc to month of year AND WMO data).  wet season MAY- oct, dry nov- april)
-\item duration    cleaned duration data- combining durat_verb and duration.amina
-\item Heure    time of survey
-\item water_level.v    water level as recorded in original dataset (low, med, high, in flood)
-\item water_level3    water level edited to 3 levels only (some of in flood records the water depth is recorded as low)
-\item tz tz
-\item year year
-\item Latitude latitude
-\item Longitude longitude
 }
 }
 \note{
@@ -91,6 +85,10 @@ hist(snails$Bulinus_tot)
 
 # Infection rates:
 hist(snails$Bulinus_pos_tot / snails$Bulinus_tot)
+
+# Restore the original units of a scaled variable, here pH:
+pH = as.vector(snails$pH) * attr(snails$pH, "scaled:scale")
+hist(pH)
 
 # Scale and remove NA:
 data = snails 
@@ -111,7 +109,7 @@ rows = rownames(model.matrix(Bulinus_tot~sTemp_Water + spH + sLat + sLon +
 data = data[rows, ]
 }
 \references{
-Rabone, M., Wiethase, J. H., Allan, F., Gouvras, A. N., Pennance, T., Hamidou, A. A., ... & Rollinson, D. (2019). Freshwater snails of biomedical importance in the Niger River Valley: evidence of temporal and spatial patterns in abundance, distribution and infection with Schistosoma spp. Parasites & vectors, 12(1), 1-20.
+Rabone, M., Wiethase, J. H., Allan, F., Gouvras, A. N., Pennance, T., Hamidou, A. A., ... & Rollinson, D. (2019). Freshwater snails of biomedical importance in the Niger River Valley: evidence of temporal and spatial patterns in abundance, distribution and infection with Schistosoma spp. Parasites & Vectors, 12, 498. \doi{10.1186/s13071-019-3745-8}
 }
 \author{
 Maximilian Pichler

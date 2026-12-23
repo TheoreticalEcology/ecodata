@@ -5,29 +5,30 @@
 \alias{birdfeeding}
 \title{Feeding of Bird Nestlings}
 \format{
-A 'data.frame': 25 obs. of 2 variables
+A data frame with 25 observations of 2 variables:
 \describe{
-\item{feeding}{Items fed to a bird.}
-\item{attractiveness}{Estimated attractiveness of a bird.}
-...
+\item{feeding}{Number of food items given to the nestling (integer).}
+\item{attractiveness}{Attractiveness of the nestling, from 1 to 5, with 5 nestlings per value (integer).}
 }
 }
 \source{
-\url{http://biometry.github.io/APES/}
+Downloaded from the statistics course APES, \url{http://biometry.github.io/APES/}
 }
 \usage{
 birdfeeding
 }
 \description{
-A data set containing observations of items fed to bird nestlings,
-depending on their attractiveness.
+Number of food items that 25 bird nestlings received from their parents, depending on the attractiveness of the nestling.
+}
+\details{
+The data set comes from the textbook of Dormann (2013). Bird species, observation period and the scale of attractiveness are not documented here.
 }
 \examples{
 birdfeeding_df <- birdfeeding
 head(birdfeeding_df)
 
 str(birdfeeding_df)
-plot(birdfeeding_df$feeding, birdfeeding_df$attractiveness)
+plot(feeding ~ attractiveness, data = birdfeeding_df)
 
 
 
@@ -41,6 +42,9 @@ summary(fit)
 library(DHARMa)
 res <- simulateResiduals(fit)
 plot(res)
+}
+\references{
+Dormann, C. F. (2013) Parametrische Statistik. Springer, Berlin, Heidelberg. \doi{10.1007/978-3-642-34786-3}
 }
 \author{
 Florian Hartig

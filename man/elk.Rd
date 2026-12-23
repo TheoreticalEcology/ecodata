@@ -5,15 +5,18 @@
 \alias{elk}
 \title{Elk}
 \format{
-A data frame with 3848 rows and 6 variables::
+A data frame with 3848 observations of 6 variables:
 \describe{
-\item{dist_roads}{distance of the observation to the next road in m}
-\item{NDVI}{Normalised Difference Vegetation Index = greeness of the vegetation, proxy for vegetation health and productivity}
-\item{ruggedness}{unevenness of the terrain}
-\item{dem}{digitale elevation model = elevation}
-\item{presence}{0 = absence / 1 = presence of elks at the location}
-\item{habitat}{factor with two levels: "forest","open"}
+\item{dist_roads}{Distance of the observation to the next road in m (numeric).}
+\item{NDVI}{Normalised Difference Vegetation Index = greenness of the vegetation, proxy for vegetation health and productivity (integer). The values from 3700 to 8633 are not on the usual scale from -1 to 1, probably they are multiplied by 10000.}
+\item{ruggedness}{Unevenness of the terrain (numeric; the unit is not documented).}
+\item{dem}{Digital elevation model = elevation (integer), presumably in m.}
+\item{presence}{0 = absence / 1 = presence of elks at the location (numeric).}
+\item{habitat}{Factor with two levels: "forest","open".}
 }
+}
+\source{
+The same file is used in the statistics course APES, \url{https://github.com/biometry/APES/tree/master/Data/Simone}
 }
 \usage{
 elk
@@ -22,15 +25,22 @@ elk
 Data of elk presence in Canada
 }
 \details{
-The dataset contains presence / absence data of elks in Canada.
+The dataset contains presence / absence data of elks in Canada. The original source of the data is not documented, nor is the way in which the absences were selected. There are as many absences as presences (1924 each), so predicted probabilities depend on this ratio and are not probabilities of occurrence.
+
+533 of the rows are repeats of other rows with identical values in all variables.
 
 An interesting goal for an analysis is to examine the effect of roads on elk presence, where one can find effect sizes switching (Simpson's paradox) depending on what covariates are adjusted for.
 }
 \examples{
+boxplot(dist_roads ~ presence, data = elk)
 
-plot(as.factor(elk$presence) ~ elk$dist_roads)
-m0 = glm(presence ~ dist_roads, data = elk)
+m0 = glm(presence ~ dist_roads, data = elk, family = binomial)
 summary(m0)
+
+# adjusted for the other variables
+m1 = glm(presence ~ dist_roads + dem + ruggedness + NDVI + habitat,
+         data = elk, family = binomial)
+summary(m1)
 }
 \author{
 Florian Hartig

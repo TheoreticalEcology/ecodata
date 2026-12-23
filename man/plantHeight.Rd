@@ -5,16 +5,58 @@
 \alias{plantHeight}
 \title{Plant height}
 \format{
-An object of class \code{data.frame} with 178 rows and 35 columns.
+A data frame with 178 observations of 35 variables:
+\describe{
+\item{sort_number}{Unique number of the record (integer).}
+\item{site}{Site ID, different in each row (integer).}
+\item{Genus_species}{Species name (character).}
+\item{Family}{Plant family (character; 1 NA).}
+\item{growthform}{Growth form: Fern, Herb, Herb/Shrub, Shrub, Shrub/Tree or Tree (character; 10 NAs).}
+\item{height}{Plant height in m (numeric).}
+\item{loght}{log10 of height (numeric).}
+\item{Country}{Country, in some rows a state or region (character; 14 NAs).}
+\item{Site}{Name of the site (character; 45 NAs).}
+\item{lat}{Absolute latitude in decimal degrees (numeric). Values are positive in both hemispheres, see hemisphere.}
+\item{long}{Longitude in decimal degrees (numeric).}
+\item{entered.by}{Person who entered the record (character).}
+\item{alt}{Altitude in m (integer).}
+\item{temp}{Annual mean temperature in degrees Celsius (numeric).}
+\item{diurn.temp}{Mean diurnal temperature range in degrees Celsius (numeric).}
+\item{isotherm}{Isothermality, 10 * diurn.temp / temp.ann.range, cut off after one decimal (numeric).}
+\item{temp.seas}{Temperature seasonality (numeric; the scaling is not documented).}
+\item{temp.max.warm, temp.min.cold}{Maximum temperature of the warmest and minimum temperature of the coldest month in degrees Celsius (numeric).}
+\item{temp.ann.range}{Annual temperature range, temp.max.warm - temp.min.cold (numeric).}
+\item{temp.mean.wetqr, temp.mean.dryqr, temp.mean.warmqr, temp.mean.coldqr}{Mean temperature of the wettest, driest, warmest and coldest quarter in degrees Celsius (numeric).}
+\item{rain}{Annual precipitation in mm (integer).}
+\item{rain.wetm, rain.drym}{Precipitation of the wettest and driest month in mm (integer).}
+\item{rain.seas}{Precipitation seasonality, coefficient of variation (integer).}
+\item{rain.wetqr, rain.dryqr, rain.warmqr, rain.coldqr}{Precipitation of the wettest, driest, warmest and coldest quarter in mm (integer).}
+\item{LAI}{Leaf area index (numeric; 6 NAs).}
+\item{NPP}{Net primary productivity (integer; the unit is not documented; 6 NAs).}
+\item{hemisphere}{1 = northern, -1 = southern hemisphere (integer).}
+}
 }
 \source{
-https://environmentalcomputing.net/statistics/linear-models/linear-regression/
+File Plant_height.csv of the online book Environmental Computing, \url{https://environmentalcomputing.net/statistics/linear-models/linear-regression/} (CC BY 4.0)
 }
 \usage{
 plantHeight
 }
 \description{
-A trait dataset with plant height, location and environmental covariates
+Height of 178 plants of 175 species from sites around the world, with location and climate of the site.
+}
+\details{
+The source gives no description of the variables. Units and meaning are inferred from names and values. The names and order of the temperature and rain variables correspond to the bioclimatic variables BIO1 to BIO19 (see \url{https://www.worldclim.org/data/bioclim.html}).
+}
+\examples{
+plot(loght ~ temp, data = plantHeight)
+
+fit <- lm(loght ~ temp, data = plantHeight)
+summary(fit)
+
+# adjusted for the growth form
+fit2 <- lm(loght ~ temp + growthform, data = plantHeight)
+summary(fit2)
 }
 \author{
 Florian Hartig

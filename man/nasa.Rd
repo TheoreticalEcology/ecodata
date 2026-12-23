@@ -5,59 +5,63 @@
 \alias{nasa}
 \title{NASA}
 \format{
-An object of class \code{data.frame} with 4687 rows and 40 columns.
+A data frame with 4687 observations of 40 variables:
+\describe{
+\item{Neo.Reference.ID}{ID of the asteroid (integer).}
+\item{Name}{The same ID as in Neo.Reference.ID (integer).}
+\item{Absolute.Magnitude}{Absolute magnitude H, a measure of brightness; smaller values are brighter, usually larger asteroids (numeric).}
+\item{Est.Dia.in.KM.min., Est.Dia.in.KM.max.}{Minimum and maximum of the estimated diameter in km (numeric).}
+\item{Est.Dia.in.M.min., Est.Dia.in.M.max.}{Same in m (numeric).}
+\item{Est.Dia.in.Miles.min., Est.Dia.in.Miles.max.}{Same in miles (numeric).}
+\item{Est.Dia.in.Feet.min., Est.Dia.in.Feet.max.}{Same in feet (numeric).}
+\item{Close.Approach.Date}{Date of the close approach, yyyy-mm-dd (factor).}
+\item{Epoch.Date.Close.Approach}{Time of the close approach in milliseconds since 1970-01-01 (numeric).}
+\item{Relative.Velocity.km.per.sec}{Velocity relative to the Earth in km per second (numeric).}
+\item{Relative.Velocity.km.per.hr}{Same in km per hour (numeric).}
+\item{Miles.per.hour}{Same in miles per hour (numeric).}
+\item{Miss.Dist..Astronomical.}{Distance by which the asteroid missed the Earth in astronomical units (au) (numeric).}
+\item{Miss.Dist..lunar.}{Same in lunar distances, i.e. mean distances between Earth and Moon (numeric).}
+\item{Miss.Dist..kilometers.}{Same in km (numeric).}
+\item{Miss.Dist..miles.}{Same in miles (numeric).}
+\item{Orbiting.Body}{Body that the asteroid approaches; always Earth (factor).}
+\item{Orbit.ID}{ID of the orbit determination (integer).}
+\item{Orbit.Determination.Date}{Date and time of the orbit determination (factor).}
+\item{Orbit.Uncertainity}{Uncertainty of the orbit, 0 to 9 (integer).}
+\item{Minimum.Orbit.Intersection}{Minimum distance between the orbits of asteroid and Earth in au (numeric).}
+\item{Jupiter.Tisserand.Invariant}{Tisserand parameter with respect to Jupiter, used to distinguish types of orbits (numeric).}
+\item{Epoch.Osculation}{Time for which the orbital elements are given, as Julian date (numeric).}
+\item{Eccentricity}{Eccentricity of the orbit, 0 = circle (numeric).}
+\item{Semi.Major.Axis}{Semi-major axis, i.e. half of the longest diameter of the orbit, in au (numeric).}
+\item{Inclination}{Tilt of the orbit in degrees (numeric).}
+\item{Asc.Node.Longitude}{Longitude of the ascending node in degrees (numeric).}
+\item{Orbital.Period}{Time for one orbit around the sun in days (numeric).}
+\item{Perihelion.Distance}{Smallest distance to the sun in au (numeric).}
+\item{Perihelion.Arg}{Argument of the perihelion in degrees (numeric).}
+\item{Aphelion.Dist}{Largest distance to the sun in au (numeric).}
+\item{Perihelion.Time}{Time of the perihelion passage, as Julian date (numeric).}
+\item{Mean.Anomaly}{Mean anomaly, i.e. the position on the orbit, in degrees (numeric).}
+\item{Mean.Motion}{Mean motion in degrees per day (numeric).}
+\item{Equinox}{Reference equinox of the coordinates; always J2000 (factor).}
+\item{Hazardous}{Response variable, 1 = potentially hazardous, 0 = not; NA for the 4187 test rows (integer).}
+}
+}
+\source{
+\url{https://www.kaggle.com/datasets/shrutimehta/nasa-asteroids-classification}
 }
 \usage{
 nasa
 }
 \description{
-Nasa asteroids
+Close approaches of near-Earth asteroids to the Earth between 1995 and 2016, with the size and orbit of the asteroids, collected from the NASA API. The aim is to predict whether an asteroid is hazardous.
 }
 \details{
-A collection about asteroids and their characteristics from \url{https://www.kaggle.com/shrutimehta/nasa-asteroids-classification}. The aim is to predict whether the asteroids are hazardous or not.
+The data were prepared for machine learning. About 0.4 to 3 percent of the values of each predictor are missing (NA), and the response Hazardous is only given for 500 of the 4687 rows. For the other rows, it is withheld on purpose as the test set of the prediction task.
 
-\describe{
-\item{Neo.Reference.ID }{ID (int).}
-\item{Name}{Asteroid name (int).}
-\item{Absolute.Magnitude}{Asteroid absolute magnitude side (numeric).}
-\item{Est.Dia.in.KM.min.}{Estimated diameter in KM minimum (numeric).}
-\item{Est.Dia.in.KM.max.}{Estimated diameter in KM maximum (numeric).}
-\item{Est.Dia.in.M.min}{Estimated diameter in meter minimum (numeric).}
-\item{Est.Dia.in.M.max}{Estimated diameter in meter maximum (numeric).}
-\item{Est.Dia.in.Miles.min.}{Estimated diameter in miles minimum (numeric).}
-\item{Est.Dia.in.Miles.max.}{Estimated diameter in miles maximum (numeric).}
-\item{Est.Dia.in.Feet.min.}{Estimated diameter in feet minimum (numeric).}
-\item{Est.Dia.in.Feet.max.}{Estimated diameter in feet maximum (numeric).}
-\item{Close.Approach.Date}{Asteroid closes approach date (factor).}
-\item{Epoch.Date.Close.Approach}{}
-\item{Relative.Velocity.km.per.sec}{Asteroid relative velocity speed in km per seconds (numeric).}
-\item{Relative.Velocity.km.per.hr}{Asteroid relative velocity speed in km per hours (numeric).}
-\item{Miles.per.hour}{Asteroid relative velocity speed in miles per hours (numeric).}
-\item{Miss.Dist..Astronomical.}{Asteroid miss distance in astronomical units (numeric).}
-\item{Miss.Dist..lunar.}{Asteroid miss distance in lunar units (numeric).}
-\item{Miss.Dist..kilometers.}{Asteroid miss distance in kilometers (numeric).}
-\item{Miss.Dist..miles.}{Asteroid miss distance in miles (numeric).}
-\item{Orbiting.Body}{Number of orbiting bodys (factor).}
-\item{Orbit.ID}{Orbit ID (int).}
-\item{Orbit.Determination.Date}{Orbit determination date (factor).}
-\item{Orbit.Uncertainity}{Orbit uncertainty (int).}
-\item{Minimum.Orbit.Intersection}{Orbit minimum intersection distance (numeric).}
-\item{Jupiter.Tisserand.Invariant}{Jupiter tisserand invariant.}
-\item{Epoch.Osculation}{Epoch Osculation.}
-\item{Eccentricity}{Measure of the non-circularity of an orbit (numeric).}
-\item{Semi.Major.Axis}{Major axis of an ellipse is its longest diameter.}
-\item{Inclination}{Orbital inclination measures the tilt of an object's orbit around a celestial body (numeric).}
-\item{Asc.Node.Longitude}{Longitude of the ascending node (numeric).}
-\item{Orbital.Period}{Orbital period as the time the astronomical object takes to complete one orbit around another object (numeric).}
-\item{Perihelion.Distance}{Distace of perihelion (numeric).}
-\item{Perihelion.Arg}{Argument of perihelion (numeric).}
-\item{Aphelion.Dist}{Aphelion distance (numeric).}
-\item{Perihelion.Time}{Perihelion Time (numeric).}
-\item{Mean.Anomaly}{Mean.Anomaly (numeric.)}
-\item{Mean.Motion}{Mean.Motion (numeric).}
-\item{Equinox}{}
-\item{Hazardous}{Response variable (0 or 1).}
-}
+Rows are close approaches, not asteroids: the data contain about 3700 asteroids with up to 7 rows each. Take this into account when you split the data for validation.
+
+Several columns contain the same information in different units (diameter, velocity, miss distance).
+
+Units of the orbital elements are not stated in the source; they follow from the usual definitions and the relations between the columns.
 }
 \examples{
 ##  Load dataset
@@ -69,9 +73,10 @@ str(nasa_df)
 ## 2. Impute missing values (not our response variable!)
 library(missRanger)
 library(dplyr)
-#wine_imputed = titanic \%>\% select(-name, -ticket, -cabin, -boat, -home.dest)
+# IDs and dates are not useful as predictors
 nasa_imputed = missRanger::missRanger(data = nasa_df
-                              \%>\% select(-Hazardous), maxiter = 1, num.trees=5L)
+                              \%>\% select(-Hazardous, -Neo.Reference.ID, -Name,
+                                         -Close.Approach.Date, -Orbit.Determination.Date), maxiter = 1, num.trees=5L)
 
 ## ..................................
 

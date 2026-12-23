@@ -14,7 +14,7 @@ plot( titanic_df$sex , titanic_df$survived,
       ylab = "survived 1=yes/ 0=no", xlab= "sex")
 
 plot( titanic_df$pclass, titanic_df$survived,
-      ylab = "passenger class", xlab= "sex")
+      ylab = "survived 1=yes/ 0=no", xlab= "passenger class")
 
 
 
@@ -36,12 +36,3 @@ DHARMa::testQuantiles(res)
 DHARMa::testDispersion(res)
 
 DHARMa::testZeroInflation(res)
-
-# adding random effect -------------------------------------------------
-fit2 <-  glmmTMB(survived ~ pclass + sex + age + sibsp + (1|name),
-                 family = binomial , data = titanic_df)
-summary(fit)
-
-
-res2 <- simulateResiduals(fit2)
-plot(res2)

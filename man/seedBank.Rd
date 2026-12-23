@@ -5,87 +5,73 @@
 \alias{seedBank}
 \title{Seed bank data}
 \format{
-An object of class \code{data.frame} with 2213 rows and 36 columns.
+A data frame with 1312 observations of 36 variables. The units of the traits are not stated in the source; units marked with a question mark are inferred from the values.
+
+\describe{
+\item{Site}{Site ID, 17 sites (character).}
+\item{Altitude}{Altitude of the site in m a.s.l.}
+\item{Species}{Species name (character); the names match the tip labels of \code{\link{plantPhylo}}.}
+\item{SBPA}{Presence (1) or absence (0) of a soil seed bank of the species at the site.}
+\item{SBDensity}{Density of the soil seed bank, germinable seeds per square metre; 0 if SBPA = 0.}
+\item{SLA}{Specific leaf area (mm2 / mg?).}
+\item{CanopyHeight}{Canopy height (m?).}
+\item{LeafC}{Leaf carbon content (percent?).}
+\item{LeafN}{Leaf nitrogen content (percent?).}
+\item{Frost}{Foliar frost sensitivity, 1 to 100.}
+\item{SeedMass}{Seed mass (mg?).}
+\item{SeedShape}{Seed shape, variance of the seed dimensions: 0 = round, 0.2 = disk- or needle-shaped.}
+\item{SeedN}{Seed number, i.e. the number of seeds produced per ramet.}
+\item{SeedPr}{Seed projection, a measure of seed morphology.}
+\item{SRH}{Seed releasing height (m?).}
+\item{TV}{Terminal velocity of the seeds (m / s?).}
+\item{WingLoad}{Wing loading of the seeds.}
+\item{EpiStein}{Attachment potential of the seeds to the fur of Steinschaf sheep, 0 to 100.}
+\item{EpiCow}{Attachment potential to cows, 0 to 100.}
+\item{EpiMerino}{Attachment potential to Merino sheep, 0 to 100.}
+\item{Endozoo}{Potential for endozoochorous dispersal, 0 to 1.}
+\item{DormRank}{Dormancy 'depth', 0 to 1.}
+\item{T5}{Base germination temperature (degrees Celsius?).}
+\item{T50}{Temperature for 50\% germination (degrees Celsius?).}
+\item{T95}{Temperature for 95\% germination (degrees Celsius?).}
+\item{Jwidth}{Germination niche width (temperature), 0 to 1.}
+\item{MGT}{Mean germination time (days?).}
+\item{MGR}{Mean germination rate, approximately 1 / MGT.}
+\item{GSP}{Germination speed, strongly correlated with MGR.}
+\item{UNC}{Described in the source as synchrony of germination, but negatively correlated with SYN, so high values probably mean low synchrony (uncertainty).}
+\item{SYN}{Synchrony of germination, 0 to 1.}
+\item{Endosperm}{Presence of an endosperm in the seed (factor with levels 0 and 1, presumably 1 = present).}
+\item{Temp}{Landolt indicator value for temperature (T) of the site.}
+\item{Humidity}{Landolt indicator value for soil moisture (F) of the site.}
+\item{Nitrogen}{Landolt indicator value for soil nutrients (N) of the site.}
+\item{Grazing}{Grazing intensity of the site: 1 = no agricultural use, occasional grazing by sheep and wild ungulates, 2 = occasional extensive grazing by cows, 3 = permanent grazing by cows of a mountain dairy farm.}
+}
 }
 \usage{
 seedBank
 }
 \description{
-Data for species with seed traits, environmental factors, and information about their ability to form natural seed banks.
+Soil seed bank of plant species in 17 calcareous grasslands along an elevational gradient in the Bavarian Alps, with environmental factors and plant traits.
 }
 \details{
-The dataset comes from a study from Rosbakh, 2022a (environmental factors were obtained from Rosbakh, 2022b) and includes information about plant species, their vegetative and seed traits, environmental factors, and their ability to form natural seed banks.
+The data come from Rosbakh, Chalmandrier et al. (2022); the environmental factors are from Rosbakh, Pichler et al. (2022). In both studies, soil samples were taken after snowmelt, and the seedlings that emerged from them in a greenhouse were counted. The data contain one row per site and species (286 species, 1312 combinations).
 
-The objective of this dataset is to identify which traits and environmental factors are responsible if species can naturally produce a seed bank. The ability to form seed banks is encoded as presence-absence and as a density. Data was collected at 17 sites for 286 species.
+The objective of this dataset is to identify which traits and environmental factors are responsible if species can naturally produce a seed bank. The ability to form seed banks is encoded as presence-absence and as a density.
+
+Until December 2026, this data set had 2213 rows, because 893 of the 1312 combinations were included more than once. Results based on the earlier data can therefore differ.
+
+Missing values: all traits except Endosperm are NA for 133 species without trait data (300 rows). Temp, Humidity, Nitrogen, Grazing and Endosperm are NA for 267 rows that are not in the table of environmental factors, although the first four have only one value per site.
 
 \strong{Task:} Which environmental factors and traits explain the density or occurrence of a seed bank?
 
 \strong{Tip:}\tabular{ll}{
    Effects \tab Variables \cr
    Response \tab SBPA, SBDensity \cr
-   Fixed effects \tab Altitude, SeedMass, SeedShape, SeedN, SeedPr, DormRank, Temp, Hum, Nitrogen, Grazing \cr
-   Random effects \tab Site, species \cr
+   Fixed effects \tab Altitude, SeedMass, SeedShape, SeedN, SeedPr, DormRank, Temp, Humidity, Nitrogen, Grazing \cr
+   Random effects \tab Site, Species \cr
 }
 
 
 Note that predictors and REs are "potential predictors" - it is not necessarily optimal to use them all.
-
-\strong{Variables:}
-
-Species information:
-
-\itemize{
-\item Species species
-\item SBPA presence or absence of seed bank
-\item SBDensity seed bank density
-}
-
-Environmental factors:
-
-\itemize{
-\item Site Site id (17 sites)
-\item Altitude Altitude
-\item Temp Landolt's temperature
-\item Humidity Landolt's F
-\item Nitrogen Landolt's N
-\item Grazing Grazing
-}
-
-Vegetative traits:
-
-\itemize{
-\item SLA specific leaf aera
-\item CanopyHeight canopy height
-\item LeafN leaf nitrogen content
-\item LeafC foliar frost sensitivity
-}
-
-Seed traits:
-
-\itemize{
-\item SeedMass	Seed morphology
-\item SeedShape	Seed morphology
-\item SeedN	Seed morphology
-\item SeedPr	Seed morphology
-\item SRH	Seed releasing height
-\item TV	Terminal velocity
-\item WingLoad	Wing loading
-\item EpiStein	Attachement potential (Steinschaf)
-\item EpiCow	Attachement potential (Cow)
-\item EpiMerino	Attachement potential (Merino)
-\item Endozoo	Potential for endozoochorous dispersal
-\item DormRank	Dormancy 'depth'
-\item T5	Base germination temperature
-\item T50	Temperature for 50\% germination
-\item T95	Temperature for 95\% germination
-\item Jwidth	Germination niche width (temperature)
-\item MGT	Mean germination time
-\item MGR	Mean germiation rate
-\item GSP	Germination speed
-\item UNC	Synchrony of germination
-\item SYN	Synchrony of germination
-\item Endosperm Endosperm
-}
 }
 \note{
 \itemize{
@@ -121,8 +107,9 @@ data = data[rows, ]
 
 
 
-# LM example:
-m1 = lm(log(SBDensity+1)~sAltitude, data = data)
+# LMM example:
+library(lme4)
+m1 = lmer(log(SBDensity+1)~sAltitude + (1|Site) + (1|Species), data = data)
 summary(m1)
 
 # Include phylogeny:
@@ -137,17 +124,20 @@ phyl.upd = drop.tip(plantPhylo, obj$tree_not_data)
 phyl.upd2 = multi2di(phyl.upd)
 
 
-# Fit phylogentic correlation structure
+# Fit phylogenetic correlation structure. This requires one row per species,
+# here the means over the sites:
 library(nlme)
-m2 = gls(log(SBDensity+1)~sAltitude, 
+data$logSBDensity = log(data$SBDensity + 1)
+speciesMeans = aggregate(cbind(logSBDensity, SeedMass) ~ Species, data = data, FUN = mean)
+m2 = gls(logSBDensity~log(SeedMass), 
          correlation = corBrownian(phy = phyl.upd2, form =~ Species), 
-         data = data)
+         data = speciesMeans)
 summary(m2)
 }
 \references{
-Rosbakh, S., Chalmandrier, L., Phartyal, S., & Poschlod, P. (2022). Inferring community assembly processes from functional seed trait variation along elevation gradient. Journal of Ecology.
+Rosbakh, S., Chalmandrier, L., Phartyal, S., & Poschlod, P. (2022). Inferring community assembly processes from functional seed trait variation along elevation gradient. Journal of Ecology, 110(10), 2374-2387. \doi{10.1111/1365-2745.13955}
 
-Rosbakh, S., Pichler, M., & Poschlod, P. (2022). Machine‐learning algorithms predict soil seed bank persistence from easily available traits. Applied Vegetation Science, 25(2), e12660.
+Rosbakh, S., Pichler, M., & Poschlod, P. (2022). Machine-learning algorithms predict soil seed bank persistence from easily available traits. Applied Vegetation Science, 25(2), e12660. \doi{10.1111/avsc.12660}
 }
 \author{
 Maximilian Pichler

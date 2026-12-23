@@ -3,73 +3,51 @@
 \docType{data}
 \name{plantPollinator_df}
 \alias{plantPollinator_df}
-\title{Plant Pollinators}
+\title{Plant Pollinators for Machine Learning}
 \format{
-A 'data.frame': 20,480 obs. of 18 variables:
+A data frame with 20,480 observations of 18 variables:
 \describe{
-\item{crop}{Plant name.}
-\item{insect}{Insect name.}
+\item{crop}{Plant name (factor, 80 levels).}
+\item{insect}{Insect name (factor, 256 levels).}
 \item{type}{Type of plant (arboreous or herbaceous).}
-\item{season}{Flowering season.}
-\item{diameter}{Flower diameter in mm.}
-\item{corolla}{Corolla shape (open, campanulate, or tubular).}
+\item{season}{Flowering season: spring, summer, autumn, winter or year. Combinations are ranges, e.g. sprisum = spring to summer.}
+\item{diameter}{Flower diameter in mm (46 percent NA).}
+\item{corolla}{Corolla shape (OPEN, CAMPANULATE or TUBULAR).}
 \item{colour}{Flower colour.}
-\item{nectar}{Nectar (yes or no).}
-\item{b.symstem}{Bloom system (type of pollination: insects, insects / wind, or insects / birds).}
+\item{nectar}{Whether the flower contains nectar (yes or no).}
+\item{b.system}{Bloom system, i.e. type of pollination (insects, insects/bats, insects/birds or wind/insects).}
 \item{s.pollination}{Self pollination (yes or no).}
-\item{inflorescence}{Inflorescence (yes, solitary, solitary/pairs, solitary / clusters).}
+\item{inflorescence}{Inflorescence (yes, solitary, solitary/pairs or solitary/clusters).}
 \item{composite}{Composite flowers (yes or no).}
-\item{guild}{Five pollinator traits: Guild (bumblebees, butterflies etc.).}
-\item{tongue}{Tongue length in mm.}
-\item{body}{Body size in mm.}
-\item{sociality}{Soziality (yes or no).}
-\item{feeding}{Feeding behaviour (oligolectic, polylectic, or parasitic).}
-\item{interaction}{Interaction between insect and plant (yes or no).}
+\item{guild}{Pollinator guild, 14 groups such as BUMBLEBEES, BUTTERFLIES or SYRPHIDS.}
+\item{tongue}{Tongue length of the insect in mm (83 percent NA).}
+\item{body}{Body length of the insect in mm (30 percent NA).}
+\item{sociality}{Whether the insect is social (yes or no).}
+\item{feeding}{Feeding behaviour of the insect (oligolectic, polylectic or parasitic).}
+\item{interaction}{Whether an interaction between insect and plant was reported (factor: 1 = yes, 0 = no; NA for the test data).}
 }
+Further NAs: season and nectar (5 percent), corolla and colour (1 percent), sociality (5 percent) and feeding (11 percent).
 }
 \source{
-\url{https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/2041-210X.13329}
+Boreux, V. and Klein, A.-M. (2019) Global pollinator database. figshare. \doi{10.6084/m9.figshare.9980471.v1} (CC BY 4.0)
 }
 \usage{
 plantPollinator_df
 }
 \description{
-plant pollination by different insects.
-This data set is a machine learning version of the original one. Containing variable NAs in the "interaction" variable (\code{plantPollinator_df$interaction}). Generated with the example code.
+Interactions between crop plants and pollinating insects with their traits, prepared for a prediction task: the response variable interaction is missing (NA) for 5,790 of the 20,480 rows.
+}
+\details{
+The missing values are not a data error: they are withheld on purpose as the test set of the prediction task.
 }
 \examples{
-library(EcoData)
-plant_poll = plantPollinators
-
-plant_poll = plant_poll
-levels(plant_poll$interaction) = c(0, 1)
-plant_poll$interaction
-
-str(plant_poll)
-summary(plant_poll)
-
-unique(plant_poll$crop)[1:10]
-unique(plant_poll$insect)[1:20]
-
-nrow(  plant_poll[( plant_poll$crop \%in\% unique(plant_poll$crop)[1:15] )
-      | ( plant_poll$insect \%in\% unique(plant_poll$insect)[1:30] ), ]  )
-
-
-library(glmmTMB)
-# binomial model -------------------------------------------------
-fit <-  glmmTMB(interaction ~ season  + crop + nectar + guild + tongue
-                + body + sociality, family = binomial ,data = plant_poll)
-summary(fit)
-
-library(DHARMa)
-res <- simulateResiduals(fit)
-plot(res)
-
-
-DHARMa::testQuantiles(res)
-DHARMa::testDispersion(res)
-
-DHARMa::testZeroInflation(res)
+# rows with known and unknown (NA) interactions
+table(plantPollinator_df$interaction, useNA = "always")
+train = plantPollinator_df[!is.na(plantPollinator_df$interaction), ]
+test = plantPollinator_df[is.na(plantPollinator_df$interaction), ]
+}
+\references{
+Pichler, M., Boreux, V., Klein, A. M., Schleuning, M., & Hartig, F. (2020). Machine learning algorithms to infer trait-matching and predict species interactions in ecological networks. Methods in Ecology and Evolution, 11(2), 281-293. \doi{10.1111/2041-210X.13329}
 }
 \author{
 Andreas Ettner

@@ -5,39 +5,37 @@
 \alias{gpa}
 \title{GPA data}
 \format{
-An object of class \code{data.frame} with 1200 rows and 10 columns.
+A data frame with 1200 observations of 10 variables (200 students, 6 semesters):
+\describe{
+\item{student}{Student ID (factor, 200 levels).}
+\item{occas}{Semester, from "year 1 semester 1" to "year 3 semester 2" (factor).}
+\item{gpa}{GPA of the student in this semester (numeric).}
+\item{job}{Hours worked in a job in this semester (factor). Only the levels 1 hour, 2 hours and 3 hours occur; the levels "no job" and "4 or more hours" are empty.}
+\item{sex}{Sex of the student, male or female (factor).}
+\item{highgpa}{High school GPA, one value per student (numeric).}
+\item{admitted}{Whether the student was admitted to university, yes or no (factor); NA for 64 students.}
+\item{year}{Year, 1 to 3 (numeric).}
+\item{semester}{Semester within the year, 1 or 2 (factor).}
+\item{occasion}{Semester as a number from 0 to 5 (numeric).}
+}
+year, semester and occasion are a re-coding of occas that was added for convenience.
 }
 \usage{
 gpa
 }
 \description{
-The GPA (college grade point average) data is a longitudinal data set in which 200 college students and their GPA have been followed 6 consecutive semesters.
-}
-\details{
-Variables:
-\itemize{
-\item student - student ID
-\item occass - time
-\item gpa - the students gpa
-\item job - how much the student worked
-\item sex - sex
-\item highgpa - high school gpa
-\item admitted - whether a student has been admitted to the university of their choice. Since not every student applies to a university, this variable has many missing values.
-}
-
-For convenience, there are additionally the variables
-\itemize{
-\item year
-\item semester
-\item occasion
-}
-
-which are essentially a re-coding of ocasss
+The GPA (college grade point average) data is a simulated longitudinal data set in which 200 college students and their GPA have been followed 6 consecutive semesters. It is the example of the chapter on longitudinal data in Hox et al. (2017).
 }
 \examples{
-require(EcoData)
-fit <- lm(gpa ~ occasion, data = gpa)
+library(EcoData)
+library(lme4)
+
+# random intercept and slope for the repeated measurements of the students
+fit <- lmer(gpa ~ occasion + (occasion | student), data = gpa)
 summary(fit)
+}
+\references{
+Hox, J. J., Moerbeek, M. and van de Schoot, R. (2017) Multilevel Analysis: Techniques and Applications. 3rd edition. Routledge. \doi{10.4324/9781315650982}
 }
 \author{
 Florian Hartig

@@ -5,7 +5,21 @@
 \alias{scoutingAnts}
 \title{Scouting Ants data}
 \format{
-An object of class \code{data.frame} with 3785 rows and 9 columns.
+A data frame with 3785 observations of 9 variables:
+\describe{
+\item{ant_group}{For the first visit, whether the ant followed the pheromone trail (AntsToPhero) or not (AntsNotPhero). For the second visit, the first and second decision, e.g. ToPhero>NotPhero (character).}
+\item{ant_group_main}{Aggregation of ant_group: Firstvisit for the first visit; for the second visit, split by the decision in the first visit (Secondvisit_1st_to_phero, Secondvisit_1st_not_phero) (character).}
+\item{first.visit}{1 if this is the first visit, 0 if it is the second (numeric).}
+\item{went.phero}{1 if the ant went towards the pheromone in this visit, 0 if it did not (numeric).}
+\item{phero.orientation}{Whether the arm of the Y-maze marked with a pheromone trail was facing into the room (towards.room) or towards the wall (towards.wall) (character).}
+\item{where.phero}{Whether the marked arm was on the right (R) or left (L), from the perspective of the Y-maze stem (character).}
+\item{Orientation}{Orientation of the Y-maze: left = the left arm faces the room, right = the left arm faces the wall (character; inferred from where.phero and phero.orientation).}
+\item{Treatment}{Side of the pheromone trail (L or R) in the first and second visit, e.g. LR = left in the first, right in the second visit (character).}
+\item{Colony}{ID of the colony, 15 colonies (character).}
+}
+}
+\source{
+Supporting information of Koch and Czaczkes (2020)
 }
 \usage{
 scoutingAnts
@@ -14,36 +28,31 @@ scoutingAnts
 An experiment to test if there are scouting ants in the species Lasius niger.
 }
 \details{
-The idea of this experiment was to see if there are certain individuals that do not follow pheromone trails (scouts). The idea for this originated because pheromone following behavior in Lasius niger is only around 70\%, unusually low for ants. The question is thus if they just often don't follow on average, or if there are specialized individuals that do not follow pheromone trails.
+The idea of this experiment was to see if there are certain individuals that do not follow pheromone trails (scouts). The idea for this originated because about 20\% of the foragers of Lasius niger ignore pheromone trails (Koch and Czaczkes, 2020). The question is thus if they just often don't follow on average, or if there are specialized individuals that do not follow pheromone trails.
 
 In the experiments, ants were put 2 times in a y-maze. We want to see if their behaviour in the first visit predicts their behavior in the second visit. If that was the case, we would conclude that there are individuals that predictably do not follow pheromone trails (which may indicate that they are scouts, but could of course also mean that their sense of smell is impaired).
 
-Variables:
-\itemize{
-\item ant_group - for the first visit, whether the ant followed the pheromone trail or not, for the second visit, whether there was a switch or not
-\item ant_group_main - aggregation of ant_group - for observations of the first visit, just "Firstvisit", for the second visit, split by decision
-\item first.visit	a logical column returning 1 if this is the first visit, and 0 if it is not
-\item went.phero	a logical column returning 1 if the ant went towards the pheromone, and 0 if it did not
-\item phero.orientation	whether the Y maze arm marked with a pheromone trail was facing into the room, or towards the wall
-\item where.phero	whether the Y maze arm marked with a pheromone trail was on the right or lef, from the perspective of the Y-maze stem
-\item Orientation	Whether the left arm was facing towards the wall or towards the room
-\item Treatment	The direct of the pheromone trail (L or R) at the first or second test
-\item Colony	a unique ID for each colony
-}
+Each row is one visit of one ant. There is no ID for the ants, but for the second visit, ant_group also contains the decision in the first visit. As all variables are categorical, many rows are identical. These are different ants, not errors.
 }
 \note{
 It may make sense to re-define factors / contrasts. For example, you could create a factor to see whether ants went left or right, or whether they switched their direction on the second visit.
 }
 \examples{
-
-# to undestand the variables better, have a look at the options
+# to understand the variables better, have a look at the options
+table(scoutingAnts$ant_group)
 table(scoutingAnts$ant_group_main)
-table(scoutingAnts$ant_group_main)
 
-# probably you want to convert to factor before continuing the analysis
+# Does the decision in the first visit predict the decision in the second visit?
+second <- scoutingAnts[scoutingAnts$first.visit == 0, ]
+second$followed.first <- second$ant_group_main == "Secondvisit_1st_to_phero"
+
+library(lme4)
+fit <- glmer(went.phero ~ followed.first + (1 | Colony),
+             family = binomial, data = second)
+summary(fit)
 }
 \references{
-Koch, Alexandra, and Tomer J. Czaczkes. "No specialist pheromone-ignoring ants in Lasius niger." Ecological Entomology 46 (2020): 677-680.
+Koch, A. and Czaczkes, T. J. (2020) No specialist pheromone-ignoring ants in Lasius niger. Ecological Entomology 46, 677-680. \doi{10.1111/een.12995}
 }
 \author{
 Florian Hartig

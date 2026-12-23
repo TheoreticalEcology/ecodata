@@ -5,21 +5,28 @@
 \alias{plantcounts}
 \title{Plantcounts}
 \format{
-A 'data.frame': 285 obs. of 6 variables:
+A data frame with 285 observations of 6 variables:
 \describe{
-\item{richness}{Plant "species" richness. No. of plant taxa records (species, including some aggregates) in map quadrants (Topographische Karte, "Viertelmesstischblatt"), ca. 1980. from Mergenthaler, O. 1982: Verbreitungsatlas zur Flora von Regensburg. In: Hoppea, Denkschriften der Regensburgischen Botanischen Gesellschaft. Bd. 40, S. V-XII, 1-297. http://digital.bib-bvb.de/view/bvbmets/viewer.0.6.4.jsp?folder_id=0&dvs=1597093892683~24&pid=1537325&locale=de&usePid1=true&usePid2=true}
-\item{tk}{Quadrant id (Topographische Karte).}
-\item{area}{Quadrant area.}
-\item{agrarea}{Fraction of agricultural area per quadrant (agricultural landuse classes without forest, from https://doi.pangaea.de/10.1594/PANGAEA.910837).}
-\item{lat}{Latitude.}
-\item{lon}{Longitude.}
+\item{tk}{Quadrant ID: number of the topographic map (Topographische Karte, 4 digits), followed by the number of the quadrant (1 to 4) (integer).}
+\item{area}{Quadrant area (numeric), apparently in square kilometres.}
+\item{richness}{Plant "species" richness, i.e. the number of plant taxa (species, including some aggregates) recorded in the quadrant ("Viertelmesstischblatt"), ca. 1980, from Mergenthaler (1982) (integer).}
+\item{agrarea}{Fraction of agricultural area in the quadrant, from 0 to 1 (agricultural land use classes without forest), calculated from the land cover map of Preidl et al. (2020) (numeric).}
+\item{lon, lat}{Longitude and latitude of the quadrant in decimal degrees (numeric).}
 }
+}
+\source{
+Mergenthaler, O. (1982) Verbreitungsatlas zur Flora von Regensburg. In: Hoppea, Denkschriften der Regensburgischen Botanischen Gesellschaft, Bd. 40, S. V-XII, 1-297.
+
+Preidl, S., Lange, M. and Doktor, D. (2020) Land cover classification map of Germany's agricultural area based on Sentinel-2A data from 2016. PANGAEA. \doi{10.1594/PANGAEA.910837} (CC BY-SA 4.0)
 }
 \usage{
 plantcounts
 }
 \description{
-Number of plant species in a grid of quadrants around Regensburg.
+Number of plant species in a grid of map quadrants around Regensburg, Germany.
+}
+\details{
+The species records are from around 1980, whereas the agricultural area is from 2016.
 }
 \examples{
 plants_sf <- plantcounts

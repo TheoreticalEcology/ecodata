@@ -5,33 +5,36 @@
 \alias{bees}
 \title{Bees}
 \format{
-A 'data.frame': 72 obs. of 7 variables:
+A data frame with 72 observations of 6 variables:
 \describe{
-\item{Spobee}{Response variable. Density of spores (numeric).}
-\item{Hive}{ID of the respective hive. (integer, 1 - 24).}
-\item{X}{Assuming coordinates (integer).}
-\item{Y}{Assuming coordinates (numeric).}
-\item{Infection}{Degree of infection. (integer: 0 (none), 1 (minor), 2 (moderate), 3 (major)).}
-\item{BeesN}{Bees per hive (integer).}
+\item{Spobee}{Response variable. Density of spores (numeric; the unit is not documented).}
+\item{Hive}{ID of the hive (integer, 1 - 24).}
+\item{X, Y}{Presumably the coordinates of the hive (integer and numeric; the unit is not documented).}
+\item{Infection}{Degree of infection of the hive (integer: 0 (none), 1 (minor), 2 (moderate), 3 (major)). Only 4 of the 24 hives are infected.}
+\item{BeesN}{Estimated number of bees in the hive (integer).}
 }
 }
 \usage{
 bees
 }
 \description{
-Honeybee data
+Spores of the bacterium that causes American Foulbrood in 24 honeybee hives, with three measurements per hive.
 }
 \details{
-American Foulbrood (AFB) is an infectious disease for honeybees (Apis mellifera). The spores of the bacterium "Paenibacillus larvae" infect honeybee larvae. These spores are highly infective and one dead infested honeybee larva might spread billions of new spores.
-Note: This is nested data, because there are several observations from each hive!
+American Foulbrood (AFB) is an infectious disease of honeybees (Apis mellifera), caused by the bacterium Paenibacillus larvae. Its spores infect the larvae. They are highly infective, and one dead infested larva might spread billions of new spores.
+
+Note: This is nested data, because there are three observations from each hive. X, Y, Infection and BeesN are measured per hive and have the same value in all three rows.
 }
 \examples{
 library(EcoData)
-fit <- lm(log(Spobee + 1) ~ Infection + BeesN, data = bees)
+library(lme4)
+
+# random intercept, because there are three observations per hive
+fit <- lmer(log(Spobee + 1) ~ Infection + scale(BeesN) + (1 | Hive), data = bees)
 summary(fit)
-
-
-
+}
+\references{
+Zuur, A. F., Ieno, E. N., Walker, N. J., Saveliev, A. A. and Smith, G. M. (2009) Mixed Effects Models and Extensions in Ecology with R. Springer, New York. \doi{10.1007/978-0-387-87458-6}
 }
 \author{
 Florian Hartig

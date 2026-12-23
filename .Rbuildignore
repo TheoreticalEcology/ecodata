@@ -4,6 +4,7 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
 ^data-raw$
+^AGENTS\.md$
 .github
 .gitignore
 ^\.claude$
