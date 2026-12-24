@@ -72,7 +72,7 @@
 #'
 #' Traits and song characteristics of 33 taxa of Asian barbets (genera \emph{Calorhamphus}, \emph{Megalaima} and \emph{Psilopogon}, row names), used in the phylogenetic comparative methods workshop at \url{http://www.phytools.org/Cordoba2017/}.
 #'
-#' @details This is the data set belonging to the phylogenetic tree "barbetTree". According to the workshop (\url{http://www.phytools.org/Cordoba2017/ex/4/PGLS.html}), the data come from a study on factors associated with the evolution of song characteristics in Asian barbets. The data appear to be those analysed in Gonzalez-Voyer, A., den Tex, R.-J., Castello, A. & Leonard, J. A. (2013) Evolution of acoustic and visual signals in Asian barbets. Journal of Evolutionary Biology 26: 647-659, \doi{10.1111/jeb.12084}; this is not stated in the workshop material. Variables without a description could not be verified from the available sources.
+#' @details This is the data set belonging to the phylogenetic tree "barbetTree". According to the workshop (\url{http://www.phytools.org/Cordoba2017/ex/4/PGLS.html}), the data come from a study on factors associated with the evolution of song characteristics in Asian barbets. According to the phytools blog (\url{https://blog.phytools.org/2023/11/workflow-for-phylogenetic-canonical.html}), the data are originally from Gonzalez-Voyer, A., den Tex, R.-J., Castello, A. & Leonard, J. A. (2013) Evolution of acoustic and visual signals in Asian barbets. Journal of Evolutionary Biology 26: 647-659, \doi{10.1111/jeb.12084}. The blog groups wing, patch and colour as morphology and Frequency, Length and Lnote as song. Variables without a description could not be verified from the available sources.
 #'
 #' @format A data frame with 33 observations of 7 variables:
 #' \describe{
@@ -96,7 +96,7 @@
 #'
 #' Phylogenetic tree of Asian barbets (genera \emph{Calorhamphus}, \emph{Megalaima} and \emph{Psilopogon}), used in the phylogenetic comparative methods workshop at \url{http://www.phytools.org/Cordoba2017/}.
 #'
-#' @details This is a phylogenetic tree, resp. dendrogram belonging to the "barbetData" data set; see there for the probable original study.
+#' @details This is a phylogenetic tree, resp. dendrogram belonging to the "barbetData" data set; see there for the original study.
 #' Hint: There are some species in the tree for which we have no observations.
 #'
 #' @format A 'list': List of 5.

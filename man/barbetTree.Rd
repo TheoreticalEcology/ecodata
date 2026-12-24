@@ -24,7 +24,7 @@ barbetTree
 Phylogenetic tree of Asian barbets (genera \emph{Calorhamphus}, \emph{Megalaima} and \emph{Psilopogon}), used in the phylogenetic comparative methods workshop at \url{http://www.phytools.org/Cordoba2017/}.
 }
 \details{
-This is a phylogenetic tree, resp. dendrogram belonging to the "barbetData" data set; see there for the probable original study.
+This is a phylogenetic tree, resp. dendrogram belonging to the "barbetData" data set; see there for the original study.
 Hint: There are some species in the tree for which we have no observations.
 }
 \examples{
