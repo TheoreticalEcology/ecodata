@@ -8,7 +8,7 @@
 A data frame with 100 observations of 11 variables:
 \describe{
 \item{species}{Species epithet, genus Anolis (ordered factor in alphabetical order; the order has no meaning).}
-\item{SVL}{Snout-vent length, i.e. body length without the tail (numeric, 3.46 to 5.11; apparently the natural logarithm of the length in mm).}
+\item{SVL}{Snout-vent length, i.e. body length without the tail (numeric, 3.46 to 5.11; natural logarithm of the length, presumably in mm).}
 \item{PCI_limbs}{Score on a first principal component, related to the limbs (numeric).}
 \item{PCII_head}{Score on a second principal component, related to the head (numeric).}
 \item{PCIII_padwidth_vs_tail}{Score on a third principal component, contrasting toe pad width and tail (numeric).}
@@ -25,7 +25,11 @@ anolisData
 Morphological data for 100 species of Anolis lizards from the Greater Antilles. The phylogeny of the species is in \code{\link{anolisTree}}.
 }
 \details{
-The source of the data is not documented. The variables awesomeness, hostility and attitude are not documented either; do not interpret them as measured traits. According to the help of the data set anolis in package treedata.table, which has variables with the same names, awesomeness and hostility are based on random numbers. The descriptions below are based on the column names and values.
+The same data are in the data set anolis of package treedata.table. They appear to go back to Mahler et al. (2010): SVL and ecomorph agree with the data of this study in package phytools for all 82 species contained there. The number and the description of the principal components also agree with the paper, but the scores could not be compared.
+
+Do not interpret awesomeness, hostility and attitude as measured traits. According to the help of treedata.table, traits such as awesomeness and hostility are based on random numbers.
+
+For garmani and grahami, island is Puerto Rico, although both species are native to Jamaica.
 
 The rows are not in the same order as the tips of the tree, so match them by name, e.g. \code{anolisData[match(anolisTree$tip.label, anolisData$species), ]}.
 }
@@ -46,6 +50,9 @@ library(nlme)
 fit2 <- gls(SVL ~ ecomorph, data = data,
             correlation = corBrownian(phy = anolisTree, form = ~ species))
 anova(fit2)
+}
+\references{
+Mahler, D. L., Revell, L. J., Glor, R. E. and Losos, J. B. (2010) Ecological opportunity and the rate of morphological evolution in the diversification of Greater Antillean anoles. Evolution 64(9), 2731-2745. \doi{10.1111/j.1558-5646.2010.01026.x}
 }
 \author{
 Florian Hartig

@@ -7,9 +7,9 @@
 \format{
 A data frame with 3848 observations of 6 variables:
 \describe{
-\item{dist_roads}{Distance of the observation to the next road in m (numeric).}
+\item{dist_roads}{Distance of the observation to the next road in m (numeric). The values are distances on a 30 m grid; 0 presumably means that the location is in a cell with a road.}
 \item{NDVI}{Normalised Difference Vegetation Index = greenness of the vegetation, proxy for vegetation health and productivity (integer). The values from 3700 to 8633 are not on the usual scale from -1 to 1, probably they are multiplied by 10000.}
-\item{ruggedness}{Unevenness of the terrain (numeric; the unit is not documented).}
+\item{ruggedness}{Unevenness of the terrain (numeric). The definition is not documented. The values are square roots of integers, which fits a terrain ruggedness index calculated as the square root of the summed squared differences in elevation to the neighbouring cells, presumably in m.}
 \item{dem}{Digital elevation model = elevation (integer), presumably in m.}
 \item{presence}{0 = absence / 1 = presence of elks at the location (numeric).}
 \item{habitat}{Factor with two levels: "forest","open".}
@@ -27,7 +27,7 @@ Data of elk presence in Canada
 \details{
 The dataset contains presence / absence data of elks in Canada. The original source of the data is not documented, nor is the way in which the absences were selected. There are as many absences as presences (1924 each), so predicted probabilities depend on this ratio and are not probabilities of occurrence.
 
-533 of the rows are repeats of other rows with identical values in all variables.
+533 of the rows are repeats of other rows with identical values in all variables, 508 of them presences.
 
 An interesting goal for an analysis is to examine the effect of roads on elk presence, where one can find effect sizes switching (Simpson's paradox) depending on what covariates are adjusted for.
 }

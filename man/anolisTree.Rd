@@ -14,7 +14,7 @@ anolisTree
 Phylogenetic tree of the 100 species of Anolis lizards in \code{\link{anolisData}}.
 }
 \details{
-The source of the tree is not documented. The tree is fully resolved and ultrametric. Its branch lengths are scaled so that the distance from the root to each tip is 1.
+The tree is fully resolved and ultrametric. Its branch lengths are scaled so that the distance from the root to each tip is 1. It appears to be the tree of Mahler et al. (2010): for the 82 species in the tree of this study in package phytools, topology and relative branch lengths are the same.
 }
 \examples{
 library(ape)
@@ -33,6 +33,9 @@ library(nlme)
 fit2 <- gls(SVL ~ ecomorph, data = data,
             correlation = corBrownian(phy = anolisTree, form = ~ species))
 anova(fit2)
+}
+\references{
+Mahler, D. L., Revell, L. J., Glor, R. E. and Losos, J. B. (2010) Ecological opportunity and the rate of morphological evolution in the diversification of Greater Antillean anoles. Evolution 64(9), 2731-2745. \doi{10.1111/j.1558-5646.2010.01026.x}
 }
 \author{
 Florian Hartig

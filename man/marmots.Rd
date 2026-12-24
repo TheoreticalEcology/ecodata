@@ -10,7 +10,7 @@ A data frame with 896 observations of 55 variables:
 \item{ANIMAL}{ID of the animal (integer).}
 \item{YEAR}{Year, 1963 to 2004 (integer).}
 \item{AGE}{Age of the animal, 1 to 14 (integer), presumably in years; 8 NAs.}
-\item{REPLAST}{Not documented (integer, 0 or 1; 290 NAs).}
+\item{REPLAST}{Presumably whether the animal reproduced in the previous year (integer, 0 or 1; 290 NAs), see details.}
 \item{YOUNG}{Number of young, 0 to 7 (integer).}
 \item{MYEARL, FYEARL}{Not documented; the names suggest the number of male and female yearlings (integer).}
 \item{MATRILINE}{Not documented (integer, 0 to 7; 21 NAs).}
@@ -25,9 +25,11 @@ A data frame with 896 observations of 55 variables:
 \item{COLONY}{ID of the colony (integer).}
 \item{ELEV}{Elevation of the colony, 2867 to 3047 (integer), presumably in m.}
 \item{RESIDENT}{Not documented (integer, 0 or 1).}
-\item{FSNOWF, LSNOWF, FSNOWC, LSNOWC}{Not documented; names and values suggest the day of the year of the first and last snowfall and snow cover (integer).}
-\item{LWINT1, LWINT2}{Not documented; names and values suggest the length of the winter in days, in two definitions (integer).}
-\item{GROWSEAS1, GROWSEAS2}{Not documented; names and values suggest the length of the growing season in days, in two definitions (integer).}
+\item{FSNOWF, FSNOWC}{Day of the year of the first snowfall and the first permanent snow cover in the calendar year before YEAR (integer), see details.}
+\item{LSNOWF, LSNOWC}{Day of the year of the last snowfall and the last permanent snow cover in YEAR (integer), see details.}
+\item{LWINT1, LWINT2}{Length of the winter before the summer of YEAR in days, from first to last snowfall (LWINT1) and from first to last snow cover (LWINT2) (integer). LWINT1 of 1979 and both values of 1986 do not fit to the snow dates.}
+\item{GROWSEAS1}{Presumably the length of the growing season in the calendar year before YEAR in days, from the last to the first snow cover (integer). This does not fit in 9 of the 41 years that can be checked, mainly after 1996. In Schwartz and Armitage (2005), this is growing season II.}
+\item{GROWSEAS2}{Not documented; the name suggests a second definition of the length of the growing season (integer).}
 \item{SEPMAYPRECIP, JUNEPRECIP, JULYPRECIP, AUGPRECIP, JUNJULPRECIP, JULAUGPRECIP, JUNAUGPRECIP}{Precipitation in the months in the name in inches (numeric), see details for the years.}
 \item{TEMPSEPTNOV, TEMPJUNAUG}{Temperature from September to November and June to August in degrees Fahrenheit (numeric), see details for the years.}
 \item{MATDOM, ADFEMDOM}{Not documented (integer; NA in most rows).}
@@ -40,11 +42,15 @@ marmots
 Life history of 291 marmots in 9 colonies between 1963 and 2004, with climate data. One row per animal and year.
 }
 \details{
-The source of the data and the meaning of most variables are not documented. The descriptions below only state what follows from the column names and values, except for precipitation and temperature (see below).
+The source of the data file and the meaning of many variables are not documented. The data probably come from the long-term study of yellow-bellied marmots (Marmota flaviventris) near the Rocky Mountain Biological Laboratory in Colorado: the elevations of three colonies and the definition of the winter length agree with publications of this study (Oli and Armitage 2004, Schwartz and Armitage 2005). The descriptions below state what follows from these publications, from weather records and from the column names and values.
+
+For animals with data in consecutive years, REPLAST is 1 in all 263 cases with young in the previous year, and 0 in 307 of the 335 cases without young.
 
 The climate variables have one value per year, and ELEV has one value per colony. JUNJULPRECIP, JULAUGPRECIP and JUNAUGPRECIP are the sums of the monthly values. In the raw data, JUNAUGPRECIP of 1981 repeated the value of 1980 (4.61). It was replaced by the sum of the three months (2.08).
 
 \strong{Precipitation and temperature:} A comparison with the records of the NOAA weather station Crested Butte, Colorado (USC00051959) shows that precipitation is in inches and temperature in degrees Fahrenheit. The values for June to August and for September to November are from the calendar year before YEAR, e.g. JUNEPRECIP in the rows of 1981 is the precipitation of June 1980. SEPMAYPRECIP is the precipitation from September of the previous year to May of YEAR. A few values differ from the station records, e.g. AUGPRECIP in 1965 (2.01, station 2.81) and SEPMAYPRECIP in 1963 (16.0, station 13.0).
+
+\strong{Snow:} Schwartz and Armitage (2005) define snow cover as a permanent cover of at least 2.54 cm. A comparison with the same weather station suggests that FSNOWC and LSNOWC follow this definition only until 1997. From 1998 on, they are the first and the last day with any such cover. FSNOWF agrees with the station within one day in 36 of the 42 years. In 16 years between 1964 and 1995, the station has snowfalls more than one day after LSNOWF. Trends in the snow dates, the winter length and GROWSEAS1 over the whole period should therefore not be interpreted.
 }
 \examples{
 str(marmots)
@@ -57,6 +63,11 @@ library(glmmTMB)
 fit <- glmmTMB(YOUNG ~ AGE + (1 | ANIMAL) + (1 | YEAR) + (1 | COLONY),
                ziformula = ~ 1, family = poisson, data = marmots)
 summary(fit)
+}
+\references{
+Oli, M. K. and Armitage, K. B. (2004) Yellow-bellied marmot population dynamics: demographic mechanisms of growth and decline. Ecology 85(9), 2446-2455. \doi{10.1890/03-0513}
+
+Schwartz, O. A. and Armitage, K. B. (2005) Weather influences on demography of the yellow-bellied marmot (Marmota flaviventris). Journal of Zoology 265(1), 73-79. \doi{10.1017/S0952836904006089}
 }
 \author{
 Florian Hartig

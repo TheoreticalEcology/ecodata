@@ -8,19 +8,21 @@
 A data frame with 52 observations of 4 variables:
 \describe{
 \item{Island}{Island name (character).}
-\item{Species}{Species richness of the island (integer).}
-\item{Area}{Island area, 0.0027 to 3317 (numeric; the unit is not documented). Strongly skewed, consider a log transformation.}
-\item{Distance}{Measure of the isolation of the island, 0 to 384 (numeric; unit and definition are not documented).}
+\item{Species}{Number of resident land and fresh-water bird species that normally occur near sea level. Species confined to mountains are not included (integer).}
+\item{Area}{Island area in square miles, 0.0027 to 3317 (numeric). Strongly skewed, consider a log transformation.}
+\item{Distance}{Distance in miles to the nearest island with more than 50 species, 0 to 384 (numeric). 0 is a code for islands that are not isolated, see details.}
 }
 }
 \usage{
 solomonislands
 }
 \description{
-A classical data set of island biogeography: number of species on 52 islands, mostly of the Solomon Islands, as a function of the area and isolation of the island.
+A classical data set of island biogeography: number of bird species on 52 islands, 50 of the Solomon Archipelago plus Ndeni and Espiritu Santo, as a function of the area and isolation of the island.
 }
 \details{
-The source of the data is not documented, nor are the units and the definition of Distance. Distance is 0 for 37 of the 52 islands, among them the largest ones, so it is not simply the distance to the mainland. A classical study of this system is Diamond and Mayr (1976).
+The data combine Table 1 of Diamond and Mayr (1976) with Table 1 of Diamond, Gilpin and Mayr (1976). Distance is 0 for 37 islands for which the papers give no distance, because they have more than 50 species themselves or are within 6 miles of such an island. Malaita and San Cristobal also have more than 50 species, but have the distance of 30 miles from the second paper. As this coding depends on the number of species, be careful when interpreting an effect of Distance.
+
+Some island names are spelled differently in the papers: Bougainville (here Bougainsville), Buka (Bukka) and Banika (Baniko).
 }
 \examples{
 head(solomonislands)
@@ -29,6 +31,7 @@ head(solomonislands)
 plot(Species ~ log10(Area), data = solomonislands)
 plot(Species ~ Distance, data = solomonislands)
 
+# Distance = 0 is a code for islands that are not isolated (see details), so interpret its effect with care
 fit <- MASS::glm.nb(Species ~ log10(Area) + Distance, data = solomonislands)
 summary(fit)
 
@@ -38,6 +41,8 @@ plot(res)
 }
 \references{
 Diamond, J. M. and Mayr, E. (1976) Species-area relation for birds of the Solomon Archipelago. Proceedings of the National Academy of Sciences 73(1), 262-266. \doi{10.1073/pnas.73.1.262}
+
+Diamond, J. M., Gilpin, M. E. and Mayr, E. (1976) Species-distance relation for birds of the Solomon Archipelago, and the paradox of the great speciators. Proceedings of the National Academy of Sciences 73(6), 2160-2164. \doi{10.1073/pnas.73.6.2160}
 }
 \author{
 Florian Hartig

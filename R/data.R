@@ -4,14 +4,18 @@
 #'
 #' Morphological data for 100 species of Anolis lizards from the Greater Antilles. The phylogeny of the species is in \code{\link{anolisTree}}.
 #'
-#' @details The source of the data is not documented. The variables awesomeness, hostility and attitude are not documented either; do not interpret them as measured traits. According to the help of the data set anolis in package treedata.table, which has variables with the same names, awesomeness and hostility are based on random numbers. The descriptions below are based on the column names and values.
+#' @details The same data are in the data set anolis of package treedata.table. They appear to go back to Mahler et al. (2010): SVL and ecomorph agree with the data of this study in package phytools for all 82 species contained there. The number and the description of the principal components also agree with the paper, but the scores could not be compared.
+#'
+#' Do not interpret awesomeness, hostility and attitude as measured traits. According to the help of treedata.table, traits such as awesomeness and hostility are based on random numbers.
+#'
+#' For garmani and grahami, island is Puerto Rico, although both species are native to Jamaica.
 #'
 #' The rows are not in the same order as the tips of the tree, so match them by name, e.g. \code{anolisData[match(anolisTree$tip.label, anolisData$species), ]}.
 #'
 #' @format A data frame with 100 observations of 11 variables:
 #' \describe{
 #'  \item{species}{Species epithet, genus Anolis (ordered factor in alphabetical order; the order has no meaning).}
-#'  \item{SVL}{Snout-vent length, i.e. body length without the tail (numeric, 3.46 to 5.11; apparently the natural logarithm of the length in mm).}
+#'  \item{SVL}{Snout-vent length, i.e. body length without the tail (numeric, 3.46 to 5.11; natural logarithm of the length, presumably in mm).}
 #'  \item{PCI_limbs}{Score on a first principal component, related to the limbs (numeric).}
 #'  \item{PCII_head}{Score on a second principal component, related to the head (numeric).}
 #'  \item{PCIII_padwidth_vs_tail}{Score on a third principal component, contrasting toe pad width and tail (numeric).}
@@ -20,6 +24,7 @@
 #'  \item{ecomorph}{Code of the ecomorph, i.e. the habitat specialist type of the species: CG, GB, T, TC, TG, TW or U (character). The codes are not documented; they fit the common abbreviations for crown-giant, grass-bush, trunk, trunk-crown, trunk-ground, twig and unique.}
 #'  \item{island}{Island on which the species occurs: Cuba, Hispaniola, Jamaica or Puerto Rico (character).}
 #' }
+#' @references Mahler, D. L., Revell, L. J., Glor, R. E. and Losos, J. B. (2010) Ecological opportunity and the rate of morphological evolution in the diversification of Greater Antillean anoles. Evolution 64(9), 2731-2745. \doi{10.1111/j.1558-5646.2010.01026.x}
 #' @author Florian Hartig
 #' @example inst/examples/anolis.R
 "anolisData"
@@ -31,9 +36,10 @@
 #'
 #' Phylogenetic tree of the 100 species of Anolis lizards in \code{\link{anolisData}}.
 #'
-#' @details The source of the tree is not documented. The tree is fully resolved and ultrametric. Its branch lengths are scaled so that the distance from the root to each tip is 1.
+#' @details The tree is fully resolved and ultrametric. Its branch lengths are scaled so that the distance from the root to each tip is 1. It appears to be the tree of Mahler et al. (2010): for the 82 species in the tree of this study in package phytools, topology and relative branch lengths are the same.
 #'
 #' @format An object of class "phylo" (see package ape) with 100 tips and 99 internal nodes. The tip labels are the species epithets in \code{anolisData$species}, in a different order.
+#' @references Mahler, D. L., Revell, L. J., Glor, R. E. and Losos, J. B. (2010) Ecological opportunity and the rate of morphological evolution in the diversification of Greater Antillean anoles. Evolution 64(9), 2731-2745. \doi{10.1111/j.1558-5646.2010.01026.x}
 #' @author Florian Hartig
 #' @example inst/examples/anolis.R
 "anolisTree"
@@ -228,18 +234,22 @@ dataset_flower = function() {
 #'
 #' Life history of 291 marmots in 9 colonies between 1963 and 2004, with climate data. One row per animal and year.
 #'
-#' @details The source of the data and the meaning of most variables are not documented. The descriptions below only state what follows from the column names and values, except for precipitation and temperature (see below).
+#' @details The source of the data file and the meaning of many variables are not documented. The data probably come from the long-term study of yellow-bellied marmots (Marmota flaviventris) near the Rocky Mountain Biological Laboratory in Colorado: the elevations of three colonies and the definition of the winter length agree with publications of this study (Oli and Armitage 2004, Schwartz and Armitage 2005). The descriptions below state what follows from these publications, from weather records and from the column names and values.
+#'
+#' For animals with data in consecutive years, REPLAST is 1 in all 263 cases with young in the previous year, and 0 in 307 of the 335 cases without young.
 #'
 #' The climate variables have one value per year, and ELEV has one value per colony. JUNJULPRECIP, JULAUGPRECIP and JUNAUGPRECIP are the sums of the monthly values. In the raw data, JUNAUGPRECIP of 1981 repeated the value of 1980 (4.61). It was replaced by the sum of the three months (2.08).
 #'
 #' **Precipitation and temperature:** A comparison with the records of the NOAA weather station Crested Butte, Colorado (USC00051959) shows that precipitation is in inches and temperature in degrees Fahrenheit. The values for June to August and for September to November are from the calendar year before YEAR, e.g. JUNEPRECIP in the rows of 1981 is the precipitation of June 1980. SEPMAYPRECIP is the precipitation from September of the previous year to May of YEAR. A few values differ from the station records, e.g. AUGPRECIP in 1965 (2.01, station 2.81) and SEPMAYPRECIP in 1963 (16.0, station 13.0).
+#'
+#' **Snow:** Schwartz and Armitage (2005) define snow cover as a permanent cover of at least 2.54 cm. A comparison with the same weather station suggests that FSNOWC and LSNOWC follow this definition only until 1997. From 1998 on, they are the first and the last day with any such cover. FSNOWF agrees with the station within one day in 36 of the 42 years. In 16 years between 1964 and 1995, the station has snowfalls more than one day after LSNOWF. Trends in the snow dates, the winter length and GROWSEAS1 over the whole period should therefore not be interpreted.
 #'
 #' @format A data frame with 896 observations of 55 variables:
 #' \describe{
 #'  \item{ANIMAL}{ID of the animal (integer).}
 #'  \item{YEAR}{Year, 1963 to 2004 (integer).}
 #'  \item{AGE}{Age of the animal, 1 to 14 (integer), presumably in years; 8 NAs.}
-#'  \item{REPLAST}{Not documented (integer, 0 or 1; 290 NAs).}
+#'  \item{REPLAST}{Presumably whether the animal reproduced in the previous year (integer, 0 or 1; 290 NAs), see details.}
 #'  \item{YOUNG}{Number of young, 0 to 7 (integer).}
 #'  \item{MYEARL, FYEARL}{Not documented; the names suggest the number of male and female yearlings (integer).}
 #'  \item{MATRILINE}{Not documented (integer, 0 to 7; 21 NAs).}
@@ -254,14 +264,19 @@ dataset_flower = function() {
 #'  \item{COLONY}{ID of the colony (integer).}
 #'  \item{ELEV}{Elevation of the colony, 2867 to 3047 (integer), presumably in m.}
 #'  \item{RESIDENT}{Not documented (integer, 0 or 1).}
-#'  \item{FSNOWF, LSNOWF, FSNOWC, LSNOWC}{Not documented; names and values suggest the day of the year of the first and last snowfall and snow cover (integer).}
-#'  \item{LWINT1, LWINT2}{Not documented; names and values suggest the length of the winter in days, in two definitions (integer).}
-#'  \item{GROWSEAS1, GROWSEAS2}{Not documented; names and values suggest the length of the growing season in days, in two definitions (integer).}
+#'  \item{FSNOWF, FSNOWC}{Day of the year of the first snowfall and the first permanent snow cover in the calendar year before YEAR (integer), see details.}
+#'  \item{LSNOWF, LSNOWC}{Day of the year of the last snowfall and the last permanent snow cover in YEAR (integer), see details.}
+#'  \item{LWINT1, LWINT2}{Length of the winter before the summer of YEAR in days, from first to last snowfall (LWINT1) and from first to last snow cover (LWINT2) (integer). LWINT1 of 1979 and both values of 1986 do not fit to the snow dates.}
+#'  \item{GROWSEAS1}{Presumably the length of the growing season in the calendar year before YEAR in days, from the last to the first snow cover (integer). This does not fit in 9 of the 41 years that can be checked, mainly after 1996. In Schwartz and Armitage (2005), this is growing season II.}
+#'  \item{GROWSEAS2}{Not documented; the name suggests a second definition of the length of the growing season (integer).}
 #'  \item{SEPMAYPRECIP, JUNEPRECIP, JULYPRECIP, AUGPRECIP, JUNJULPRECIP, JULAUGPRECIP, JUNAUGPRECIP}{Precipitation in the months in the name in inches (numeric), see details for the years.}
 #'  \item{TEMPSEPTNOV, TEMPJUNAUG}{Temperature from September to November and June to August in degrees Fahrenheit (numeric), see details for the years.}
 #'  \item{MATDOM, ADFEMDOM}{Not documented (integer; NA in most rows).}
 #' }
 #'
+#' @references Oli, M. K. and Armitage, K. B. (2004) Yellow-bellied marmot population dynamics: demographic mechanisms of growth and decline. Ecology 85(9), 2446-2455. \doi{10.1890/03-0513}
+#'
+#' Schwartz, O. A. and Armitage, K. B. (2005) Weather influences on demography of the yellow-bellied marmot (Marmota flaviventris). Journal of Zoology 265(1), 73-79. \doi{10.1017/S0952836904006089}
 #' @author Florian Hartig
 #' @example inst/examples/marmots.R
 "marmots"
@@ -611,19 +626,23 @@ dataset_flower = function() {
 
 #' Solomon Islands - Island Biogeography
 #'
-#' A classical data set of island biogeography: number of species on 52 islands, mostly of the Solomon Islands, as a function of the area and isolation of the island.
+#' A classical data set of island biogeography: number of bird species on 52 islands, 50 of the Solomon Archipelago plus Ndeni and Espiritu Santo, as a function of the area and isolation of the island.
 #'
-#' @details The source of the data is not documented, nor are the units and the definition of Distance. Distance is 0 for 37 of the 52 islands, among them the largest ones, so it is not simply the distance to the mainland. A classical study of this system is Diamond and Mayr (1976).
+#' @details The data combine Table 1 of Diamond and Mayr (1976) with Table 1 of Diamond, Gilpin and Mayr (1976). Distance is 0 for 37 islands for which the papers give no distance, because they have more than 50 species themselves or are within 6 miles of such an island. Malaita and San Cristobal also have more than 50 species, but have the distance of 30 miles from the second paper. As this coding depends on the number of species, be careful when interpreting an effect of Distance.
+#'
+#' Some island names are spelled differently in the papers: Bougainville (here Bougainsville), Buka (Bukka) and Banika (Baniko).
 #'
 #' @format A data frame with 52 observations of 4 variables:
 #' \describe{
 #'  \item{Island}{Island name (character).}
-#'  \item{Species}{Species richness of the island (integer).}
-#'  \item{Area}{Island area, 0.0027 to 3317 (numeric; the unit is not documented). Strongly skewed, consider a log transformation.}
-#'  \item{Distance}{Measure of the isolation of the island, 0 to 384 (numeric; unit and definition are not documented).}
+#'  \item{Species}{Number of resident land and fresh-water bird species that normally occur near sea level. Species confined to mountains are not included (integer).}
+#'  \item{Area}{Island area in square miles, 0.0027 to 3317 (numeric). Strongly skewed, consider a log transformation.}
+#'  \item{Distance}{Distance in miles to the nearest island with more than 50 species, 0 to 384 (numeric). 0 is a code for islands that are not isolated, see details.}
 #' }
 #' @author Florian Hartig
 #' @references Diamond, J. M. and Mayr, E. (1976) Species-area relation for birds of the Solomon Archipelago. Proceedings of the National Academy of Sciences 73(1), 262-266. \doi{10.1073/pnas.73.1.262}
+#'
+#' Diamond, J. M., Gilpin, M. E. and Mayr, E. (1976) Species-distance relation for birds of the Solomon Archipelago, and the paradox of the great speciators. Proceedings of the National Academy of Sciences 73(6), 2160-2164. \doi{10.1073/pnas.73.6.2160}
 #' @example inst/examples/solomonislands.R
 "solomonislands"
 
@@ -1005,10 +1024,11 @@ dataset_flower = function() {
 #'
 #' Can be used e.g. together with \code{\link{seedBank}}, whose species are all contained in the tree.
 #'
-#' The source of the file is not documented. Rosbakh, Pichler and Poschlod (2022), who analyzed the seed bank data, used the phylogeny of the European flora by Durka and Michalski (2012).
+#' This is the tree DaPhnE_01.tre of Durka and Michalski (2012). It covers the vascular plants of the British Isles, Germany, the Netherlands and Switzerland. The root and 1103 other internal nodes were dated from published studies, the other nodes were placed evenly between dated nodes. Rosbakh, Pichler and Poschlod (2022) used this phylogeny to analyze the seed bank data.
 #'
-#' @format An object of class "phylo" (see package ape) with 5122 tips and 3345 internal nodes. The tree contains polytomies. All tips have the same distance of 425.5 to the root, presumably in million years. 4696 tip labels are species names with underscores, some of them hybrids or aggregates; the other 426 are names of families or other higher taxa.
+#' @format An object of class "phylo" (see package ape) with 5122 tips and 3345 internal nodes. The tree contains polytomies. All tips have the same distance of 425.5 million years to the root. 4696 tip labels are species names with underscores, some of them hybrids or aggregates; the other 426 are names of families or other higher taxa.
 #'
+#' @source Ecological Archives E093-214, \url{https://esapubs.org/archive/ecol/E093/214/}
 #' @references Durka, W. and Michalski, S. G. (2012) Daphne: a dated phylogeny of a large European flora for phylogenetically informed ecological analyses. Ecology 93(10), 2297. \doi{10.1890/12-0743.1}
 #'
 #' Rosbakh, S., Pichler, M., & Poschlod, P. (2022). Machine-learning algorithms predict soil seed bank persistence from easily available traits. Applied Vegetation Science, 25(2), e12660. \doi{10.1111/avsc.12660}
@@ -1314,15 +1334,15 @@ dataset_flower = function() {
 #'
 #' @details The dataset contains presence / absence data of elks in Canada. The original source of the data is not documented, nor is the way in which the absences were selected. There are as many absences as presences (1924 each), so predicted probabilities depend on this ratio and are not probabilities of occurrence.
 #'
-#' 533 of the rows are repeats of other rows with identical values in all variables.
+#' 533 of the rows are repeats of other rows with identical values in all variables, 508 of them presences.
 #'
 #' An interesting goal for an analysis is to examine the effect of roads on elk presence, where one can find effect sizes switching (Simpson's paradox) depending on what covariates are adjusted for.
 #'
 #' @format A data frame with 3848 observations of 6 variables:
 #' \describe{
-#'   \item{dist_roads}{Distance of the observation to the next road in m (numeric).}
+#'   \item{dist_roads}{Distance of the observation to the next road in m (numeric). The values are distances on a 30 m grid; 0 presumably means that the location is in a cell with a road.}
 #'   \item{NDVI}{Normalised Difference Vegetation Index = greenness of the vegetation, proxy for vegetation health and productivity (integer). The values from 3700 to 8633 are not on the usual scale from -1 to 1, probably they are multiplied by 10000.}
-#'   \item{ruggedness}{Unevenness of the terrain (numeric; the unit is not documented).}
+#'   \item{ruggedness}{Unevenness of the terrain (numeric). The definition is not documented. The values are square roots of integers, which fits a terrain ruggedness index calculated as the square root of the summed squared differences in elevation to the neighbouring cells, presumably in m.}
 #'   \item{dem}{Digital elevation model = elevation (integer), presumably in m.}
 #'   \item{presence}{0 = absence / 1 = presence of elks at the location (numeric).}
 #'   \item{habitat}{Factor with two levels: "forest","open".}
