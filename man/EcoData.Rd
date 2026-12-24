@@ -17,7 +17,8 @@ vignette("EcoData", package="EcoData")
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://github.com/TheoreticalEcology/}
+  \item \url{https://theoreticalecology.github.io/ecodata/}
+  \item \url{https://github.com/TheoreticalEcology/ecodata}
   \item Report bugs at \url{https://github.com/TheoreticalEcology/ecodata/issues}
 }
 
