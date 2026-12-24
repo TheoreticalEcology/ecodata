@@ -183,18 +183,19 @@
 #'
 #' Images of 5 flower species for a classification task, downsampled to 80 x 80 pixels.
 #'
-#' The data are not part of the package. The first call downloads a file of about 277 MB and saves it in the folder .EcoData in the home directory; later calls use this file.
+#' The data are not part of the package. The first call downloads a file of about 277 MB and saves it as `file.path(path.expand("~"), ".EcoData", "flower.rda")`; later calls use this file. If it cannot be loaded, e.g. because it was downloaded on Windows with an older version of EcoData, delete it and call the function again.
 #'
 #' The labels of the test images are not included, because the test images are withheld on purpose as the test set of the prediction task.
 #'
 #' @return A list with three elements:
 #' \itemize{
-#'  \item train - Images for training
-#'  \item labels - Labels for train split, 0 - 4
-#'  \item test - Images for testing
+#'  \item train - Images for training, array of 3023 images x 80 x 80 pixels x 3 colours, values from 0 to 255
+#'  \item labels - Labels of the training images: 0 = daisy, 1 = dandelion, 2 = rose, 3 = sunflower, 4 = tulip
+#'  \item test - Images for testing, array of 1300 images in the same format
 #' }
 #' @source Kaggle dataset alxmamaev/flowers-recognition, \url{https://www.kaggle.com/datasets/alxmamaev/flowers-recognition}
 #' @author Maximilian Pichler
+#' @example inst/examples/flower.R
 #' @export
 
 dataset_flower = function() {
@@ -210,7 +211,8 @@ dataset_flower = function() {
   if(!file.exists(data_path)) {
     options(timeout = 1200)
     utils::download.file("https://www.dropbox.com/s/slgml71w22of4n4/flower.rda?raw=1",
-                         destfile = data_path)
+                         destfile = paste0(data_path, ".part"), mode = "wb") # text mode corrupts the file on Windows
+    file.rename(paste0(data_path, ".part"), data_path) # an interrupted download leaves no flower.rda
   }
   env = new.env()
   load(data_path, envir = env)

@@ -12,18 +12,30 @@ dataset_flower()
 \value{
 A list with three elements:
 \itemize{
-\item train - Images for training
-\item labels - Labels for train split, 0 - 4
-\item test - Images for testing
+\item train - Images for training, array of 3023 images x 80 x 80 pixels x 3 colours, values from 0 to 255
+\item labels - Labels of the training images: 0 = daisy, 1 = dandelion, 2 = rose, 3 = sunflower, 4 = tulip
+\item test - Images for testing, array of 1300 images in the same format
 }
 }
 \description{
 Images of 5 flower species for a classification task, downsampled to 80 x 80 pixels.
 }
 \details{
-The data are not part of the package. The first call downloads a file of about 277 MB and saves it in the folder .EcoData in the home directory; later calls use this file.
+The data are not part of the package. The first call downloads a file of about 277 MB and saves it as \code{file.path(path.expand("~"), ".EcoData", "flower.rda")}; later calls use this file. If it cannot be loaded, e.g. because it was downloaded on Windows with an older version of EcoData, delete it and call the function again.
 
 The labels of the test images are not included, because the test images are withheld on purpose as the test set of the prediction task.
+}
+\examples{
+\dontrun{
+flower <- dataset_flower() # the first call downloads about 277 MB
+str(flower)
+
+# number of training images per species
+table(flower$labels)
+
+# first training image; the colour values are between 0 and 255
+plot(as.raster(flower$train[1, , , ] / 255))
+}
 }
 \author{
 Maximilian Pichler

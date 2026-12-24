@@ -7,17 +7,10 @@
 
 *.png
 
-EcoData/vignettes/EcoData.md
-
-EcoData/vignettes/EcoData.R
-
-EcoData/vignettes/DatasetsAccordingToUse.md
-
-EcoData/vignettes/DatasetsAccordingToUse.R
+vignettes/EcoData.R
 
 *.gz
 *.pdf
-EcoData/.DS_Store
 */.DS_Store
 EcoData.Rcheck/
 .DS_Store
