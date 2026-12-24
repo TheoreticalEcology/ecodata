@@ -109,6 +109,12 @@ Released Under CC0: Public Domain License
 d1=read.csv("student-mat.csv",header=TRUE)
 d2=read.csv("student-por.csv",header=TRUE)
 students = merge(d1,d2,by=c("school","sex","age","address","famsize","Pstatus","Medu","Fedu","Mjob","Fjob","reason","nursery","internet"))
+# These 13 variables do not always identify a student. Rows with different answers
+# in the two courses combine two students and are removed (382 -> 370 rows).
+same = c("guardian", "traveltime", "studytime", "schoolsup", "famsup", "activities", "higher",
+         "romantic", "famrel", "freetime", "goout", "Dalc", "Walc", "health")
+students = students[rowSums(students[paste0(same, ".x")] != students[paste0(same, ".y")]) == 0, ]
+rownames(students) = NULL
 usethis::use_data(students, overwrite = T)
 ```
 
@@ -199,6 +205,9 @@ usethis::use_data(rats, overwrite = T)
 
 ```{r}
 marmots = read.delim("Marmots.txt")
+# The raw file repeats the JUNAUGPRECIP of 1980 (4.61) in 1981. The monthly values of 1981
+# (0, 1.09, 0.99) agree with the NOAA station Crested Butte (USC00051959), so the sum is replaced.
+marmots$JUNAUGPRECIP[marmots$YEAR == 1981] = 2.08
 usethis::use_data(marmots, overwrite = T)
 ```
 

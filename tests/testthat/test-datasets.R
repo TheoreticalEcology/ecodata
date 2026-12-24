@@ -28,3 +28,19 @@ test_that("the categorical variables of arthritis are factors", {
   expect_s3_class(arthritis$Improved, "ordered")
   expect_equal(levels(arthritis$Improved), c("None", "Some", "Marked"))
 })
+
+test_that("students has one row per student, with the same answers in both courses", {
+  same = c("guardian", "traveltime", "studytime", "schoolsup", "famsup", "activities", "higher",
+           "romantic", "famrel", "freetime", "goout", "Dalc", "Walc", "health")
+  expect_equal(nrow(students), 370)
+  expect_true(all(students[paste0(same, ".x")] == students[paste0(same, ".y")]))
+  expect_false(any(duplicated(students[, c(names(students)[1:13], paste0(same, ".x"))])))
+})
+
+test_that("the precipitation sums of marmots are consistent", {
+  with(marmots, {
+    expect_equal(JUNEPRECIP + JULYPRECIP, JUNJULPRECIP, tolerance = 1e-6)
+    expect_equal(JULYPRECIP + AUGPRECIP, JULAUGPRECIP, tolerance = 1e-6)
+    expect_equal(JUNEPRECIP + JULYPRECIP + AUGPRECIP, JUNAUGPRECIP, tolerance = 1e-6)
+  })
+})

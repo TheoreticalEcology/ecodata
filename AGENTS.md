@@ -26,7 +26,7 @@ Before you change or remove a dataset, check the current sources of the courses 
 
 | Repository | Datasets |
 |---|---|
-| [TheoreticalEcology/AdvancedRegressionModels](https://github.com/TheoreticalEcology/AdvancedRegressionModels) | anolisData, anolisTree, barbetData, barbetTree, bees, birdfeeding, elemental, elephant, elk, gpa, plantcounts, plantHeight, plantPhylo, redCards, scoutingAnts, seedBank, snails, snouter, soep, solomonislands, students, thickness, titanic, volcanoisland |
+| [TheoreticalEcology/AdvancedRegressionModels](https://github.com/TheoreticalEcology/AdvancedRegressionModels) | anolisData, anolisTree, barbetData, barbetTree, bees, birdfeeding, elemental, elephant, elk, gpa, plantcounts, plantHeight, plantPhylo, redCards, scoutingAnts, seedBank, snails, snouter, soep, solomonislands, thickness, titanic, volcanoisland |
 | [TheoreticalEcology/machinelearning](https://github.com/TheoreticalEcology/machinelearning) | dataset_flower(), nasa, plantPollinator_df, titanic_ml, wine |
 | [TheoreticalEcology/DataScienceInR](https://github.com/TheoreticalEcology/DataScienceInR) | arthritis, birdabundance, birdfeeding, elephant, plantHeight, regrowth, titanic |
 | [TheoreticalEcology/BScStatistikUndBioinformatik](https://github.com/TheoreticalEcology/BScStatistikUndBioinformatik) | birdfeeding, plantHeight, soep, titanic |

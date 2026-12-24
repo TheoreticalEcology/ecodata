@@ -2,7 +2,8 @@
 hist(snails$Bulinus_tot)
 
 # Infection rates:
-hist(snails$Bulinus_pos_tot / snails$Bulinus_tot)
+found = snails[snails$Bulinus_tot > 0, ]
+hist(found$Bulinus_pos_tot / found$Bulinus_tot)
 
 # Restore the original units of a scaled variable, here pH:
 pH = as.vector(snails$pH) * attr(snails$pH, "scaled:scale")

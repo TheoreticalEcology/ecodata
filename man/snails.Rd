@@ -58,6 +58,8 @@ The objective of Rabone et al., 2019 was to model the total abundance of the sna
 
 29 rows of visit 35 have the date 2016-01-29, whereas the other rows of this visit are from 28 October to 1 November 2014. This is probably an error in the original data, which also affects month, year and seas_wmo.
 
+In 4 rows, the number of infected B. truncatus is larger than 0 although the total number is 0. The same applies to Bulinus in 3 of these rows and to B. forskalii in 1. When you analyse the infection rate, use only rows with a total number larger than 0.
+
 \strong{Scaled variables:} Temp_Water, water_speed_ms, water_depth, pH, Cond, PPM and wmo_prec are not stored in their original units. They were divided by a constant (their root mean square) with \code{scale(x, center = FALSE)} and are matrices with one column. The original values can be restored with the constant, which is stored as an attribute, e.g. \code{as.vector(snails$pH) * attr(snails$pH, "scaled:scale")}. The units below refer to the restored values. All other variables are not scaled.
 
 \strong{Task:}
@@ -84,7 +86,8 @@ Rabone et al., 2019 found differences for the species. Start with one species (t
 hist(snails$Bulinus_tot)
 
 # Infection rates:
-hist(snails$Bulinus_pos_tot / snails$Bulinus_tot)
+found = snails[snails$Bulinus_tot > 0, ]
+hist(found$Bulinus_pos_tot / found$Bulinus_tot)
 
 # Restore the original units of a scaled variable, here pH:
 pH = as.vector(snails$pH) * attr(snails$pH, "scaled:scale")

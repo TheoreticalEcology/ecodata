@@ -226,9 +226,11 @@ dataset_flower = function() {
 #'
 #' Life history of 291 marmots in 9 colonies between 1963 and 2004, with climate data. One row per animal and year.
 #'
-#' @details The source of the data and the meaning of most variables are not documented. The descriptions below only state what follows from the column names and values.
+#' @details The source of the data and the meaning of most variables are not documented. The descriptions below only state what follows from the column names and values, except for precipitation and temperature (see below).
 #'
-#' The climate variables have one value per year, and ELEV has one value per colony. The precipitation columns with two or three months in their name are the sums of the monthly values, except in 1981, where JUNEPRECIP is 0 but the sum for June to August (JUNAUGPRECIP) is larger than the sum of the three months. The value 0 for June 1981 is thus probably a missing value, and JUNJULPRECIP is too small in this year.
+#' The climate variables have one value per year, and ELEV has one value per colony. JUNJULPRECIP, JULAUGPRECIP and JUNAUGPRECIP are the sums of the monthly values. In the raw data, JUNAUGPRECIP of 1981 repeated the value of 1980 (4.61). It was replaced by the sum of the three months (2.08).
+#'
+#' **Precipitation and temperature:** A comparison with the records of the NOAA weather station Crested Butte, Colorado (USC00051959) shows that precipitation is in inches and temperature in degrees Fahrenheit. The values for June to August and for September to November are from the calendar year before YEAR, e.g. JUNEPRECIP in the rows of 1981 is the precipitation of June 1980. SEPMAYPRECIP is the precipitation from September of the previous year to May of YEAR. A few values differ from the station records, e.g. AUGPRECIP in 1965 (2.01, station 2.81) and SEPMAYPRECIP in 1963 (16.0, station 13.0).
 #'
 #' @format A data frame with 896 observations of 55 variables:
 #' \describe{
@@ -253,8 +255,8 @@ dataset_flower = function() {
 #'  \item{FSNOWF, LSNOWF, FSNOWC, LSNOWC}{Not documented; names and values suggest the day of the year of the first and last snowfall and snow cover (integer).}
 #'  \item{LWINT1, LWINT2}{Not documented; names and values suggest the length of the winter in days, in two definitions (integer).}
 #'  \item{GROWSEAS1, GROWSEAS2}{Not documented; names and values suggest the length of the growing season in days, in two definitions (integer).}
-#'  \item{SEPMAYPRECIP, JUNEPRECIP, JULYPRECIP, AUGPRECIP, JUNJULPRECIP, JULAUGPRECIP, JUNAUGPRECIP}{Precipitation in the months in the name (numeric; the unit is not documented).}
-#'  \item{TEMPSEPTNOV, TEMPJUNAUG}{Temperature from September to November and June to August (numeric); the values suggest degrees Fahrenheit.}
+#'  \item{SEPMAYPRECIP, JUNEPRECIP, JULYPRECIP, AUGPRECIP, JUNJULPRECIP, JULAUGPRECIP, JUNAUGPRECIP}{Precipitation in the months in the name in inches (numeric), see details for the years.}
+#'  \item{TEMPSEPTNOV, TEMPJUNAUG}{Temperature from September to November and June to August in degrees Fahrenheit (numeric), see details for the years.}
 #'  \item{MATDOM, ADFEMDOM}{Not documented (integer; NA in most rows).}
 #' }
 #'
@@ -649,13 +651,13 @@ dataset_flower = function() {
 #'
 #' Grades of students of two secondary schools in Portugal in the courses Math and Portuguese language, with social, family and study information from school reports and questionnaires. You can use it for some EDA or try to predict the final grade of the students.
 #'
-#' @details The original data consist of one table per course. This data set contains the students that occur in both tables. As the tables have no student ID, students were matched by the 13 variables school to internet below. This is not always unique, so that a few of the 382 rows may combine the records of different students with identical values.
+#' @details The original data consist of one table per course. This data set contains the students that could be matched in both tables. As the tables have no student ID, students were matched by the 13 variables school to internet below. This is not always unique. Therefore, 12 rows were removed in which the answers to the other questions (guardian to health) differ between the courses, because these rows combine two different students. The variables failures and paid were not compared, because they can differ between the courses.
 #'
 #' The remaining 20 variables were recorded in both courses and occur twice, with the suffix .x for Math and .y for Portuguese, e.g. G3.x and G3.y.
 #'
 #' G3 is strongly correlated with G1 and G2, because it is the final grade of the year.
 #'
-#' @format A data frame with 382 observations of 53 variables:
+#' @format A data frame with 370 observations of 53 variables:
 #' \describe{
 #'  \item{school}{Student's school (binary: 'GP' - Gabriel Pereira or 'MS' - Mousinho da Silveira).}
 #'  \item{sex}{Student's sex (binary: 'F' - female or 'M' - male).}
@@ -1109,6 +1111,8 @@ dataset_flower = function() {
 #' The objective of Rabone et al., 2019 was to model the total abundance of the snail species as well as the proportion of the infected individuals. The hypothesis is that the total abundance and the infection depends on environmental and on seasonal factors. The data set contains 2928 of the 3931 records of the original data.
 #'
 #' 29 rows of visit 35 have the date 2016-01-29, whereas the other rows of this visit are from 28 October to 1 November 2014. This is probably an error in the original data, which also affects month, year and seas_wmo.
+#'
+#' In 4 rows, the number of infected B. truncatus is larger than 0 although the total number is 0. The same applies to Bulinus in 3 of these rows and to B. forskalii in 1. When you analyse the infection rate, use only rows with a total number larger than 0.
 #'
 #' **Scaled variables:** Temp_Water, water_speed_ms, water_depth, pH, Cond, PPM and wmo_prec are not stored in their original units. They were divided by a constant (their root mean square) with \code{scale(x, center = FALSE)} and are matrices with one column. The original values can be restored with the constant, which is stored as an attribute, e.g. \code{as.vector(snails$pH) * attr(snails$pH, "scaled:scale")}. The units below refer to the restored values. All other variables are not scaled.
 #'

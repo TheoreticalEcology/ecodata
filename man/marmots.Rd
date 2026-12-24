@@ -28,8 +28,8 @@ A data frame with 896 observations of 55 variables:
 \item{FSNOWF, LSNOWF, FSNOWC, LSNOWC}{Not documented; names and values suggest the day of the year of the first and last snowfall and snow cover (integer).}
 \item{LWINT1, LWINT2}{Not documented; names and values suggest the length of the winter in days, in two definitions (integer).}
 \item{GROWSEAS1, GROWSEAS2}{Not documented; names and values suggest the length of the growing season in days, in two definitions (integer).}
-\item{SEPMAYPRECIP, JUNEPRECIP, JULYPRECIP, AUGPRECIP, JUNJULPRECIP, JULAUGPRECIP, JUNAUGPRECIP}{Precipitation in the months in the name (numeric; the unit is not documented).}
-\item{TEMPSEPTNOV, TEMPJUNAUG}{Temperature from September to November and June to August (numeric); the values suggest degrees Fahrenheit.}
+\item{SEPMAYPRECIP, JUNEPRECIP, JULYPRECIP, AUGPRECIP, JUNJULPRECIP, JULAUGPRECIP, JUNAUGPRECIP}{Precipitation in the months in the name in inches (numeric), see details for the years.}
+\item{TEMPSEPTNOV, TEMPJUNAUG}{Temperature from September to November and June to August in degrees Fahrenheit (numeric), see details for the years.}
 \item{MATDOM, ADFEMDOM}{Not documented (integer; NA in most rows).}
 }
 }
@@ -40,9 +40,11 @@ marmots
 Life history of 291 marmots in 9 colonies between 1963 and 2004, with climate data. One row per animal and year.
 }
 \details{
-The source of the data and the meaning of most variables are not documented. The descriptions below only state what follows from the column names and values.
+The source of the data and the meaning of most variables are not documented. The descriptions below only state what follows from the column names and values, except for precipitation and temperature (see below).
 
-The climate variables have one value per year, and ELEV has one value per colony. The precipitation columns with two or three months in their name are the sums of the monthly values, except in 1981, where JUNEPRECIP is 0 but the sum for June to August (JUNAUGPRECIP) is larger than the sum of the three months. The value 0 for June 1981 is thus probably a missing value, and JUNJULPRECIP is too small in this year.
+The climate variables have one value per year, and ELEV has one value per colony. JUNJULPRECIP, JULAUGPRECIP and JUNAUGPRECIP are the sums of the monthly values. In the raw data, JUNAUGPRECIP of 1981 repeated the value of 1980 (4.61). It was replaced by the sum of the three months (2.08).
+
+\strong{Precipitation and temperature:} A comparison with the records of the NOAA weather station Crested Butte, Colorado (USC00051959) shows that precipitation is in inches and temperature in degrees Fahrenheit. The values for June to August and for September to November are from the calendar year before YEAR, e.g. JUNEPRECIP in the rows of 1981 is the precipitation of June 1980. SEPMAYPRECIP is the precipitation from September of the previous year to May of YEAR. A few values differ from the station records, e.g. AUGPRECIP in 1965 (2.01, station 2.81) and SEPMAYPRECIP in 1963 (16.0, station 13.0).
 }
 \examples{
 str(marmots)

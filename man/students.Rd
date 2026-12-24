@@ -5,7 +5,7 @@
 \alias{students}
 \title{Students}
 \format{
-A data frame with 382 observations of 53 variables:
+A data frame with 370 observations of 53 variables:
 \describe{
 \item{school}{Student's school (binary: 'GP' - Gabriel Pereira or 'MS' - Mousinho da Silveira).}
 \item{sex}{Student's sex (binary: 'F' - female or 'M' - male).}
@@ -50,7 +50,7 @@ students
 Grades of students of two secondary schools in Portugal in the courses Math and Portuguese language, with social, family and study information from school reports and questionnaires. You can use it for some EDA or try to predict the final grade of the students.
 }
 \details{
-The original data consist of one table per course. This data set contains the students that occur in both tables. As the tables have no student ID, students were matched by the 13 variables school to internet below. This is not always unique, so that a few of the 382 rows may combine the records of different students with identical values.
+The original data consist of one table per course. This data set contains the students that could be matched in both tables. As the tables have no student ID, students were matched by the 13 variables school to internet below. This is not always unique. Therefore, 12 rows were removed in which the answers to the other questions (guardian to health) differ between the courses, because these rows combine two different students. The variables failures and paid were not compared, because they can differ between the courses.
 
 The remaining 20 variables were recorded in both courses and occur twice, with the suffix .x for Math and .y for Portuguese, e.g. G3.x and G3.y.
 
