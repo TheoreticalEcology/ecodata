@@ -1,4 +1,4 @@
-# EcoData (development version)
+# EcoData 0.2.3.9000 (development version)
 
 This version corrects several datasets, so analyses with these datasets can give different results than before. The changes are relative to the GitHub release 0.2.2. `packageVersion("EcoData")` shows 0.2.3 for the GitHub release 0.2.2 and for several older development versions with different data, and 0.2.3.9000 or higher from this version on.
 
@@ -20,4 +20,5 @@ This version corrects several datasets, so analyses with these datasets can give
 
 - `dataset_flower()`: on Windows, the downloaded file could not be loaded. After an interrupted download, the incomplete file was used again. Both problems are fixed. If you still get an error, delete the old file as described in `?dataset_flower`.
 - The help pages of all datasets were revised and now describe all variables, or say what is not documented. Several sources were added, e.g. for `solomonislands` and `plantPhylo`.
+- The vignette now lists all datasets by topic and by statistical method.
 - New website with all help pages: <https://theoreticalecology.github.io/ecodata/>

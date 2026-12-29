@@ -1,6 +1,6 @@
 ---
 title: "EcoData - A collection of ecological datasets for teaching"
-author: "Florian Hartig, Theoretical Ecology, University of Regensburg [website](http://www.uni-regensburg.de/biologie-vorklinische-medizin/theoretische-oekologie/mitarbeiter/hartig/)"
+author: "Florian Hartig, Theoretical Ecology, University of Regensburg"
 date: "`r Sys.Date()`"
 output: 
   rmarkdown::html_vignette:
@@ -9,72 +9,163 @@ vignette: >
   %\VignetteIndexEntry{EcoData - A collection of ecological datasets for teaching}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
-abstract: "EcoData is a collection of ecological datasets for teaching"
+abstract: "EcoData is a collection of ecological datasets for teaching. This page lists all datasets by topic and by statistical method."
 ---
 
-```{r, echo = F}
+```{r, include = FALSE}
 library(EcoData)
+
+# link to the help page on the website
+ref = function(name, topic = name) {
+  paste0("[`", name, "`](https://theoreticalecology.github.io/ecodata/reference/", topic, ".html)")
+}
+
+listed = character() # datasets shown in the tables below
+
+# dataset = description; the size is taken from the data
+overview = function(...) {
+  content = c(...)
+  listed <<- c(listed, names(content))
+  size = sapply(names(content), function(name) {
+    x = get(name)
+    if(inherits(x, "phylo")) paste(length(x$tip.label), "tips")
+    else if(is.data.frame(x)) paste(nrow(x), "x", ncol(x))
+    else paste("list of", length(x))
+  })
+  size = gsub(" ", "&nbsp;", size) # no line break in the size
+  knitr::kable(data.frame(Dataset = ref(names(content)), Content = content, Size = size),
+               row.names = FALSE)
+}
 ```
 
+All datasets are available after `library(EcoData)`. Their help pages, e.g. `?titanic`, describe the variables and the source, and contain an example. The names below link to the same pages on the website. The size is given as rows x columns, for phylogenies as the number of tips.
 
-```{r global_options, include=FALSE}
-knitr::opts_chunk$set(fig.width=7, fig.height=4.5, fig.align='center', warning=FALSE, message=FALSE, cache = F)
+# Datasets by topic
+
+## Plants
+
+```{r, echo = FALSE}
+overview(
+  plantHeight = "Height of plants from sites around the world, with location and climate",
+  plantcounts = "Number of plant species in map quadrants around Regensburg, with agricultural area",
+  regrowth = "Fruit production of grazed and ungrazed plants, with root size",
+  elemental = "Nitrogen, phosphorus and carbon in the leaves of four boreal species",
+  nitrogenPlant = "Nitrogen and stable isotopes in herbarium specimens, 1807 to 2018",
+  seedBank = "Soil seed bank along an elevational gradient in the Bavarian Alps, with plant traits",
+  plantPhylo = "Dated phylogeny of plants, contains all species of seedBank"
+)
 ```
 
-# Datasets according to use
+## Animals
 
-## Tests
+```{r, echo = FALSE}
+overview(
+  birdfeeding = "Number of food items for bird nestlings, depending on their attractiveness",
+  birdabundance = "Density of birds in forest patches of different size, isolation and use",
+  barbetData = "Traits and song characteristics of Asian barbets",
+  barbetTree = "Phylogeny for barbetData",
+  anolisData = "Body size and shape of Anolis lizards",
+  anolisTree = "Phylogeny for anolisData",
+  bees = "Spore density of the American foulbrood bacterium in honeybee hives, three measurements per hive",
+  scoutingAnts = "Decisions of ants in a Y-maze with a pheromone trail",
+  plantPollinators = "Reported interactions between crop plants and pollinating insects, with traits",
+  snails = "Freshwater snails and their infection with schistosomes in Niger",
+  marmots = "Life history of marmots in 9 colonies, 1963 to 2004, with climate data",
+  elk = "Presence and absence of elk in Canada, with distance to roads",
+  elephant = "Presence of the African elephant, with climate data for model fitting and prediction",
+  rats = "Head size of rats with and without a testosterone inhibitor, up to 7 measurements per rat"
+)
+```
 
-### t-test
+## Islands, coasts and rivers
 
-* datasets::PlantGrowth -> discrete predictors (3 treatments)
-* EcoData::regrowth -> discrete predictors (2 treatments)
+```{r, echo = FALSE}
+overview(
+  solomonislands = "Number of bird species on islands, with area and isolation",
+  volcanoisland = "Simulated beetles, lizards and wind on a volcano, 100 plots in 10 years",
+  snouter = "Simulated distribution of a virtual species on a virtual island",
+  rikz = "Benthic fauna of nine Dutch beaches",
+  streams = "Water quality at 16 locations before and after a filter"
+)
+```
 
-### ANOVA
+## Medicine
 
-* datasets::PlantGrowth -> discrete predictors (1 predictor, 3 treatments)
+```{r, echo = FALSE}
+overview(
+  arthritis = "Clinical trial of a treatment for rheumatoid arthritis",
+  melanoma = "Survival of patients after an operation for malignant melanoma"
+)
+```
 
-## Regression
+## Society and other topics
 
-### Linear regression
+```{r, echo = FALSE}
+overview(
+  titanic = "Survival of the passengers of the Titanic",
+  redCards = "Red cards for soccer players, with their skin tone",
+  gpa = "Simulated grades of college students in 6 semesters",
+  students = "Grades of students in Portugal, with family and study information",
+  soep = "Income, health and life satisfaction in Germany, 2015 to 2019 (altered practice data)",
+  thickness = "Simulated thickness of coal seams at 75 locations"
+)
+```
 
-* EcoData::solomonislands -> continous predictors (count data, but can be used with linear regression)
-* datasets::airquality -> mostly continous predictors
-* datasets::PlantGrowth -> discrete predictors (3 treatments)
-* EcoData::wine -> continous predictors
-* EcoData::regrowth -> discrete predictors (2 treatments)
+## Prediction tasks for machine learning
 
-### GLM
+In these datasets, part of the response is missing (`NA`). These values are withheld on purpose as test data.
 
-#### Poisson
+```{r, echo = FALSE}
+overview(
+  titanic_ml = "Survival of the passengers of the Titanic",
+  plantPollinator_df = "Interactions between crop plants and pollinating insects",
+  nasa = "Asteroids close to the Earth, hazardous or not",
+  wine = "Quality ratings of Portuguese red wines"
+)
+```
 
-* EcoData::birdfeeding 
-* EcoData::solomonislands 
-* EcoData::volcanoisland 
+The function `r ref("dataset_flower()", "dataset_flower")` downloads images of 5 flower species (about 277 MB) for image recognition.
 
-#### Logistic regression
+```{r, include = FALSE}
+# every dataset of the package has to be listed once
+stopifnot(!anyDuplicated(listed))
+missing = setdiff(data(package = "EcoData")$results[, "Item"], listed)
+if(length(missing)) stop("Not listed in the vignette: ", toString(missing))
+```
 
-* EcoData::titanic 
-* EcoData::nasa 
-* EcoData::volcanoisland 
-* datasets::esoph 
-* boot::melanoma
+# Datasets by method
 
-### GLMM 
+The last column lists datasets of other packages.
 
-EcoData::volcanoisland -> Random Effects, zero-inflation, spatial effects
-glmmTMB::owls -> Random Effects, zero-inflation
-boot::nitrofen -> Poisson -> logistic with RE (1|individual)
-DHARMa::hurricanes -> Poisson / NB, model selection, ... 
+```{r, echo = FALSE}
+methods = list(
+  c("Two groups, t-test", "streams (paired), regrowth (confounded by root size)", ""),
+  c("Linear regression, ANOVA", "plantHeight, birdabundance, regrowth", "datasets::PlantGrowth, datasets::airquality"),
+  c("Count data (Poisson, negative binomial)", "birdfeeding, solomonislands, plantcounts, redCards, marmots, snails, rikz, snouter, volcanoisland", "DHARMa::hurricanes"),
+  c("Zero-inflation", "volcanoisland, marmots", "glmmTMB::Owls"),
+  c("Binary data (logistic regression)", "titanic, arthritis, scoutingAnts, seedBank, snails, plantPollinators, snouter, elk, volcanoisland", "datasets::esoph"),
+  c("Ordinal data", "arthritis", ""),
+  c("Proportions (beta regression)", "elemental", ""),
+  c("Survival analysis", "melanoma", "boot::melanoma (same patients)"),
+  c("Mixed models: repeated measurements", "gpa, rats, soep, marmots, volcanoisland", "boot::nitrofen"),
+  c("Mixed models: other groups", "bees, scoutingAnts, nitrogenPlant, seedBank, snails, plantPollinators, rikz, redCards", "glmmTMB::Owls"),
+  c("Spatial autocorrelation", "snouter, thickness, plantcounts, volcanoisland", ""),
+  c("Phylogenetic regression", "barbetData with barbetTree, anolisData with anolisTree, seedBank with plantPhylo", ""),
+  c("Confounders, choice of covariates", "regrowth, elk, redCards", ""),
+  c("Species distribution models", "elephant, elk, snouter", ""),
+  c("Machine learning: classification", "titanic_ml, nasa, plantPollinator_df, elephant, dataset_flower()", "datasets::iris"),
+  c("Machine learning: regression", "wine, students", "")
+)
+methods = as.data.frame(do.call(rbind, methods))
+names(methods) = c("Method", "EcoData", "Other packages")
+for(name in listed) methods$EcoData = gsub(paste0("\\b", name, "\\b"), ref(name), methods$EcoData)
+methods$EcoData = sub("dataset_flower()", ref("dataset_flower()", "dataset_flower"), methods$EcoData, fixed = TRUE)
+knitr::kable(methods)
+```
 
-## MachineLearning
+# Before you use a dataset
 
-* EcoData::dataset_flower() -> Image Recognition
-* EcoData::titanic_ml -> Classification 
-
-### Classification
-
-* datasets::iris
-
-
-
+* **Simulated or altered data:** volcanoisland, snouter, thickness and gpa are simulated, and soep was altered for teaching. Their results say nothing about the real world. In anolisData, the traits awesomeness, hostility and attitude have no biological meaning.
+* **Incomplete documentation:** for some datasets, e.g. marmots, elk, barbetData, streams and birdfeeding, the origin or the meaning of some variables is not known. The help pages say what is missing.
+* **Presence data:** in elephant, the absences are random background points, and elk has as many absences as presences. Predicted values are therefore not probabilities of occurrence.
+* **Missing values:** several datasets contain `NA`s. Some also use other codes: empty strings in titanic, titanic_ml and snails, and 0 for missing incomes in soep. The help pages describe them.

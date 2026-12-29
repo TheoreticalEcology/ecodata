@@ -24,12 +24,12 @@ A data frame with 350 observations of 12 variables (50 rats, 7 time points):
 rats
 }
 \description{
-Growth of 50 rats after treatment with a drug that inhibits testosterone production, with 7 measurements per rat.
+Growth of 50 rats after treatment with a drug that inhibits testosterone production, with up to 7 measurements per rat.
 }
 \details{
 This is data from a study on the effect of testosterone on rat growth. 50 rats (subject) were randomly assigned to either control, or low / high doses of Decapeptyl, which inhibits testosterone production. The assignment to groups is provided both as a single variable (group) and as dummy coding (control, low, high).
 
-The experiment started when rats were 45 days old, and size measurements of the head were taken with an x-ray at days 50 60 70 80 90 100 110, so that each rat was observed 7 times.
+The experiment started when rats were 45 days old, and size measurements of the head were taken with an x-ray at days 50 60 70 80 90 100 110, so that each rat was to be measured 7 times; only 22 rats have all 7 values.
 
 The dataset is originally from Molenberghs and Verbeke (2000), downloaded from Fahrmeir et al., 2013.
 }
