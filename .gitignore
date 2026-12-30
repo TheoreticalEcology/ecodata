@@ -6,6 +6,7 @@
 *.html
 
 *.png
+!pkgdown/favicon/*.png
 
 vignettes/EcoData.R
 

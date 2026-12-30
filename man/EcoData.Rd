@@ -4,9 +4,11 @@
 \name{EcoData}
 \alias{EcoData-package}
 \alias{EcoData}
-\title{EcoData - A collection of ecological data sets for teaching}
+\title{EcoData - A collection of ecological datasets for teaching}
 \description{
-A collection of ecological data sets for teaching
+\if{html}{\figure{logo.svg}{options: style='float: right' alt='logo' width='120'}}
+
+The EcoData package is a collection of ecological datasets for teaching.
 }
 \details{
 See index / vignette for details

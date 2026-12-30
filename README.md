@@ -1,4 +1,4 @@
-# EcoData - a collection of ecological datasets for teaching
+# EcoData - a collection of ecological datasets for teaching <img src="man/figures/logo.svg" align="right" height="139" alt="" />
 
 The EcoData package is a collection of ecological datasets for teaching. It also installs a number of R packages that we consider useful for teaching.
 

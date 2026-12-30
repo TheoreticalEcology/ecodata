@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-67 0 1000 1000">
+<clipPath id="hex"><path d="M433 1L865.1 250.5L865.1 749.5L433 999L0.9 749.5L0.9 250.5Z"/></clipPath>
+<g clip-path="url(#hex)">
+<path d="M433 0L866 250L866 750L433 1000L-0 750L-0 250Z" fill="#F6F0E1" fill-rule="evenodd"/>
+<path d="M190 270V730H690" fill="none" stroke="#3A2E27" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<g transform="translate(460 480) rotate(12) scale(4 4)">
+<path d="M2 -6C16 -46 48 -48 54 -36C58 -16 34 4 3 4Z" fill="#C09A4E" fill-rule="evenodd"/>
+<path d="M2 2C28 0 44 14 38 32C30 48 8 34 2 12Z" fill="#A3603F" fill-rule="evenodd"/>
+<ellipse cx="38" cy="-28" rx="5" ry="5" fill="#3A2E27"/>
+<ellipse cx="26" cy="22" rx="4" ry="4" fill="#3A2E27"/>
+<g transform="translate(0 0) rotate(0) scale(-1 1)">
+<path d="M2 -6C16 -46 48 -48 54 -36C58 -16 34 4 3 4Z" fill="#C09A4E" fill-rule="evenodd"/>
+<path d="M2 2C28 0 44 14 38 32C30 48 8 34 2 12Z" fill="#A3603F" fill-rule="evenodd"/>
+<ellipse cx="38" cy="-28" rx="5" ry="5" fill="#3A2E27"/>
+<ellipse cx="26" cy="22" rx="4" ry="4" fill="#3A2E27"/>
+</g>
+<path d="M0 -20L-12 -42M0 -20L12 -42" fill="none" stroke="#3A2E27" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<ellipse cx="0" cy="3" rx="4.5" ry="26" fill="#3A2E27"/>
+</g>
+</g>
+<path d="M433 0L866 250L866 750L433 1000L-0 750L-0 250ZM433 60L814.1 280L814.1 720L433 940L51.9 720L51.9 280Z" fill="#4B3A30" fill-rule="evenodd"/>
+</svg>
